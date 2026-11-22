@@ -1,0 +1,618 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "gg-hero",
+      "settings": {
+        "show_rating": true,
+        "image_desktop": "shopify://shop_images/geschenkguide-hero-desktop.webp",
+        "image_mobile": "shopify://shop_images/geschenkguide-hero-mobile.webp",
+        "button_1_link": "#for-her",
+        "button_2_link": "#build-your-own",
+        "text_color": "light",
+        "height_desktop": 572,
+        "height_mobile": 460,
+        "mobile_focus": "bottom",
+        "eyebrow": "Przewodnik po prezentach 2026",
+        "rating_text": "[rating]/5 z ponad [count] opinii",
+        "heading": "Zapachowe prezenty, po które naprawdę sięgną",
+        "text": "Zestawy na prezent dla każdego z Twojej listy: od pewnego wyboru po kogoś, kto ma już wszystko.",
+        "button_1_label": "Zobacz zestawy prezentowe",
+        "button_2_label": "Skomponuj zestaw i oszczędź do 40%"
+      }
+    },
+    "trust": {
+      "type": "gg-trust-strip",
+      "settings": {
+        "speed": 40
+      },
+      "blocks": {
+        "t1": {
+          "type": "item",
+          "settings": {
+            "text": "20% olejków zapachowych (Eau de Parfum)"
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "text": "Trwałość do 12 godzin"
+          }
+        },
+        "t5": {
+          "type": "item",
+          "settings": {
+            "text": "Olejki z Grasse we Francji"
+          }
+        },
+        "t6": {
+          "type": "item",
+          "settings": {
+            "text": "Bez ftalanów i parabenów"
+          }
+        },
+        "t7": {
+          "type": "item",
+          "settings": {
+            "text": "Wegańskie i nietestowane na zwierzętach"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t3",
+        "t5",
+        "t6",
+        "t7"
+      ]
+    },
+    "recipients": {
+      "type": "gg-recipients",
+      "settings": {
+        "columns": "4",
+        "heading": "Dla kogo szukasz prezentu?",
+        "sub": "Każdy zestaw to trzy flakony po 50 ml: jeden duży prezent albo trzy mniejsze.",
+        "budget_label": "Prezenty według rodzaju"
+      },
+      "blocks": {
+        "r_mom": {
+          "type": "recipient",
+          "settings": {
+            "image": "shopify://shop_images/geschenkguide-fur-mama.webp",
+            "link": "#for-her",
+            "title": "Dla mamy",
+            "meta": "Ponadczasowa klasyka · Kwiatowe · Ciepłe",
+            "count": "1 zestaw"
+          }
+        },
+        "r_dad": {
+          "type": "recipient",
+          "settings": {
+            "image": "shopify://shop_images/geschenkguide-fur-papa.webp",
+            "link": "#for-him",
+            "title": "Dla taty",
+            "meta": "Świeże · Eleganckie · Odświętne",
+            "count": "1 zestaw"
+          }
+        },
+        "r_sister": {
+          "type": "recipient",
+          "settings": {
+            "image": "shopify://shop_images/geschenkguide-fur-schwester.webp",
+            "link": "#for-her",
+            "title": "Dla siostry",
+            "meta": "Modne · Owocowe · Słodkie",
+            "count": "1 zestaw"
+          }
+        },
+        "r_brother": {
+          "type": "recipient",
+          "settings": {
+            "image": "shopify://shop_images/geschenkguide-fur-bruder.webp",
+            "link": "#for-him",
+            "title": "Dla brata",
+            "meta": "Sportowe · Świeże · Korzenne",
+            "count": "1 zestaw"
+          }
+        },
+        "r_girlfriend": {
+          "type": "recipient",
+          "settings": {
+            "image": "shopify://shop_images/geschenkguide-fur-freundin.webp",
+            "link": "#for-her",
+            "title": "Dla dziewczyny",
+            "meta": "Eleganckie · Zalotne · Zmysłowe",
+            "count": "1 zestaw"
+          }
+        },
+        "r_boyfriend": {
+          "type": "recipient",
+          "settings": {
+            "image": "shopify://shop_images/geschenkguide-fur-freund.webp",
+            "link": "#for-him",
+            "title": "Dla chłopaka",
+            "meta": "Świeże · Zmysłowe · Intensywne",
+            "count": "1 zestaw"
+          }
+        },
+        "r_her": {
+          "type": "recipient",
+          "settings": {
+            "image": "shopify://shop_images/geschenkguide-fur-sie.webp",
+            "link": "#for-her",
+            "title": "Dla niej",
+            "meta": "Garderoba zapachów · Bestsellery · Kwiatowe",
+            "count": "3 zestawy"
+          }
+        },
+        "r_him": {
+          "type": "recipient",
+          "settings": {
+            "image": "shopify://shop_images/geschenkguide-fur-ihn.webp",
+            "link": "#for-him",
+            "title": "Dla niego",
+            "meta": "Świeże · Drzewne · Intensywne",
+            "count": "3 zestawy"
+          }
+        },
+        "b_sets": {
+          "type": "budget",
+          "settings": {
+            "link": "#for-her",
+            "price": "Zestawy prezentowe",
+            "text": "Trzy zapachy, gotowe na prezent"
+          }
+        },
+        "b_build": {
+          "type": "budget",
+          "settings": {
+            "link": "#build-your-own",
+            "price": "Własny zestaw",
+            "text": "Ty wybierasz trzy zapachy"
+          }
+        },
+        "b_more": {
+          "type": "budget",
+          "disabled": true,
+          "settings": {
+            "link": "#more-gifts",
+            "price": "Więcej prezentów",
+            "text": "Pojedyncze zapachy i duże zestawy"
+          }
+        }
+      },
+      "block_order": [
+        "r_mom",
+        "r_dad",
+        "r_sister",
+        "r_brother",
+        "r_girlfriend",
+        "r_boyfriend",
+        "r_her",
+        "r_him",
+        "b_sets",
+        "b_build",
+        "b_more"
+      ]
+    },
+    "for_her": {
+      "type": "gg-gift-sets",
+      "settings": {
+        "anchor": "for-her",
+        "container": "wide",
+        "columns": "3",
+        "carousel": true,
+        "background": "none",
+        "padding_top": 20,
+        "padding_bottom": 36,
+        "show_swap": true,
+        "swap_max": 6,
+        "eyebrow": "Zestawy prezentowe",
+        "heading": "Dla niej",
+        "text": "Cała garderoba zapachów, ulubieńcy wszystkich albo bukiet kwiatowych nut.",
+        "choose_label": "Wybierz zapachy",
+        "badge_text": "Oferta specjalna",
+        "atc_label": "Dodaj do koszyka",
+        "soldout_label": "Wyprzedane",
+        "added_label": "Dodano",
+        "error_label": "Coś poszło nie tak. Spróbuj ponownie.",
+        "contents_heading": "W zestawie",
+        "number_label": "Nr [n]",
+        "inspired_word": "Inspiracja:",
+        "details_label": "Wszystkie szczegóły",
+        "swap_label": "Zamień zapach",
+        "prev_label": "Poprzedni",
+        "next_label": "Następny"
+      },
+      "blocks": {
+        "her_1": {
+          "type": "gift_set",
+          "settings": {
+            "product": "dla-mamy-3x-50ml-perfumy"
+          }
+        },
+        "her_2": {
+          "type": "gift_set",
+          "settings": {
+            "product": "dla-siostry-3x-50ml-perfumy"
+          }
+        },
+        "her_3": {
+          "type": "gift_set",
+          "settings": {
+            "product": "dla-dziewczyny-3x-50ml-perfumy"
+          }
+        }
+      },
+      "block_order": [
+        "her_1",
+        "her_2",
+        "her_3"
+      ]
+    },
+    "reviews": {
+      "type": "gg-reviews",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Podarowane i pokochane",
+        "heading": "Co mówią nasi klienci",
+        "rating_line": "Opinie klientów · 4,7 na 5 gwiazdek",
+        "stars_label": "[n] na 5 gwiazdek"
+      },
+      "blocks": {
+        "q1": {
+          "type": "quote",
+          "settings": {
+            "stars": 5,
+            "title": "„Pachnie bardzo świeżo i jest naprawdę blisko Aventusa.”",
+            "text": "Na początku nie wiedziałem, czego się spodziewać, ale zapach naprawdę mnie zaskoczył. Dobrze się utrzymuje, a cena jest dużo lepsza.",
+            "author": "Michael T.",
+            "source": "Zweryfikowany kupujący"
+          }
+        },
+        "q2": {
+          "type": "quote",
+          "settings": {
+            "stars": 5,
+            "title": "„Jeszcze nigdy nie trafiłem na odpowiednik, który pachnie tak autentycznie.”",
+            "text": "To było moje pierwsze zamówienie i jestem naprawdę pod wrażeniem. Od teraz nie kupuję perfum nigdzie indziej.",
+            "author": "Sebastian Müller",
+            "source": "Zweryfikowany kupujący"
+          }
+        },
+        "q3": {
+          "type": "quote",
+          "settings": {
+            "stars": 5,
+            "title": "„Zapachy są naprawdę bliskie oryginałom.”",
+            "text": "Wszystkie trzy zamówione zapachy pachną bardzo dobrze i długo się utrzymują.",
+            "author": "Clara P.",
+            "source": "Zweryfikowany kupujący"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3"
+      ]
+    },
+    "for_him": {
+      "type": "gg-gift-sets",
+      "settings": {
+        "anchor": "for-him",
+        "container": "wide",
+        "columns": "3",
+        "carousel": true,
+        "background": "none",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "show_swap": true,
+        "swap_max": 6,
+        "eyebrow": "Zestawy prezentowe",
+        "heading": "Dla niego",
+        "text": "Coś nowego do odkrycia albo pewny wybór.",
+        "choose_label": "Wybierz zapachy",
+        "badge_text": "Oferta specjalna",
+        "atc_label": "Dodaj do koszyka",
+        "soldout_label": "Wyprzedane",
+        "added_label": "Dodano",
+        "error_label": "Coś poszło nie tak. Spróbuj ponownie.",
+        "contents_heading": "W zestawie",
+        "number_label": "Nr [n]",
+        "inspired_word": "Inspiracja:",
+        "details_label": "Wszystkie szczegóły",
+        "swap_label": "Zamień zapach",
+        "prev_label": "Poprzedni",
+        "next_label": "Następny"
+      },
+      "blocks": {
+        "him_1": {
+          "type": "gift_set",
+          "settings": {
+            "product": "dla-taty-3x-50ml-perfumy"
+          }
+        },
+        "him_2": {
+          "type": "gift_set",
+          "settings": {
+            "product": "dla-brata-3x-50ml-perfumy"
+          }
+        },
+        "him_3": {
+          "type": "gift_set",
+          "settings": {
+            "product": "dla-chlopaka-3x-50ml-perfumy"
+          }
+        },
+        "him_build": {
+          "type": "build_tile",
+          "settings": {
+            "link": "#build-your-own",
+            "eyebrow": "Własny zestaw",
+            "title": "Znasz jego zapach? Wybierz trzy.",
+            "text": "Ty wybierasz trzy zapachy, a rabat nalicza się sam w koszyku.",
+            "button_label": "Skomponuj zestaw dla niego"
+          }
+        }
+      },
+      "block_order": [
+        "him_1",
+        "him_2",
+        "him_3",
+        "him_build"
+      ]
+    },
+    "builder": {
+      "type": "gg-bundle-builder",
+      "settings": {
+        "image": "shopify://shop_images/geschenkguide-fur-alle.webp",
+        "anchor": "build-your-own",
+        "discount_steps": "2:25,4:30,6:35,8:40",
+        "discount_collections": "top-sellers,bestseller-singles,black-utique",
+        "pool_collection": "top-sellers",
+        "pool_limit": 200,
+        "bottle_size": "50ml",
+        "pool_extra": "black-utique:100ml",
+        "eyebrow": "Własny zestaw",
+        "heading": "Skomponuj własny zestaw",
+        "text": "Dodaj do koszyka tyle zapachów, ile chcesz. Rabat rośnie z każdym krokiem: 25% od 2 flakonów, 30% od 4, 35% od 6 i 40% od 8.",
+        "inspired_word": "Inspiracja:",
+        "number_label": "Nr [n]",
+        "presets_label": "Dodaj gotowy zestaw prezentowy",
+        "presets_note": "Już przeceniony, trafia do koszyka jako osobny zestaw.",
+        "search_placeholder": "Szukaj po marce, zapachu lub numerze",
+        "gender_label": "Dla kogo",
+        "gender_all": "Wszystkie",
+        "gender_unisex": "Unisex",
+        "gender_male": "Męskie",
+        "gender_female": "Damskie",
+        "family_label": "Rodzina zapachowa",
+        "count_label": "Zapachy: [n]",
+        "sort_label": "Najpierw bestsellery",
+        "add_label": "Dodaj",
+        "new_badge": "Nowość",
+        "best_badge": "Bestseller",
+        "no_results": "Nie znaleziono zapachu.",
+        "show_more": "Pokaż więcej zapachów ([n])",
+        "set_title": "Twój zestaw",
+        "in_cart_label": "W koszyku: [n] szt.",
+        "in_cart_one_label": "W koszyku: 1 szt.",
+        "step_label": "[n] szt.",
+        "start_label": "Od [n] szt. oszczędzasz [pct]%",
+        "to_one_label": "Dodaj jeszcze [n] zapach i odbierz [pct]% rabatu",
+        "to_many_label": "Dodaj jeszcze [n] szt. i odbierz [pct]% rabatu",
+        "top_label": "Najwyższy rabat odblokowany",
+        "save_label": "Oszczędzasz [amount]",
+        "checkout_label": "Do kasy",
+        "added_label": "Dodano do koszyka",
+        "goal_gift_label": "Prezent-niespodzianka",
+        "goal_ship_label": "Darmowa dostawa",
+        "to_gift_label": "Jeszcze [amount] do prezentu-niespodzianki",
+        "to_ship_label": "Jeszcze [amount] do darmowej dostawy",
+        "goals_done_label": "Wszystkie prezenty odblokowane",
+        "remove_label": "Usuń",
+        "ins_title": "Ochrona przesyłki",
+        "ins_text": "Chroni zamówienie przed zgubieniem i uszkodzeniem.",
+        "cta": "Przejdź do koszyka",
+        "error": "Coś poszło nie tak. Spróbuj ponownie.",
+        "fine_print": ""
+      },
+      "blocks": {
+        "p_mom": {
+          "type": "preset",
+          "settings": {
+            "product": "dla-mamy-3x-50ml-perfumy"
+          }
+        },
+        "p_sister": {
+          "type": "preset",
+          "settings": {
+            "product": "dla-siostry-3x-50ml-perfumy"
+          }
+        },
+        "p_girlfriend": {
+          "type": "preset",
+          "settings": {
+            "product": "dla-dziewczyny-3x-50ml-perfumy"
+          }
+        },
+        "p_dad": {
+          "type": "preset",
+          "settings": {
+            "product": "dla-taty-3x-50ml-perfumy"
+          }
+        },
+        "p_brother": {
+          "type": "preset",
+          "settings": {
+            "product": "dla-brata-3x-50ml-perfumy"
+          }
+        },
+        "p_boyfriend": {
+          "type": "preset",
+          "settings": {
+            "product": "dla-chlopaka-3x-50ml-perfumy"
+          }
+        }
+      },
+      "block_order": [
+        "p_mom",
+        "p_sister",
+        "p_girlfriend",
+        "p_dad",
+        "p_brother",
+        "p_boyfriend"
+      ]
+    },
+    "more_ways": {
+      "type": "gg-more-ways",
+      "disabled": true,
+      "settings": {
+        "anchor": "more-gifts",
+        "heading": "Więcej pomysłów na prezent",
+        "sub": "Jeden zapach albo wiele flakonów dla wielu osób."
+      },
+      "blocks": {
+        "m1": {
+          "type": "card",
+          "settings": {
+            "link": "/collections/bestseller-singles",
+            "eyebrow": "Tylko jeden prezent?",
+            "title": "Pojedynczy zapach",
+            "text": "Wiesz, jaki zapach wybrać? Postaw na dowolny z naszych bestsellerów.",
+            "button_label": "Zobacz bestsellery"
+          }
+        },
+        "m2": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "Dla wielu osób naraz",
+            "title": "10 × 50 ml",
+            "text": "Dziesięć flakonów w jednym zamówieniu. Dla współpracowników, rodziny albo wszystkich, których chcesz obdarować.",
+            "button_label": "Zobacz zestaw 10 flakonów"
+          }
+        },
+        "m3": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "Najpierw do przetestowania",
+            "title": "Zestaw próbek",
+            "text": "Kilka zapachów do przetestowania, żeby znaleźć swój ulubiony. Już wkrótce.",
+            "button_label": "Zobacz zestaw próbek"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    },
+    "newsletter": {
+      "type": "gg-newsletter",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Jeszcze się zastanawiasz?",
+        "heading": "Jeszcze nie teraz? Odbierz oferty przed innymi.",
+        "text": "Nasze świąteczne oferty już wkrótce. Zapisz się, a damy Ci znać, gdy tylko wystartują.",
+        "chips_label": "Szukasz prezentu dla",
+        "chip_labels": "Niej,Niego,Obojga,Siebie",
+        "placeholder": "Twój adres e-mail",
+        "button_label": "Daj mi znać",
+        "fine_print": "<p>Zero spamu. Wypiszesz się w każdej chwili.</p>",
+        "success_text": "Dzięki, jesteś na liście. Damy Ci znać, gdy tylko oferty wystartują."
+      }
+    },
+    "good_to_know": {
+      "type": "gg-good-to-know",
+      "disabled": true,
+      "settings": {
+        "heading": "Warto wiedzieć przed zamówieniem"
+      },
+      "blocks": {
+        "g2": {
+          "type": "item",
+          "settings": {
+            "title": "Wysyłasz prosto do obdarowanego?",
+            "text": "<p>Przy kasie podaj po prostu adres tej osoby jako adres dostawy.</p>"
+          }
+        },
+        "g3": {
+          "type": "item",
+          "settings": {
+            "title": "Nie wiesz, który zapach?",
+            "text": "<p>Postaw na zestaw trzech zapachów. Wtedy ulubiony znajdzie się sam.</p>"
+          }
+        },
+        "g4": {
+          "type": "item",
+          "settings": {
+            "title": "Nie pasuje?",
+            "text": "<p>60-dniowa gwarancja zwrotu pieniędzy. Jeśli zapach nie trafi w gust, masz 60 dni na zwrot.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "g2",
+        "g3",
+        "g4"
+      ]
+    },
+    "closing": {
+      "type": "gg-closing",
+      "disabled": true,
+      "settings": {
+        "button_link": "#for-her",
+        "heading": "Prezenty z głowy, bez stresu.",
+        "sub": "Wybierz zestaw dla każdego z Twojej listy.",
+        "button_label": "Zobacz zestawy prezentowe",
+        "guarantee": "60-dniowa gwarancja zwrotu pieniędzy"
+      }
+    },
+    "judgeme_reviews": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      },
+      "blocks": {
+        "judgeme_all_reviews": {
+          "type": "shopify://apps/judge-me-reviews/blocks/all_reviews_page/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "max_width": 1200,
+            "review_source": "all",
+            "show_all_reviews_in_same_tab": true,
+            "show_first": "product",
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judgeme_all_reviews"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "recipients",
+    "for_her",
+    "reviews",
+    "for_him",
+    "builder",
+    "more_ways",
+    "newsletter",
+    "good_to_know",
+    "closing",
+    "judgeme_reviews"
+  ]
+}
