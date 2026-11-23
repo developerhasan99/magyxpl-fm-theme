@@ -399,6 +399,7 @@
       "mode": {{ st.pricing_mode | json }},
       "timerOn": {{ st.show_timer }},
       "timerHours": {{ st.timer_hours | default: 24 }},
+      "timerEnd": {{ st.timer_end | strip | json }},
       "reviewMs": {{ st.review_interval | default: 5 | times: 1000 }},
       "goals": [
         {%- if pm_goals_on -%}
@@ -568,6 +569,12 @@
             <p class="pm-bs-timer__title">{{ st.timer_title | escape }}</p>
           </div>
           <div class="pm-bs-timer__clock" aria-live="off">
+            {%- if st.timer_end != blank -%}
+              <div class="pm-bs-timer__unit" x-show="clock.d !== null">
+                <span class="pm-bs-timer__num" x-text="clock.d">00</span>
+                <span class="pm-bs-timer__lbl">{{ st.timer_days_label | default: 'dni' | escape }}</span>
+              </div>
+            {%- endif -%}
             <div class="pm-bs-timer__unit">
               <span class="pm-bs-timer__num" x-text="clock.h">{{ st.timer_hours | default: 24 | prepend: '0' | slice: -2, 2 }}</span>
               <span class="pm-bs-timer__lbl">{{ st.timer_hrs_label | escape }}</span>
@@ -995,7 +1002,7 @@
           rev: 0,
           revCount: 0,
           revPaused: false,
-          clock: { h: '00', m: '00', s: '00' },
+          clock: { d: null, h: '00', m: '00', s: '00' },
 
           init: function () {
             var self = this;
@@ -1310,8 +1317,8 @@
             this.scrollEnd = l.scrollTop + l.clientHeight >= l.scrollHeight - 8;
           },
 
-          /* Countdown: evergreen per visitor, start stored in localStorage, restarts after each period */
-          /* Counts down to the shopper's next local midnight, the same deadline as the top bar (offer-timebar) */
+          /* Countdown: to the fixed end date (timer_end, Polish time) while it is in the future, */
+          /* otherwise to the shopper's next local midnight, the same deadline as the top bar (offer-timebar) */
           startTimer: function () {
             var self = this;
             var nextMidnight = function () {
@@ -1319,17 +1326,37 @@
               d.setHours(24, 0, 0, 0);
               return d.getTime();
             };
-            var end = nextMidnight();
+            var fixedEnd = this.parseWarsaw(this.cfg.timerEnd);
+            var end = fixedEnd && fixedEnd > Date.now() ? fixedEnd : nextMidnight();
             var pad = function (n) { return (n < 10 ? '0' : '') + n; };
             var tick = function () {
               if (Date.now() >= end) end = nextMidnight();
               var left = Math.max(0, end - Date.now());
               var s = Math.floor(left / 1000);
-              self.clock = { h: pad(Math.floor(s / 3600)), m: pad(Math.floor((s % 3600) / 60)), s: pad(s % 60) };
+              var withDays = end === fixedEnd;
+              var d = withDays ? Math.floor(s / 86400) : null;
+              var h = withDays ? Math.floor((s % 86400) / 3600) : Math.floor(s / 3600);
+              self.clock = { d: d === null ? null : pad(d), h: pad(h), m: pad(Math.floor((s % 3600) / 60)), s: pad(s % 60) };
             };
             tick();
             clearInterval(this._timerId);
             this._timerId = setInterval(tick, 1000);
+          },
+
+          /* "RRRR-MM-DD GG:MM[:SS]" in Polish time (Europe/Warsaw) -> epoch ms; null when empty or malformed */
+          parseWarsaw: function (str) {
+            var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/.exec(str || '');
+            if (!m) return null;
+            var guess = Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
+            try {
+              var p = {};
+              new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Warsaw', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' })
+                .formatToParts(new Date(guess)).forEach(function (x) { p[x.type] = +x.value; });
+              var asWarsaw = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+              return guess - (asWarsaw - guess);
+            } catch (e) {
+              return guess - 3600000;
+            }
           },
 
           /* Alpine calls this when the theme editor re-renders the section */
@@ -1538,6 +1565,18 @@
       "unit": "h",
       "default": 24,
       "info": "Nieużywane: licznik odlicza do północy (czas kupującego), tak samo jak górny pasek."
+    },
+    {
+      "type": "text",
+      "id": "timer_end",
+      "label": "Koniec oferty (czas polski)",
+      "info": "Format RRRR-MM-DD GG:MM:SS, np. 2026-11-27 23:59:59. Licznik odlicza do tej daty (z dniami). Puste albo po tej dacie: odliczanie do północy."
+    },
+    {
+      "type": "text",
+      "id": "timer_days_label",
+      "label": "Etykieta dni",
+      "default": "dni"
     },
     {
       "type": "text",
