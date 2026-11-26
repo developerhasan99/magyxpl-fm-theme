@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "gift_wrap": {
+    "add_for": "Adaugă pentru +{{ price }}",
+    "add_label": "Adaugă {{ title }}"
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Accesați magazinul folosind parola:",

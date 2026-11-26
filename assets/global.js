@@ -307,6 +307,32 @@ function fetchConfig(type = 'json') {
 }
 
 /*
+ * aaroma cart paths: Shopify serves each language from its own locale root
+ * (window.Shopify.routes.root, e.g. /fr-be/), and window.routes.* already carry that root, so
+ * every cart request simply uses the page's own path and answers in the shopper's language.
+ * These helpers keep the names cart.js, product-form.js and the offer builder call.
+ */
+function cartSectionsUrl() {
+  return window.location.pathname;
+}
+
+function cartPageCartUrl() {
+  return window.routes.cart_url;
+}
+
+// Resolves to the sections object. If the answer came back without some of the requested
+// sections, they are fetched once from the page's own path; otherwise it is returned as it is.
+function cartTranslateSections(sections, ids) {
+  const wanted = ids || [];
+  const missing = wanted.filter((id) => !sections || !sections[id]);
+  if (!missing.length) return Promise.resolve(sections);
+  return fetch(`${window.location.pathname}?sections=${missing.join(",")}`)
+    .then((response) => (response.ok ? response.json() : null))
+    .then((fetched) => (fetched ? Object.assign({}, sections || {}, fetched) : sections))
+    .catch(() => sections);
+}
+
+/*
  * Shopify Common JS
  *
  */

@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "gift_wrap": {
+    "add_for": "Toevoegen voor +{{ price }}",
+    "add_label": "{{ title }} toevoegen"
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Ga winkel binnen met wachtwoord:",

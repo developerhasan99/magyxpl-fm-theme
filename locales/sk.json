@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "gift_wrap": {
+    "add_for": "Pridať za +{{ price }}",
+    "add_label": "Pridať {{ title }}"
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Prejdite do obchodu s použitím hesla:",

@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "gift_wrap": {
+    "add_for": "+{{ price }} karşılığında ekle",
+    "add_label": "{{ title }} ekle"
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Parolayı kullanarak mağazaya girin:",

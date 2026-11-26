@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "gift_wrap": {
+    "add_for": "Tambah seharga +{{ price }}",
+    "add_label": "Tambah {{ title }}"
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Masuki toko dengan sandi:",

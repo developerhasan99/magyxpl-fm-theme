@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "gift_wrap": {
+    "add_for": "Tilføj for +{{ price }}",
+    "add_label": "Tilføj {{ title }}"
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Brug adgangskode for at få adgang til butikken:",

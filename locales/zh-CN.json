@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "gift_wrap": {
+    "add_for": "以 +{{ price }} 添加",
+    "add_label": "添加{{ title }}"
+  },
   "general": {
     "password_page": {
       "login_form_heading": "使用密码进入商店：",

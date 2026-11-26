@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "gift_wrap": {
+    "add_for": "+{{ price }}에 추가",
+    "add_label": "{{ title }} 추가"
+  },
   "general": {
     "password_page": {
       "login_form_heading": "비밀번호를 사용하여 스토어 입장:",

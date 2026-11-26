@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "gift_wrap": {
+    "add_for": "+{{ price }}で追加",
+    "add_label": "{{ title }}を追加"
+  },
   "general": {
     "password_page": {
       "login_form_heading": "パスワードを入力してストアにアクセスする。",

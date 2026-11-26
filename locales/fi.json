@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "gift_wrap": {
+    "add_for": "Lisää hintaan +{{ price }}",
+    "add_label": "Lisää {{ title }}"
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Siirry kauppaan käyttämällä salasanaa:",

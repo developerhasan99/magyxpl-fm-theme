@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "gift_wrap": {
+    "add_for": "Hozzáadás +{{ price }} áron",
+    "add_label": "{{ title }} hozzáadása"
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Belépés a webáruházba jelszóval:",
