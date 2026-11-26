@@ -64,6 +64,7 @@
         </div>
       {%- endif -%}
 
+      {%- if cart != empty -%}{%- render 'cart-promo-notice' -%}{%- endif -%}
       <cart-drawer-items class="pm-cart__body{% if cart == empty %} is-empty{% endif %}">
         <form
           action="{{ routes.cart_url }}"
