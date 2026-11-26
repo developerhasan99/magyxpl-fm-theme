@@ -135,17 +135,24 @@
   scrollbar-color: var(--pm-line) transparent;
 }
 
-/* Short phones (Dawn's max-height 650 rule turns the item list to overflow: visible and scrolls the whole panel):
-   keep the list at its natural height so the footer follows it instead of painting over the items. */
-@media screen and (max-height: 650px) {
-  .premium .pm-cart .pm-cart__body {
-    flex: 0 0 auto;
-  }
+/* The whole panel scrolls (lines, gift wrap, totals, checkout as one); the header stays pinned on top.
+   The list keeps its natural height so the footer follows it instead of being fixed to the bottom. */
+.premium .pm-cart .pm-cart__body {
+  flex: 0 0 auto;
+  overflow: visible;
+}
 
-  .premium .pm-cart .drawer__inner {
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-  }
+.premium .pm-cart .drawer__inner {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.premium .pm-cart .drawer__header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--pm-white);
 }
 
 /* Empty state: pm-h3 message + secondary button, centred */
