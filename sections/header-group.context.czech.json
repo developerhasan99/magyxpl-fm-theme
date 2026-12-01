@@ -43,6 +43,77 @@
           }
         }
       }
+    },
+    "header": {
+      "settings": {
+        "nav_search_placeholder": "Najděte svou vůni",
+        "nav_card_eyebrow": "Srovnání cen",
+        "nav_card_title": "Hledat a porovnat",
+        "nav_card_text": "Porovnejte cenu své vůně s originálem",
+        "nav_card_button": "Hledat",
+        "nav_label_categories": "Kategorie",
+        "nav_label_families": "Vonné skupiny",
+        "nav_label_deals": "Sady parfémů",
+        "nav_deal_sub": "Cena sady · ušetříte [percent]%",
+        "nav_label_more": "Více"
+      },
+      "blocks": {
+        "nav_category_gifts": {
+          "settings": {
+            "label": "Dárky"
+          }
+        },
+        "nav_category_her": {
+          "settings": {
+            "label": "Pro ni"
+          }
+        },
+        "nav_category_him": {
+          "settings": {
+            "label": "Pro něj"
+          }
+        },
+        "nav_family_vanilla": {
+          "settings": {
+            "label": "Vanilka"
+          }
+        },
+        "nav_family_fresh": {
+          "settings": {
+            "label": "Svěží"
+          }
+        },
+        "nav_family_woody": {
+          "settings": {
+            "label": "Dřevité"
+          }
+        },
+        "nav_family_floral": {
+          "settings": {
+            "label": "Květinové"
+          }
+        },
+        "nav_family_oriental": {
+          "settings": {
+            "label": "Orientální"
+          }
+        },
+        "nav_family_fruity": {
+          "settings": {
+            "label": "Ovocné"
+          }
+        },
+        "nav_deal_2": {
+          "settings": {
+            "title": "Sada 2 parfémů"
+          }
+        },
+        "nav_deal_3": {
+          "settings": {
+            "title": "Sada 3 parfémů"
+          }
+        }
+      }
     }
   }
 }
