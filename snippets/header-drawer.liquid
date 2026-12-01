@@ -1,191 +1,395 @@
 {% comment %}
-  Renders the header drawer menu for mobile and desktop.
+  Renders the header menu drawer (phones and desktop).
 
   Usage:
   {% render 'header-drawer' %}
 
-  Premium (WP-B, port of the FM drawer): left drawer, 100% / 400px, logo + close in the head, level-1 rows 56px
-  with hairlines, level-2 rows 44px expanding in place, foot with Search + country / language selectors.
-  Built from the header's menu (main-menu) as before, so every link keeps its polish-store-text rendering.
+  Port of magyxco.nl's drawer (tryscent.co, 12.2026). Layout (qcollectionparfums.nl drawer, MAGYX Christmas colours,
+  styles in pm-s-nav-drawer.css):
+  head (account + close) > search field > price comparison card > category rows > scent family chips >
+  bundle rows > "More" (the header menu) > country / language selectors.
+  Colours come from the header section settings as --pm-nav-* custom properties on #menu-drawer.
   Dawn's header-drawer / menu-drawer JS contract is kept:
   header-drawer > details#Details-menu-drawer-container.menu-drawer-container > summary.header__icon--menu + #menu-drawer.menu-drawer.
+  The only <button> inside is the close X (Dawn binds every non-localization button as a submenu close).
+  The search field and the price comparison card open the MAGYX search overlay ([data-mgx-search-open],
+  sections/mgx-search.liquid). Relative links in the category and scent family blocks ("/search?q=...") get the
+  visitor's language prefix (routes.root_url, e.g. /cs), shopify:// links already carry it.
+  magyx.pl: "More" lists the header menu (section.settings.menu) through polish-store-text, so every menu destination
+  stays in the drawer. Top links without sub-links that are already a category row are left out; links with
+  sub-links open as accordions (their own page first, as "View all"). A bundle row can name a variant ("2 flakony"):
+  its price is shown and the link opens it.
 {% endcomment %}
 
 {%- liquid
-  assign drawer_logo_alt = settings.logo.alt | default: shop.name | escape
+  assign nav_prefix = ''
+  if routes.root_url != '/'
+    assign nav_prefix = routes.root_url
+  endif
+  assign nav_prefix_slash = nav_prefix | append: '/'
+  assign nav_prefix_len = nav_prefix_slash.size
+
+  assign nav_cats = ''
+  assign nav_cat_urls = ','
+  assign nav_fams = ''
+  assign nav_deals = ''
+  assign nav_more = ''
+  assign view_all_label = 'premium.general.view_all' | t | escape
+
+  for block in section.blocks
+    case block.type
+      when 'nav_category'
+        assign c = block.settings.collection
+        assign c_url = routes.collections_url
+        assign c_img = block.settings.image
+        if c != blank
+          assign c_url = c.url
+          if c_img == blank
+            assign c_img = c.featured_image
+          endif
+        endif
+        if block.settings.url != blank
+          assign c_url = block.settings.url
+          if nav_prefix != blank
+            assign u_first = c_url | slice: 0
+            assign u_head = c_url | slice: 0, nav_prefix_len
+            if u_first == '/' and u_head != nav_prefix_slash and c_url != nav_prefix
+              assign c_url = nav_prefix | append: c_url
+            endif
+          endif
+        endif
+        assign nav_cat_urls = nav_cat_urls | append: c_url | append: ','
+        capture row
+          echo '<li class="pm-nav__item" ' | append: block.shopify_attributes | append: '>'
+          echo '<a class="pm-nav__row" href="' | append: c_url | append: '">'
+          echo '<span class="pm-nav__thumb">'
+          if c_img != blank
+            echo c_img | image_url: width: 120 | image_tag: width: 120, height: 120, loading: 'lazy', alt: '', class: 'pm-nav__img'
+          endif
+          assign lbl = block.settings.label | escape
+          echo '</span><span class="pm-nav__label">' | append: lbl | append: '</span>'
+          render 'pm-icon', icon: 'chevron-right', size: 18, stroke: 1.5, class: 'pm-nav__chev'
+          echo '</a></li>'
+        endcapture
+        assign nav_cats = nav_cats | append: row
+
+      when 'nav_family'
+        assign f_url = block.settings.url | default: routes.all_products_collection_url
+        if nav_prefix != blank
+          assign u_first = f_url | slice: 0
+          assign u_head = f_url | slice: 0, nav_prefix_len
+          if u_first == '/' and u_head != nav_prefix_slash and f_url != nav_prefix
+            assign f_url = nav_prefix | append: f_url
+          endif
+        endif
+        assign lbl = block.settings.label | escape
+        assign emo = ''
+        if block.settings.emoji != blank
+          assign emo = '<span class="pm-nav__chip-emoji" aria-hidden="true">' | append: block.settings.emoji | append: '</span>'
+        endif
+        capture row
+          echo '<li class="pm-nav__chip-item" ' | append: block.shopify_attributes | append: '>'
+          echo '<a class="pm-nav__chip" href="' | append: f_url | append: '">' | append: emo | append: lbl | append: '</a></li>'
+        endcapture
+        assign nav_fams = nav_fams | append: row
+
+      when 'nav_deal'
+        assign p = block.settings.product
+        if p != blank
+          assign v = p.selected_or_first_available_variant
+          assign d_url = p.url
+          assign v_name = block.settings.variant | strip | downcase
+          if v_name != blank
+            for pv in p.variants
+              assign pv_name = pv.title | strip | downcase
+              if pv_name == v_name
+                assign v = pv
+                assign d_url = pv.url
+                break
+              endif
+            endfor
+          endif
+          assign d_title = block.settings.title | default: p.title | escape
+          assign d_badge = block.settings.badge | escape
+          assign d_price = v.price | money_without_trailing_zeros
+          assign d_compare = v.compare_at_price | money_without_trailing_zeros
+          assign d_img = block.settings.image | default: v.featured_image | default: p.featured_image
+          assign d_sub = ''
+          if v.compare_at_price > v.price
+            assign d_pct = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round
+            assign d_sub = section.settings.nav_deal_sub | replace: '[percent]', d_pct | escape
+          endif
+          capture row
+            echo '<li class="pm-nav__item" ' | append: block.shopify_attributes | append: '>'
+            echo '<a class="pm-nav__row pm-nav__row--deal" href="' | append: d_url | append: '">'
+            if block.settings.badge != blank
+              echo '<span class="pm-nav__tag">' | append: d_badge | append: '</span>'
+            endif
+            echo '<span class="pm-nav__thumb pm-nav__thumb--deal">'
+            if d_img != blank
+              echo d_img | image_url: width: 120 | image_tag: width: 120, height: 120, loading: 'lazy', alt: '', class: 'pm-nav__img'
+            endif
+            echo '</span><span class="pm-nav__deal-text"><span class="pm-nav__deal-name">' | append: d_title | append: '</span>'
+            if d_sub != blank
+              echo '<span class="pm-nav__deal-sub">' | append: d_sub | append: '</span>'
+            endif
+            echo '</span><span class="pm-nav__price">'
+            if v.compare_at_price > v.price
+              echo '<s>' | append: d_compare | append: '</s> '
+            endif
+            echo '<b>' | append: d_price | append: '</b></span>'
+            render 'pm-icon', icon: 'chevron-right', size: 18, stroke: 1.5, class: 'pm-nav__chev'
+            echo '</a></li>'
+          endcapture
+          assign nav_deals = nav_deals | append: row
+        endif
+    endcase
+  endfor
+
+  for link in section.settings.menu.links
+    if link.links == blank
+      assign link_key = ',' | append: link.url | append: ','
+      if nav_cat_urls contains link_key
+        continue
+      endif
+      capture row
+        echo '<li class="pm-nav__item">'
+        echo '<a class="pm-nav__row pm-nav__row--plain" href="' | append: link.url | append: '"'
+        if link.current
+          echo ' aria-current="page"'
+        endif
+        echo '><span class="pm-nav__label">'
+        render 'polish-store-text', text: link.title
+        echo '</span>'
+        render 'pm-icon', icon: 'chevron-right', size: 18, stroke: 1.5, class: 'pm-nav__chev'
+        echo '</a></li>'
+      endcapture
+    else
+      capture row
+        echo '<li class="pm-nav__item">'
+        echo '<details class="pm-nav__acc"><summary class="pm-nav__row pm-nav__row--plain pm-nav__acc-head">'
+        echo '<span class="pm-nav__label">'
+        render 'polish-store-text', text: link.title
+        echo '</span>'
+        render 'pm-icon', icon: 'chevron-down', size: 18, stroke: 1.5, class: 'pm-nav__chev pm-nav__chev--down'
+        echo '</summary><ul class="pm-nav__sublist" role="list">'
+        echo '<li><a class="pm-nav__sublink" href="' | append: link.url | append: '"'
+        if link.current
+          echo ' aria-current="page"'
+        endif
+        echo '>' | append: view_all_label | append: '</a></li>'
+        for childlink in link.links
+          echo '<li><a class="pm-nav__sublink" href="' | append: childlink.url | append: '"'
+          if childlink.current
+            echo ' aria-current="page"'
+          endif
+          echo '>'
+          render 'polish-store-text', text: childlink.title
+          echo '</a></li>'
+          for grandchildlink in childlink.links
+            echo '<li><a class="pm-nav__sublink" href="' | append: grandchildlink.url | append: '"'
+            if grandchildlink.current
+              echo ' aria-current="page"'
+            endif
+            echo '>'
+            render 'polish-store-text', text: grandchildlink.title
+            echo '</a></li>'
+          endfor
+        endfor
+        echo '</ul></details></li>'
+      endcapture
+    endif
+    assign nav_more = nav_more | append: row
+  endfor
+
+  assign nav_title_words = section.settings.nav_card_title | strip | split: ' '
+  assign nav_title_last = nav_title_words | last
+  assign nav_title_head = ''
+  for word in nav_title_words
+    unless forloop.last
+      assign nav_title_head = nav_title_head | append: word | append: ' '
+    endunless
+  endfor
+  assign nav_title_head = nav_title_head | strip
 -%}
+
+{{ 'pm-s-nav-drawer.css' | asset_url | stylesheet_tag }}
 
 <header-drawer data-breakpoint="{% if section.settings.menu_type_desktop == 'drawer' %}desktop{% else %}tablet{% endif %}">
   <details id="Details-menu-drawer-container" class="menu-drawer-container">
-    <summary
-      class="header__icon header__icon--menu header__icon--summary link focus-inset"
-      aria-label="{{ 'sections.header.menu' | t }}"
-    >
+    <summary class="header__icon header__icon--menu header__icon--summary link focus-inset" aria-label="{{ 'sections.header.menu' | t }}">
       <span>
         {%- render 'pm-icon', icon: 'menu', size: 24, stroke: 1.5, class: 'icon icon-hamburger' -%}
         {%- render 'pm-icon', icon: 'close', size: 24, stroke: 1.5, class: 'icon icon-close' -%}
       </span>
     </summary>
-    <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }} pm-drawer">
-      <div class="menu-drawer__inner-container pm-drawer__inner">
-        <div class="pm-drawer__head">
-          <a href="{{ routes.root_url }}" class="pm-drawer__logo" aria-label="{{ shop.name | escape }}">
-            {%- if settings.logo != blank -%}
-              {{
-                settings.logo
-                | image_url: width: 480
-                | image_tag:
-                  class: 'pm-drawer__logo-img',
-                  widths: '120, 180, 240, 360, 480',
-                  sizes: '120px',
-                  alt: drawer_logo_alt,
-                  loading: 'lazy'
-              }}
-            {%- else -%}
-              <span class="pm-drawer__logo-text">{{ shop.name }}</span>
+    <div
+      id="menu-drawer"
+      class="gradient menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }} pm-drawer pm-nav"
+      style="--pm-nav-accent: {{ section.settings.nav_accent | default: '#d4a72c' }}; --pm-nav-accent-text: {{ section.settings.nav_accent_text | default: '#121212' }}; --pm-nav-card-bg: {{ section.settings.nav_card_bg | default: '#0f3d27' }};">
+      <div class="menu-drawer__inner-container pm-nav__inner">
+        <div class="pm-nav__body">
+          <div class="pm-nav__head">
+            {%- if shop.customer_accounts_enabled -%}
+              <a class="pm-nav__login" href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" rel="nofollow">
+                <span class="pm-nav__login-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+                </span>
+                <span class="pm-nav__login-text">{%- if customer -%}{{ 'customer.account.details' | t }}{%- else -%}{{ 'customer.log_in' | t }}{%- endif -%}</span>
+              </a>
             {%- endif -%}
-          </a>
-          <button type="button" class="pm-drawer__close" aria-label="{{ 'premium.general.close' | t }}">
-            {%- render 'pm-icon', icon: 'close', size: 18, stroke: 1.5 -%}
-          </button>
-        </div>
-        <div class="menu-drawer__navigation-container pm-drawer__body">
-          <nav class="menu-drawer__navigation pm-drawer__nav" aria-label="{{ 'premium.header.menu' | t }}">
-            <ul class="pm-drawer__list" role="list">
-              {%- for link in section.settings.menu.links -%}
-                <li class="pm-drawer__item">
-                  {%- if link.links != blank -%}
-                    <details id="Details-menu-drawer-menu-item-{{ forloop.index }}" class="pm-drawer__details">
-                      <summary
-                        id="HeaderDrawer-{{ link.handle }}"
-                        class="header__menu-item list-menu__item link focus-inset pm-drawer__row pm-drawer__row--toggle"
-                        aria-expanded="false"
-                        aria-controls="link-{{ link.handle | escape }}"
-                      >
-                        <span>{% render 'polish-store-text', text: link.title %}</span>
-                      </summary>
-                      <div id="link-{{ link.handle | escape }}" class="pm-drawer__panel" tabindex="-1">
-                        <ul class="pm-drawer__sublist" role="list">
-                          {%- comment -%} The level-1 row only toggles, so its own page is the first level-2 link {%- endcomment -%}
-                          <li class="pm-drawer__subitem">
-                            <a
-                              id="HeaderDrawer-{{ link.handle }}-all"
-                              href="{{ link.url }}"
-                              class="pm-drawer__sublink pm-drawer__sublink--all"
-                              {% if link.current %}
-                                aria-current="page"
-                              {% endif %}
-                            >
-                              {{- 'premium.general.view_all' | t -}}
-                            </a>
-                          </li>
-                          {%- for childlink in link.links -%}
-                            <li class="pm-drawer__subitem">
-                              <a
-                                id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
-                                href="{{ childlink.url }}"
-                                class="pm-drawer__sublink"
-                                {% if childlink.current %}
-                                  aria-current="page"
-                                {% endif %}
-                              >
-                                {% render 'polish-store-text', text: childlink.title %}
-                              </a>
-                              {%- if childlink.links != blank -%}
-                                <ul class="pm-drawer__sublist pm-drawer__sublist--nested" role="list">
-                                  {%- for grandchildlink in childlink.links -%}
-                                    <li class="pm-drawer__subitem">
-                                      <a
-                                        id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
-                                        href="{{ grandchildlink.url }}"
-                                        class="pm-drawer__sublink"
-                                        {% if grandchildlink.current %}
-                                          aria-current="page"
-                                        {% endif %}
-                                      >
-                                        {% render 'polish-store-text', text: grandchildlink.title %}
-                                      </a>
-                                    </li>
-                                  {%- endfor -%}
-                                </ul>
-                              {%- endif -%}
-                            </li>
-                          {%- endfor -%}
-                        </ul>
-                      </div>
-                    </details>
-                  {%- else -%}
-                    <a
-                      id="HeaderDrawer-{{ link.handle }}"
-                      href="{{ link.url }}"
-                      class="header__menu-item list-menu__item link link--text focus-inset pm-drawer__row"
-                      {% if link.current %}
-                        aria-current="page"
-                      {% endif %}
-                    >
-                      <span>{% render 'polish-store-text', text: link.title %}</span>
-                    </a>
-                  {%- endif -%}
-                </li>
-              {%- endfor -%}
-            </ul>
-          </nav>
-          <div class="menu-drawer__utility-links pm-drawer__foot">
-            <a class="pm-drawer__footlink" href="{{ routes.search_url }}">{{ 'premium.general.search' | t }}</a>
-            {%- if localization.available_countries or localization.available_languages -%}
-              <div class="menu-drawer__localization header-localization pm-drawer__localization">
-                {%- if localization.available_countries and localization.available_countries.size > 1 -%}
-                  <localization-form>
-                    {%- form 'localization', id: 'HeaderCountryMobileForm', class: 'localization-form' -%}
-                      <div>
-                        <h2 class="visually-hidden" id="HeaderCountryMobileLabel">
-                          {{ 'localization.country_label' | t }}
-                        </h2>
-                        {%- render 'country-localization', localPosition: 'HeaderCountryMobile' -%}
-                      </div>
-                    {%- endform -%}
-                  </localization-form>
-                {% endif %}
-
-                {%- if localization.available_languages and localization.available_languages.size > 1 -%}
-                  <localization-form>
-                    {%- form 'localization', id: 'HeaderLanguageMobileForm', class: 'localization-form' -%}
-                      <div>
-                        <h2 class="visually-hidden" id="HeaderLanguageMobileLabel">
-                          {{ 'localization.language_label' | t }}
-                        </h2>
-                        {%- render 'language-localization', localPosition: 'HeaderLanguageMobile' -%}
-                      </div>
-                    {%- endform -%}
-                  </localization-form>
-                {%- endif -%}
-              </div>
-            {%- endif -%}
-            {%- liquid
-              assign drawer_social = false
-              if settings.social_twitter_link != blank or settings.social_facebook_link != blank or settings.social_pinterest_link != blank or settings.social_instagram_link != blank or settings.social_tiktok_link != blank or settings.social_tumblr_link != blank or settings.social_snapchat_link != blank or settings.social_youtube_link != blank or settings.social_vimeo_link != blank
-                assign drawer_social = true
-              endif
-            -%}
-            {%- if drawer_social -%}
-              {%- render 'social-icons', class: 'pm-drawer__social' -%}
-            {%- endif -%}
+            <button type="button" class="pm-drawer__close pm-nav__close" aria-label="{{ 'premium.general.close' | t }}">
+              {%- render 'pm-icon', icon: 'close', size: 16, stroke: 1.75 -%}
+            </button>
           </div>
+
+          <a class="pm-nav__search" href="{{ routes.search_url }}" data-mgx-search-open aria-haspopup="dialog" aria-controls="MgxSearch">
+            <span class="pm-nav__search-text">{{ section.settings.nav_search_placeholder | escape }}</span>
+            <span class="pm-nav__search-btn" aria-hidden="true">
+              {%- render 'pm-icon', icon: 'search', size: 16, stroke: 2 -%}
+            </span>
+          </a>
+
+          {%- if section.settings.nav_show_card -%}
+            <a class="pm-nav__card" href="{{ routes.search_url }}" data-mgx-search-open aria-haspopup="dialog" aria-controls="MgxSearch">
+              {%- if section.settings.nav_card_eyebrow != blank -%}
+                <span class="pm-nav__card-k">{{ section.settings.nav_card_eyebrow | escape }}</span>
+              {%- endif -%}
+              {%- if section.settings.nav_card_title != blank -%}
+                <span class="pm-nav__card-b">
+                  {%- if nav_title_words.size > 1 -%}
+                    {{- nav_title_head | escape -}}<br><span class="pm-nav__card-hl">{{ nav_title_last | escape }}</span>
+                  {%- else -%}
+                    <span class="pm-nav__card-hl">{{ section.settings.nav_card_title | escape }}</span>
+                  {%- endif -%}
+                </span>
+              {%- endif -%}
+              {%- if section.settings.nav_card_text != blank -%}
+                <span class="pm-nav__card-s">{{ section.settings.nav_card_text | escape }}</span>
+              {%- endif -%}
+              {%- if section.settings.nav_card_button != blank -%}
+                <span class="pm-nav__card-btn">{{ section.settings.nav_card_button | escape }}</span>
+              {%- endif -%}
+            </a>
+          {%- endif -%}
+
+          <nav class="menu-drawer__navigation pm-nav__nav" aria-label="{{ 'premium.header.menu' | t }}">
+            {%- if nav_cats != blank -%}
+              {%- if section.settings.nav_label_categories != blank -%}
+                <p class="pm-nav__heading">{{ section.settings.nav_label_categories | escape }}</p>
+              {%- endif -%}
+              <ul class="pm-nav__list" role="list">{{ nav_cats }}</ul>
+            {%- endif -%}
+
+            {%- if nav_fams != blank -%}
+              {%- if section.settings.nav_label_families != blank -%}
+                <p class="pm-nav__heading">{{ section.settings.nav_label_families | escape }}</p>
+              {%- endif -%}
+              <ul class="pm-nav__chips" role="list">{{ nav_fams }}</ul>
+            {%- endif -%}
+
+            {%- if nav_deals != blank -%}
+              {%- if section.settings.nav_label_deals != blank -%}
+                <p class="pm-nav__heading">{{ section.settings.nav_label_deals | escape }}</p>
+              {%- endif -%}
+              <ul class="pm-nav__list pm-nav__list--deals" role="list">{{ nav_deals }}</ul>
+            {%- endif -%}
+
+            {%- if nav_more != blank -%}
+              {%- if section.settings.nav_label_more != blank -%}
+                <p class="pm-nav__heading">{{ section.settings.nav_label_more | escape }}</p>
+              {%- endif -%}
+              <ul class="pm-nav__list" role="list">{{ nav_more }}</ul>
+            {%- endif -%}
+          </nav>
+
+          {%- liquid
+            assign nav_countries = false
+            assign nav_languages = false
+            if localization.available_countries.size > 1
+              assign nav_countries = true
+            endif
+            if localization.available_languages.size > 1
+              assign nav_languages = true
+            endif
+          -%}
+          {%- if nav_countries or nav_languages -%}
+            <div class="pm-nav__loc">
+              {%- if nav_countries -%}
+                <localization-form data-prevent-hide>
+                  {%- form 'localization', id: 'MenuDrawerCountryForm', class: 'localization-form pm-nav__loc-form' -%}
+                    <p class="pm-nav__loc-label" id="MenuDrawerCountryLabel">{{ 'localization.country_label' | t }}</p>
+                    {%- render 'country-localization', localPosition: 'MenuDrawerCountry' -%}
+                  {%- endform -%}
+                </localization-form>
+              {%- endif -%}
+              {%- if nav_languages -%}
+                <localization-form data-prevent-hide>
+                  {%- form 'localization', id: 'MenuDrawerLanguageForm', class: 'localization-form pm-nav__loc-form' -%}
+                    <p class="pm-nav__loc-label" id="MenuDrawerLanguageLabel">{{ 'localization.language_label' | t }}</p>
+                    {%- render 'language-localization', localPosition: 'MenuDrawerLanguage' -%}
+                  {%- endform -%}
+                </localization-form>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
         </div>
       </div>
     </div>
   </details>
 </header-drawer>
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    // The close X routes through the burger summary so Dawn's HeaderDrawer runs its full close path
-    // (menu-open class, body scroll lock, focus trap, slide-out animation).
-    document.querySelectorAll('.pm-drawer__close').forEach(function (button) {
-      button.addEventListener('click', function () {
-        var drawer = button.closest('header-drawer');
-        var summary = drawer ? drawer.querySelector('summary') : null;
-        if (summary) summary.click();
+  (function () {
+  // Runs now (the markup is above) and again when the theme editor re-renders the header; one binding per drawer.
+  function bind() {
+    document.querySelectorAll('header-drawer').forEach(function (drawer) {
+      if (drawer.dataset.pmBound) return;
+      drawer.dataset.pmBound = '1';
+      // Keep Tab inside the open drawer: Dawn's trap counts hidden links (closed country list) as the last item.
+      drawer.addEventListener('keydown', function (event) {
+        if (event.key !== 'Tab') return;
+        var details = drawer.querySelector('details');
+        if (!details || !details.hasAttribute('open')) return;
+        var items = Array.prototype.filter.call(
+          details.querySelectorAll('summary, a[href], button:enabled, input:enabled, select:enabled, [tabindex]:not([tabindex^="-"])'),
+          function (el) { return el.getClientRects().length > 0; }
+        );
+        if (!items.length) return;
+        var first = items[0];
+        var last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+      // The close X routes through the burger summary so Dawn's HeaderDrawer runs its full close path
+      // (menu-open class, body scroll lock, focus trap, slide-out animation).
+      drawer.querySelectorAll('.pm-drawer__close').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var summary = drawer.querySelector('summary');
+          if (summary) summary.click();
+        });
+      });
+      // Accordions in "More" are plain details: stop Dawn's submenu handler (focus trap, aria) on their summaries.
+      var nav = drawer.querySelector('.pm-nav__nav');
+      if (!nav) return;
+      nav.addEventListener('click', function (event) {
+        var summary = event.target.closest('.pm-nav__acc > summary');
+        if (summary) event.stopPropagation();
+      }, true);
+      nav.querySelectorAll('.pm-nav__acc').forEach(function (details) {
+        var summary = details.querySelector('summary');
+        summary.setAttribute('aria-expanded', 'false');
+        details.addEventListener('toggle', function () {
+          summary.setAttribute('aria-expanded', details.open ? 'true' : 'false');
+        });
       });
     });
-  });
+  }
+  bind();
+  document.addEventListener('shopify:section:load', bind);
+  })();
 </script>

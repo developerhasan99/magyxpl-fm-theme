@@ -177,24 +177,154 @@
     },
     "header": {
       "type": "header",
+      "blocks": {
+        "nav_category_gifts": {
+          "type": "nav_category",
+          "settings": {
+            "label": "Prezenty",
+            "url": "shopify://pages/pomysly-na-prezent",
+            "image": "shopify://shop_images/geschenkguide-hero-mobile.webp"
+          }
+        },
+        "nav_category_her": {
+          "type": "nav_category",
+          "settings": {
+            "label": "Dla niej",
+            "collection": "woman",
+            "image": "shopify://shop_images/geschenkguide-fur-sie.webp"
+          }
+        },
+        "nav_category_him": {
+          "type": "nav_category",
+          "settings": {
+            "label": "Dla niego",
+            "collection": "man",
+            "image": "shopify://shop_images/Magyx_Website_01.webp"
+          }
+        },
+        "nav_category_unisex": {
+          "type": "nav_category",
+          "settings": {
+            "label": "Unisex",
+            "collection": "unisex",
+            "image": "shopify://shop_images/Magyx_Website_03.webp"
+          }
+        },
+        "nav_family_vanilla": {
+          "type": "nav_family",
+          "settings": {
+            "emoji": "🍦",
+            "label": "Wanilia",
+            "url": "/search?q=wanilia&options%5Bprefix%5D=last"
+          }
+        },
+        "nav_family_fresh": {
+          "type": "nav_family",
+          "settings": {
+            "emoji": "🌿",
+            "label": "Świeże",
+            "url": "/search?q=%C5%9Bwie%C5%BCe&options%5Bprefix%5D=last"
+          }
+        },
+        "nav_family_woody": {
+          "type": "nav_family",
+          "settings": {
+            "emoji": "🪵",
+            "label": "Drzewne",
+            "url": "/search?q=drzewne&options%5Bprefix%5D=last"
+          }
+        },
+        "nav_family_floral": {
+          "type": "nav_family",
+          "settings": {
+            "emoji": "🌸",
+            "label": "Kwiatowe",
+            "url": "/search?q=kwiatowe&options%5Bprefix%5D=last"
+          }
+        },
+        "nav_family_oriental": {
+          "type": "nav_family",
+          "settings": {
+            "emoji": "🌙",
+            "label": "Orientalne",
+            "url": "/search?q=orientalne&options%5Bprefix%5D=last"
+          }
+        },
+        "nav_family_fruity": {
+          "type": "nav_family",
+          "settings": {
+            "emoji": "🍓",
+            "label": "Owocowe",
+            "url": "/search?q=owocowe&options%5Bprefix%5D=last"
+          }
+        },
+        "nav_deal_2": {
+          "type": "nav_deal",
+          "settings": {
+            "product": "zestaw-perfum",
+            "variant": "2 flakony",
+            "title": "Zestaw 2 perfum",
+            "badge": "",
+            "image": ""
+          }
+        },
+        "nav_deal_3": {
+          "type": "nav_deal",
+          "settings": {
+            "product": "zestaw-perfum",
+            "variant": "3 flakony",
+            "title": "Zestaw 3 perfum",
+            "badge": "",
+            "image": ""
+          }
+        }
+      },
+      "block_order": [
+        "nav_category_gifts",
+        "nav_category_her",
+        "nav_category_him",
+        "nav_category_unisex",
+        "nav_family_vanilla",
+        "nav_family_fresh",
+        "nav_family_woody",
+        "nav_family_floral",
+        "nav_family_oriental",
+        "nav_family_fruity",
+        "nav_deal_2",
+        "nav_deal_3"
+      ],
       "settings": {
         "logo_position": "top-center",
         "menu": "main-menu",
         "search_style": "icon",
-        "show_category_row": true,
+        "show_category_row": false,
         "category_menu": "main-menu",
         "menu_type_desktop": "drawer",
         "sticky_header_type": "always",
         "show_line_separator": false,
         "color_scheme": "scheme-xmas",
-        "menu_color_scheme": "scheme-4",
+        "menu_color_scheme": "scheme-1",
         "enable_country_selector": false,
         "enable_language_selector": false,
         "enable_customer_avatar": false,
         "mobile_logo_position": "center",
         "margin_bottom": 0,
         "padding_top": 0,
-        "padding_bottom": 0
+        "padding_bottom": 0,
+        "nav_accent": "#d4a72c",
+        "nav_accent_text": "#121212",
+        "nav_card_bg": "#0f3d27",
+        "nav_search_placeholder": "Znajdź swój zapach",
+        "nav_show_card": true,
+        "nav_card_eyebrow": "Porównanie cen",
+        "nav_card_title": "Szukaj i porównaj",
+        "nav_card_text": "Porównaj cenę swojego zapachu z oryginałem",
+        "nav_card_button": "Szukaj",
+        "nav_label_categories": "Kategorie",
+        "nav_label_families": "Rodziny zapachów",
+        "nav_label_deals": "Zestawy perfum",
+        "nav_deal_sub": "Cena zestawu · oszczędzasz [percent]%",
+        "nav_label_more": "Więcej"
       }
     },
     "mgx_search": {

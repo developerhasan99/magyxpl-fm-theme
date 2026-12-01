@@ -173,6 +173,149 @@
 }
 
 /* ------------------------------------------------------------------ */
+/* 1b. Search-pill header (search_style = icon): magyxco.nl's header from tryscent.co (12.2026), qcollection bar
+   layout. Accent menu circle, logo (left), translucent account + cart circles.
+   magyx.pl keeps its own search pill: .pm-hsearch, the grid areas (pill = row 2 below 990, between logo and icons
+   from 990), the header paddings and row gaps stay in the inline style of sections/header.liquid, so nothing here
+   sets them. Accent colours come from the header settings as --pm-nav-accent / --pm-nav-accent-text on .header-wrapper. */
+/* ------------------------------------------------------------------ */
+
+.premium .header.header.pm-header--icon-search {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 10px;
+}
+
+.premium .pm-header--icon-search header-drawer {
+  margin-left: 0;
+}
+
+.premium .pm-header--icon-search .header__heading,
+.premium .pm-header--icon-search .header__heading-link {
+  justify-self: start;
+  text-align: left;
+}
+
+/* Logo size and spacing below 990 only: from 990 the pill sits between logo and icons and is centred in that space,
+   so the logo keeps its old size (section 1, max 40px) and the pill stays exactly where it was. */
+@media (max-width: 989px) {
+  .premium .pm-header--icon-search .header__heading-link {
+    padding-left: 4px;
+  }
+
+  .premium .pm-header--icon-search .header__heading-logo {
+    height: 20px;
+    max-height: none;
+  }
+}
+
+/* Menu button: 44px accent circle, 20px glyph in the accent text colour */
+.premium .pm-header--icon-search .header__icon--menu {
+  border-radius: 50%;
+  background: var(--pm-nav-accent, #d4a72c);
+  color: var(--pm-nav-accent-text, #121212);
+}
+
+.premium .pm-header--icon-search .header__icon--menu .icon,
+.premium .pm-header--icon-search .header__icon--menu .pm-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Account + cart: 44px translucent circles. The 8px gap only below 990: from 990 the empty localization wrapper and
+   the hidden search modal would add gaps and push the centred search pill 8px left. */
+.premium .pm-header--icon-search .header__icons {
+  margin-right: 0;
+}
+
+@media (max-width: 989px) {
+  .premium .pm-header--icon-search .header__icons {
+    gap: 8px;
+  }
+}
+
+.premium .pm-header--icon-search .header__icons .header__icon {
+  border-radius: 50%;
+  background: rgba(var(--color-foreground), 0.1);
+  transition: background var(--pm-dur) var(--pm-ease);
+}
+
+.premium .pm-header--icon-search .header__icons .header__icon:hover {
+  background: rgba(var(--color-foreground), 0.18);
+}
+
+.premium .pm-header--icon-search .header__icons .header__icon .icon,
+.premium .pm-header--icon-search .header__icons .header__icon .pm-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Cart count on the circle: header text colour, number in the header background colour */
+.premium .pm-header--icon-search .header__icons .cart-count-bubble {
+  top: 0;
+  right: 0;
+  background: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+}
+
+/* Currency selector: desktop only (the drawer carries it on phones) */
+.premium .pm-header--icon-search .header__icons .desktop-localization-wrapper {
+  display: none;
+}
+
+@media (min-width: 750px) and (max-width: 989px) {
+  .premium .pm-header--icon-search .header__heading-link {
+    padding-right: 8px;
+  }
+
+  .premium .pm-header--icon-search .header__heading-logo {
+    height: 24px;
+  }
+}
+
+@media (min-width: 750px) {
+  .premium .pm-header--icon-search .header__icons .desktop-localization-wrapper {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Currency: the same translucent 44px shape as the icon circles, as a pill */
+  .premium .pm-header--icon-search .header-localization .disclosure__button {
+    box-sizing: border-box;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 14px 0 16px;
+    gap: 6px;
+    border-radius: 100px;
+    background: rgba(var(--color-foreground), 0.1);
+    color: rgb(var(--color-foreground));
+    text-decoration: none;
+  }
+
+  .premium .pm-header--icon-search .header-localization .disclosure__button:hover {
+    background: rgba(var(--color-foreground), 0.18);
+  }
+
+  /* Dawn pins the caret absolutely at the right edge; inside the pill it sits in the flex row after the label */
+  .premium .pm-header--icon-search .header-localization .disclosure__button .icon-caret {
+    position: static;
+    flex: none;
+    width: 10px;
+    height: 6px;
+  }
+}
+
+@media (min-width: 990px) {
+  .premium .header.header.pm-header--icon-search {
+    min-height: 72px;
+  }
+
+  .premium .scrolled-past-header .header.header.pm-header--icon-search {
+    min-height: 64px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* 2. Mobile category row: 32px, horizontal scroll-snap, 12/16 500 uppercase .08em, hidden from 990 */
 /* ------------------------------------------------------------------ */
 
@@ -252,7 +395,8 @@
   width: 100%;
   height: 100%;
   display: block;
-  background: var(--pm-overlay);
+  /* qcollection dims the page behind the menu clearly; the shared --pm-overlay (.2) barely shows. */
+  background: rgba(0, 0, 0, 0.5);
   z-index: 4;
   animation: pm-drawer-fade var(--pm-dur-slow) var(--pm-ease) both;
 }
@@ -543,96 +687,6 @@
 
 .premium .pm-drawer__footlink:hover {
   color: rgb(var(--color-foreground));
-}
-
-/* tryscent.eu: the drawer is built from the header menu (Dawn link list), so level 2 can nest a level 3,
-   and the foot carries Dawn's country / language selectors and (when set) social icons.
-   .header beats Dawn's .header--has-social / .header--has-localizations padding on the utility block. */
-.premium .pm-drawer__sublist--nested {
-  padding: 0 0 4px 16px;
-}
-
-.premium .pm-drawer__sublist--nested .pm-drawer__sublink {
-  min-height: 40px;
-  font-size: 13px;
-  color: var(--pm-muted);
-}
-
-.premium .pm-drawer__sublist--nested .pm-drawer__sublink:hover {
-  color: rgb(var(--color-foreground));
-}
-
-.premium .pm-drawer__sublink--all {
-  font-weight: 500;
-}
-
-.premium .header .pm-drawer__foot {
-  align-items: center;
-  padding: 20px 0 0;
-  background: transparent;
-}
-
-.premium .header .pm-drawer__localization {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin: 0;
-  padding: 0;
-}
-
-.premium .header .pm-drawer__localization .localization-form {
-  margin: 0;
-  padding: 0;
-}
-
-/* Country / language button: same frame as the footer selector (pm-s-footer.css), on the light drawer */
-.premium .header .pm-drawer__localization .localization-selector.link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  box-sizing: border-box;
-  min-height: 36px;
-  margin: 0;
-  padding: 6px 12px;
-  border: 1px solid var(--pm-line);
-  border-radius: var(--pm-radius-sm);
-  background: transparent;
-  box-shadow: none;
-  color: rgb(var(--color-foreground));
-  text-decoration: none;
-  font-size: 13px;
-  line-height: 20px;
-  font-weight: 500;
-  letter-spacing: 0;
-}
-
-.premium .header .pm-drawer__localization .localization-selector.link::before,
-.premium .header .pm-drawer__localization .localization-selector.link::after {
-  display: none;
-}
-
-.premium .header .pm-drawer__localization .localization-selector.link:hover {
-  border-color: var(--pm-ink);
-}
-
-.premium .header .pm-drawer__localization .localization-selector.link span {
-  font-size: 13px;
-  line-height: 20px;
-}
-
-.premium .header .pm-drawer__localization .localization-selector.link .icon-caret {
-  position: static;
-  flex: none;
-  width: 10px;
-  height: 6px;
-  margin: 0;
-  transform: none;
-  color: var(--pm-muted);
-}
-
-.premium .header .pm-drawer__social {
-  flex-basis: 100%;
-  margin: 0 0 0 -12px;
 }
 
 @media (min-width: 990px) {

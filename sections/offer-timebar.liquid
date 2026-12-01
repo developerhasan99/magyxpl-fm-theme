@@ -146,33 +146,39 @@
     #shopify-section-{{ section.id }} .mgx-tb__offer {
       flex: 1 1 50%;
       justify-content: flex-end;
-      padding: 10px 44px 10px 24px;
+      padding: 7px 44px 7px 24px;
       clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
     }
     #shopify-section-{{ section.id }} .mgx-tb__eyebrow {
       font-size: 12px;
     }
+    /* tryscent.co's desktop sizes (12.2026): with them the countdown and the goal line share one row at 1440. */
     #shopify-section-{{ section.id }} .mgx-tb__deal,
     #shopify-section-{{ section.id }} .mgx-tb__lead {
-      font-size: 16px;
-      line-height: 22px;
+      font-size: 15px;
+      line-height: 20px;
     }
     #shopify-section-{{ section.id }} .mgx-tb__timer {
       flex: 1 1 50%;
       justify-content: flex-start;
-      padding: 8px 24px 8px 22px;
+      gap: 10px;
+      padding: 5px 24px 5px 22px;
     }
     #shopify-section-{{ section.id }} .mgx-tb__ends {
       font-size: 11px;
     }
     #shopify-section-{{ section.id }} .mgx-tb__num {
-      min-width: 34px;
-      font-size: 18px;
-      line-height: 22px;
+      min-width: 30px;
+      padding: 2px 4px;
+      font-size: 16px;
+      line-height: 18px;
+    }
+    #shopify-section-{{ section.id }} .mgx-tb__cap {
+      margin-top: 2px;
     }
     #shopify-section-{{ section.id }} .mgx-tb__sep {
-      font-size: 18px;
-      line-height: 30px;
+      font-size: 16px;
+      line-height: 24px;
     }
     #shopify-section-{{ section.id }} .mgx-tb__badges {
       display: flex;
@@ -181,6 +187,16 @@
       margin-left: 16px;
       padding-left: 16px;
       border-left: 1px solid rgba(255, 255, 255, 0.15);
+    }
+  }
+  /* magyx.pl: "KOŃCZY SIĘ ZA" is ~40px wider than the Dutch label, so from 1360 (goal line beside the countdown)
+     the timer half takes 55%; the offer text still fits its 45%. */
+  @media screen and (min-width: 1360px) {
+    #shopify-section-{{ section.id }} .mgx-tb__offer {
+      flex-basis: 45%;
+    }
+    #shopify-section-{{ section.id }} .mgx-tb__timer {
+      flex-basis: 55%;
     }
   }
 </style>

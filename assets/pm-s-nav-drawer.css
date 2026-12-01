@@ -1,0 +1,539 @@
+/* Menu drawer content (snippets/header-drawer.liquid). Layout, sizes and type 1:1 with the qcollectionparfums.nl
+   drawer, colours from the header settings: --pm-nav-accent, --pm-nav-accent-text, --pm-nav-card-bg (inline on #menu-drawer).
+   The drawer shell (position, slide, backdrop) stays in pm-header.css. */
+
+.premium .header-wrapper .menu-drawer.pm-nav {
+  background: #ffffff;
+  color: #1e1e1e;
+}
+
+@media (min-width: 750px) {
+  .premium .header-wrapper .menu-drawer.pm-nav {
+    width: 440px;
+  }
+}
+
+/* The whole panel scrolls, head included */
+.premium .pm-nav .pm-nav__inner {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.premium .pm-nav__body {
+  box-sizing: border-box;
+  padding: 18px 20px 32px;
+}
+
+/* ---------- head: account left, round grey close right ---------- */
+.premium .pm-nav__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.premium .pm-nav__login {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: #000000;
+  text-decoration: none;
+}
+
+.premium .pm-nav__login-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #000000;
+  border-radius: 50%;
+}
+
+.premium .pm-nav__login-text {
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--pm-nav-accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+.premium .pm-nav .pm-nav__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f3f3f3;
+  color: #1e1e1e;
+  cursor: pointer;
+}
+
+.premium .pm-nav .pm-nav__close:hover {
+  background: #e8e8e8;
+}
+
+/* ---------- search pill ---------- */
+.premium .pm-nav__search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  height: 38px;
+  margin-top: 6px;
+  padding: 0 0 0 18px;
+  border-radius: 100px;
+  background: #f3f3f3;
+  color: #777777;
+  text-decoration: none;
+}
+
+.premium .pm-nav__search-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.premium .pm-nav__search-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--pm-nav-accent);
+  color: var(--pm-nav-accent-text);
+}
+
+/* ---------- price comparison card (their black promo card) ---------- */
+.premium .pm-nav__card {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  margin-top: 14px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--pm-nav-card-bg);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.premium .pm-nav__card-k {
+  display: block;
+  padding-right: 80px;
+  color: var(--pm-nav-accent);
+  font-size: 10px;
+  line-height: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.premium .pm-nav__card-b {
+  display: block;
+  /* Starts below the absolutely placed button pill, so a longer heading from the editor never runs under it. */
+  margin-top: 10px;
+  color: #ffffff;
+  font-size: 32px;
+  line-height: 30px;
+  font-weight: 900;
+  letter-spacing: -0.96px;
+  text-transform: uppercase;
+}
+
+.premium .pm-nav__card-hl {
+  color: var(--pm-nav-accent);
+}
+
+.premium .pm-nav__card-s {
+  display: block;
+  margin-top: 7px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 600;
+}
+
+.premium .pm-nav__card-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: var(--pm-nav-accent);
+  color: var(--pm-nav-accent-text);
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 900;
+}
+
+/* ---------- group labels ---------- */
+.premium .pm-nav__heading {
+  margin: 18px 2px 10px;
+  color: #888888;
+  font-size: 11px;
+  line-height: 18px;
+  font-weight: 800;
+  letter-spacing: 1.76px;
+  text-transform: uppercase;
+}
+
+.premium .pm-nav__card + .pm-nav__nav > .pm-nav__heading:first-child {
+  margin-top: 14px;
+}
+
+/* ---------- bordered rows ---------- */
+.premium .pm-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.premium .pm-nav__item {
+  margin: 0;
+}
+
+.premium .pm-nav__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 70px;
+  padding: 11px 12px;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #000000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.premium .pm-nav__row:hover {
+  border-color: #c8c8c8;
+}
+
+.premium .pm-nav__row:focus-visible,
+.premium .pm-nav__chip:focus-visible,
+.premium .pm-nav__search:focus-visible,
+.premium .pm-nav__card:focus-visible,
+.premium .pm-nav__login:focus-visible,
+.premium .pm-nav .pm-nav__close:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+}
+
+.premium .pm-nav__thumb {
+  display: block;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #f3f3f3;
+}
+
+.premium .pm-nav__thumb--deal {
+  width: 52px;
+  height: 52px;
+}
+
+.premium .pm-nav__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.premium .pm-nav__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: #000000;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+}
+
+.premium .pm-nav__chev {
+  display: block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: #888888;
+}
+
+/* Rows without a thumbnail ("Mer") */
+.premium .pm-nav__row--plain {
+  min-height: 56px;
+  padding: 11px 12px 11px 16px;
+}
+
+/* ---------- bundle rows ----------
+   Wide list: image | name + sub | price pill | chevron (their layout).
+   Narrow list (phones under ~430px): the pill moves under the name, so long names like DOFTGARDEROB keep one word per line. */
+.premium .pm-nav__list--deals {
+  container-type: inline-size;
+}
+
+.premium .pm-nav__row--deal {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: 'thumb text price chev';
+  column-gap: 12px;
+  min-height: 0;
+  padding: 12px;
+}
+
+.premium .pm-nav__row--deal .pm-nav__thumb {
+  grid-area: thumb;
+}
+
+.premium .pm-nav__row--deal .pm-nav__deal-text {
+  grid-area: text;
+}
+
+.premium .pm-nav__row--deal .pm-nav__price {
+  grid-area: price;
+}
+
+.premium .pm-nav__row--deal .pm-nav__chev {
+  grid-area: chev;
+}
+
+@container (max-width: 379px) {
+  .premium .pm-nav__row--deal {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'thumb text chev'
+      'thumb price chev';
+    row-gap: 8px;
+  }
+
+  .premium .pm-nav__row--deal .pm-nav__price {
+    justify-self: start;
+  }
+}
+
+.premium .pm-nav__tag {
+  position: absolute;
+  top: -7px;
+  left: 11px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #000000;
+  color: var(--pm-nav-accent);
+  font-size: 9px;
+  line-height: 14px;
+  font-weight: 800;
+  letter-spacing: 1.08px;
+  text-transform: uppercase;
+}
+
+.premium .pm-nav__deal-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.premium .pm-nav__deal-name {
+  color: #000000;
+  font-size: 17px;
+  line-height: 20px;
+  font-weight: 800;
+  letter-spacing: -0.195px;
+  text-transform: uppercase;
+}
+
+.premium .pm-nav__deal-sub {
+  color: #888888;
+  font-size: 11px;
+  line-height: 17px;
+  font-weight: 600;
+  letter-spacing: 0.33px;
+}
+
+.premium .pm-nav__price {
+  flex: none;
+  padding: 6px 9px;
+  border-radius: 100px;
+  background: var(--pm-nav-accent);
+  color: var(--pm-nav-accent-text);
+  font-size: 12px;
+  line-height: 19px;
+  white-space: nowrap;
+}
+
+.premium .pm-nav__price s {
+  color: rgba(0, 0, 0, 0.6);
+  font-weight: 600;
+}
+
+.premium .pm-nav__price b {
+  font-weight: 800;
+}
+
+/* ---------- scent family chips ---------- */
+.premium .pm-nav__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.premium .pm-nav__chip-item {
+  margin: 0;
+}
+
+.premium .pm-nav__chip {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #e6e6e6;
+  border-radius: 100px;
+  background: #ffffff;
+  color: #000000;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.premium .pm-nav__chip-emoji {
+  margin-right: 6px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.premium .pm-nav__chip:hover {
+  border-color: #000000;
+}
+
+/* ---------- accordions (sub_menu_items) ---------- */
+.premium .pm-nav__acc {
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.premium .pm-nav__acc > .pm-nav__acc-head {
+  border: 0;
+  list-style: none;
+}
+
+.premium .pm-nav__acc > .pm-nav__acc-head::-webkit-details-marker {
+  display: none;
+}
+
+.premium .pm-nav__acc[open] > .pm-nav__acc-head .pm-nav__chev--down {
+  transform: rotate(180deg);
+}
+
+.premium .pm-nav__sublist {
+  margin: 0;
+  padding: 0 16px 8px;
+  list-style: none;
+}
+
+.premium .pm-nav__sublink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-top: 1px solid #f0f0f0;
+  color: #1e1e1e;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.premium .pm-nav__sublink:hover,
+.premium .pm-nav__sublink[aria-current='page'] {
+  color: #777777;
+}
+
+/* ---------- country / currency ---------- */
+.premium .pm-nav__loc {
+  margin-top: 18px;
+}
+
+.premium .pm-nav__loc .pm-nav__loc-form {
+  display: flex;
+  flex: none;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 56px;
+  margin: 0;
+  padding: 0 12px 0 16px;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+}
+
+.premium .pm-nav__loc-label {
+  margin: 0;
+  color: #000000;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.premium .pm-nav__loc .disclosure__button.localization-form__select {
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  height: 38px;
+  min-height: 38px;
+  margin: 0;
+  padding: 0 32px 0 16px;
+  border: 1px solid #e6e6e6;
+  border-radius: 100px;
+  background: #ffffff;
+  color: #000000;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.premium .pm-nav__loc .localization-form__select::before,
+.premium .pm-nav__loc .localization-form__select::after {
+  display: none;
+}
+
+/* The list opens upwards from the last row and stays inside the drawer */
+.premium .pm-nav__loc .disclosure__list-wrapper {
+  right: 0;
+  left: auto;
+}
