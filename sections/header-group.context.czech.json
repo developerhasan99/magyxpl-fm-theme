@@ -15,8 +15,12 @@
   "sections": {
     "offer_timebar_4WVn7P": {
       "settings": {
-        "prepend_text": "Letní výprodej:",
-        "append_text": "Kupte 2, 1 zdarma"
+        "top_banner_text": "Vánoční výprodej je tady",
+        "prepend_text": "30% SLEVA OD 2 PARFÉMŮ",
+        "append_text": "",
+        "goal_kite_ship": "Ještě [x] do dopravy zdarma!",
+        "goal_kite_gift": "Ještě [x] do beauty boxu zdarma!",
+        "goal_kite_done": "Doprava zdarma + beauty box zdarma odemčeno 🎉"
       },
       "blocks": {
         "payment_icon_MmG3KL": {
