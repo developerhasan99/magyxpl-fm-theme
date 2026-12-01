@@ -18,6 +18,11 @@
   Texts are written in the shop language (Weglot does not translate text written by JS), so when "Language" is set
   the line stays off pages Weglot translated into another language.
 
+  Goal source = "Kite goals" (goal_source: kite, port of tryscent.co 12.2026): no discount steps. The markers are
+  Kite's goals for this market (free shipping, free gift by cart value), the fill follows the cart value and the
+  sentence is the next goal's text (goal_kite_gift / goal_kite_ship, [x] = amount still needed) or goal_kite_done.
+  A market without Kite goals gets no line.
+
   Accepts:
   - section: {Object} the hosting offer-timebar section (required)
   - minimal: {Boolean} true inside the minimal bar: colours follow its colour scheme
@@ -31,15 +36,21 @@
   elsif st.goal_line_enable and tg_markets contains localization.market.handle
     assign tg_on = true
   endif
-  if st.goal_steps == blank or st.goal_text_empty == blank
-    assign tg_on = false
+  assign tg_kite = false
+  if st.goal_source == 'kite'
+    assign tg_kite = true
+  endif
+  if tg_kite == false
+    if st.goal_steps == blank or st.goal_text_empty == blank
+      assign tg_on = false
+    endif
   endif
 
   # Per-bottle "was" price (shopper's currency) from the Choose & Save product: compare-at of its smallest bottle
-  # count, divided by that count ("3 flaskor" 644,97 kr -> 214,99 kr).
+  # count, divided by that count ("3 flaskor" 644,97 kr -> 214,99 kr). Steps mode only.
   assign tg_ref = 0
   assign tg_handle = st.goal_bs_handle | strip
-  if tg_on and tg_handle != blank
+  if tg_on and tg_kite == false and tg_handle != blank
     assign tg_bs = all_products[tg_handle]
     assign tg_best = 999
     for v in tg_bs.variants
@@ -119,6 +130,7 @@
     data-total="{{ cart.total_price }}"
     data-steps="{{ st.goal_steps | escape }}"
     data-ref="{{ tg_ref }}"
+    {% if tg_kite %}data-source="kite"{% endif %}
     data-cart-url="{{ routes.cart_url }}"
     style="--tg-fg: {{ tg_fg }}; --tg-bg: {{ tg_bg }}; --tg-rule: {{ tg_rule }}; --tg-track: {{ tg_track }}; --tg-edge: {{ tg_edge }};"
     role="button"
@@ -143,7 +155,38 @@
       </svg>
     </span>
     <span class="tb-goal__body">
-      <span class="tb-goal__text" data-tg-text aria-live="polite"></span>
+      {%- if tg_kite -%}
+        {%- comment -%}
+          Kite goals: every sentence is page HTML from the section settings (Shopify translates them per language);
+          each text part is its own block, the amount is its own element. The script shows one line and writes the
+          amount.
+        {%- endcomment -%}
+        <div class="tb-goal__text tb-goal__kite" data-tg-kite aria-live="polite">
+          {%- assign tg_kinds = 'gift|ship' | split: '|' -%}
+          {%- for kind in tg_kinds -%}
+            {%- liquid
+              if kind == 'gift'
+                assign tg_ktext = st.goal_kite_gift | default: ''
+              else
+                assign tg_ktext = st.goal_kite_ship | default: ''
+              endif
+              assign tg_kparts = tg_ktext | replace: '[x]', '|~x|' | split: '|'
+            -%}
+            <div class="tb-goal__kline" data-kline="{{ kind }}" hidden>
+              {%- for part in tg_kparts -%}
+                {%- if part == '~x' -%}
+                  <div class="tb-goal__t tb-goal__hot" data-left></div>
+                {%- elsif part != '' -%}
+                  <div class="tb-goal__t">{{ part | escape }}</div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endfor -%}
+          <div class="tb-goal__kline" data-kline="done" hidden><div class="tb-goal__t">{{ st.goal_kite_done | escape }}</div></div>
+        </div>
+      {%- else -%}
+        <span class="tb-goal__text" data-tg-text aria-live="polite"></span>
+      {%- endif -%}
       <span class="tb-goal__rail" aria-hidden="true">
         <span class="tb-goal__track"><span class="tb-goal__fill" data-tg-fill></span></span>
         <span class="tb-goal__marks" data-tg-marks></span>

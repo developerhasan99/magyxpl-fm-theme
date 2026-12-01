@@ -11,9 +11,11 @@
   "sections": {
     "black_friday_hero": {
       "type": "black-friday-hero",
+      "disabled": true,
       "blocks": {
         "tier_1": {
           "type": "tier",
+          "disabled": true,
           "settings": {
             "label": "Kup 2",
             "value": "25 %",
@@ -23,6 +25,7 @@
         },
         "tier_2": {
           "type": "tier",
+          "disabled": true,
           "settings": {
             "label": "Kup 4",
             "value": "30 %",
@@ -33,14 +36,15 @@
         "tier_3": {
           "type": "tier",
           "settings": {
-            "label": "Kup 6",
-            "value": "35 %",
+            "label": "OD 2 PERFUM",
+            "value": "30%",
             "badge": "",
-            "highlight": false
+            "highlight": true
           }
         },
         "tier_4": {
           "type": "tier",
+          "disabled": true,
           "settings": {
             "label": "Kup 8+",
             "value": "40 %",
@@ -56,46 +60,58 @@
         "tier_4"
       ],
       "settings": {
-        "image": "shopify://shop_images/Magyx-BF-Red-01.webp",
-        "mobile_image": "shopify://shop_images/MAGYX_Perfume_Collection_Glow.webp",
+        "image": "shopify://shop_images/geschenkguide-hero-desktop.webp",
+        "mobile_image": "shopify://shop_images/geschenkguide-hero-mobile.webp",
         "min_height": 600,
-        "accent_color": "#ff3b3b",
-        "background_color": "#070707",
+        "accent_color": "#e0323c",
+        "background_color": "#0b1e18",
         "display_font": "anton_n4",
-        "eyebrow": "Tylko w tym tygodniu",
-        "title": "Black Friday",
-        "subtitle": "Im więcej kupujesz, tym więcej oszczędzasz.",
-        "note": "<p>Dodaj 2 perfumy do koszyka i otrzymaj <strong>25 % rabatu</strong>, a przy zakupie 8 lub więcej nawet <strong>40 %</strong>. Rabat zostanie naliczony automatycznie przy kasie.</p>",
-        "button_text": "Kup na Black Friday",
+        "eyebrow": "Tylko na Święta",
+        "title": "Świąteczna wyprzedaż",
+        "subtitle": "30% RABATU NA CAŁE ZAMÓWIENIE",
+        "note": "<p><strong>Beauty Box GRATIS przy zamówieniu od 200 zł</strong></p>",
+        "button_text": "Zobacz świąteczną ofertę",
         "button_link": "shopify://collections/bestseller-singles",
-        "shipping_text": "Darmowa dostawa od 150 PLN"
+        "shipping_text": "Darmowa dostawa od 150 zł"
       }
     },
     "homepage_hero_pm": {
       "type": "homepage-hero",
-      "disabled": true,
+      "name": "Homepage Hero",
       "settings": {
-        "background_color": "#fcfbf9",
-        "fade_color": "#121212",
-        "show_review_pill": false,
-        "text_color": "#ffffff",
-        "background_image": "shopify://shop_images/Magyx-BF-Red-01.webp",
-        "mobile_background_image": "shopify://shop_images/MAGYX_Perfume_Collection_Glow.webp",
-        "review_text": "LOVED BY 10,000 CUSTOMERS",
+        "layout": "overlay",
+        "text_tone": "dark",
+        "mobile_buttons": "bottom",
+        "color_scheme": "scheme-1",
+        "background_color": "#e6dbd9",
+        "background_image": "shopify://shop_images/Magyx_Christmas_PC_hero.jpg",
+        "mobile_background_image": "shopify://shop_images/Magyx_Christmas_Mobile_hero.jpg",
+        "image_position": "right",
+        "mobile_height_vw": 120,
+        "mobile_height_add": 250,
+        "mobile_image_position": "bottom",
+        "mobile_fit_screen": true,
+        "overlay_style": "solid",
+        "overlay_opacity": 0,
+        "mobile_overlay_opacity": 0,
+        "min_height": 480,
+        "mobile_min_height": 620,
+        "eyebrow": "",
+        "review_text": "10 000+ ZADOWOLONYCH KLIENTÓW",
         "title": "Znajdź zapach, dzięki któremu zostaniesz zapamiętany.",
+        "title_color": "#121212",
         "subtitle": "Francuskie esencje z Grasse, 20% zaperfumowania (Eau de Parfum). Odkryj prawdziwą jakość bez przepłacania za logo.",
+        "subtitle_color": "#3a3a3a",
+        "star_color": "#d4a72c",
+        "button_color": "#14502f",
         "button_text": "Dla niego",
         "button_link": "shopify://collections/man",
         "secondary_button_text": "Dla niej",
         "secondary_button_link": "shopify://collections/woman",
-        "padding_top": 120,
-        "padding_bottom": 100,
-        "mobile_padding_top": 60,
-        "mobile_padding_bottom": 400,
-        "mobile_image_offset": 160,
-        "mobile_image_fill": "#0b0200",
-        "mobile_buttons_bottom": true,
-        "mobile_buttons_offset": 24
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0
       }
     },
     "marquee_labels_pm": {
@@ -463,8 +479,8 @@
         "background_color": "#ffffff",
         "makes_diferent_title": "Co wyróżnia MagyX?",
         "makes-different-image": "shopify://shop_images/Magyx_Website_05.webp",
-        "makes-different-btn-text": "2 + 1 GRATIS: zobacz zestawy",
-        "makes-different-btn-link": "shopify://collections/bundle-save",
+        "makes-different-btn-text": "Zobacz zestawy prezentowe",
+        "makes-different-btn-link": "shopify://pages/pomysly-na-prezent",
         "padding_top": 72,
         "padding_bottom": 72
       }

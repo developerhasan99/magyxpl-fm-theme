@@ -1,0 +1,215 @@
+{%- layout none -%}
+{%- comment -%}
+  Search index for the search overlay (sections/mgx-search.liquid, assets/mgx-search.js), port of magyxco.nl.
+  JSON only, at /collections/all?view=mgx-search-index; the overlay fetches it on first intent
+  (pointer or focus on a search trigger, or on open), so no other page pays for it.
+
+  {"v":1,"items":[{"id","url","title","number","inspiration","brand","type","image","price",
+  "compare","bestseller","available","g","rp","di","v","tags"}, ...]}
+  - title: through snippets/polish-store-text (German store labels in Polish, as on the product cards).
+  - inspiration: custom.inspired_by (metaobject) name, as on the cards and the product page; custom.inspired_by_name
+    when the metaobject is missing.
+  - g: "man" | "woman" | "unisex" | "" from the product type (DLA MĘŻCZYZN / DLA KOBIET, older FÜR MÄNNER /
+    FÜR FRAUEN) and the gender tags (Für Männer, fuer-maenner, dla-mezczyzn, men / Für Frauen, fuer-frauen,
+    dla-kobiet, women, unisex); unisex, or both, = unisex.
+  - rp / di / v: the search price comparison (assets/mgx-compare.js, step B of the overlay). rp = the
+    designer retail price (custom.original_retail_price, in shop currency, rounded up to ,99 and formatted
+    exactly as on the product page's "inspired by" block), only on PLN requests, "" otherwise; di = the designer
+    bottle (custom.inspired_by image, shown blurred); v = [[variant id, variant title, price in cents, available], ...].
+    di and v are only filled when rp is.
+  - number: the digits after "Nr" (or "No.") in the title, leading zeros stripped ("Nr 275M" -> "275";
+    "Nr. 105", "Nr057W" and "No. 087" also count); "" when there is none.
+  - brand: from the first marke:<slug> tag (every slug word capitalised, plus a few house spellings).
+  - price: "Od ..." (products.product.price.from_price_html) when the variants differ in price; compare: ""
+    unless the compare-at price is higher (as the cards' price snippet shows it).
+  - tags: every tag except the internal ones (dfw-active, hidden, hide-bundle, bundle-price-show,
+    bundle-no-show, voids-exclude, fixed-bundle, fixed, local-image, en, onsale, special-offer,
+    searchanise-ignore, test-*; case and _/- ignored).
+  Skips every product tagged hidden, Bundle_Price_Show or Bundle_no_show (gift wrap, free and mystery
+  products, bundle shells: the theme's predictive search skips the same tags), mystery-box, and every bundle
+  (product type Bundle or tag bundle). One page of paginate holds at most 250 products per collection.
+  Every string goes through | json.
+
+  The scent family (custom.fragrance_family: Orientalne, Kwiatowe, Drzewne, ...) joins the tags, so the scent
+  pills find a family.
+{%- endcomment -%}
+{%- assign digits = '0123456789' -%}
+{%- assign item_sep = '' -%}
+{%- assign index_handles = 'all' | split: ',' -%}
+{%- assign seen_ids = ',' -%}
+{"v":1,"items":[
+{%- for index_handle in index_handles -%}
+{%- paginate collections[index_handle].products by 250 -%}
+  {%- for product in collections[index_handle].products -%}
+    {%- assign seen_key = ',' | append: product.id | append: ',' -%}
+    {%- if seen_ids contains seen_key -%}{%- continue -%}{%- endif -%}
+    {%- assign seen_ids = seen_ids | append: product.id | append: ',' -%}
+    {%- if product.tags contains 'hidden' or product.tags contains 'Hidden' or product.tags contains 'mystery-box' -%}{%- continue -%}{%- endif -%}
+    {%- if product.tags contains 'Bundle_Price_Show' or product.tags contains 'Bundle_no_show' -%}{%- continue -%}{%- endif -%}
+    {%- if product.type == 'Bundle' or product.tags contains 'bundle' -%}{%- continue -%}{%- endif -%}
+    {%- capture title_json -%}{%- render 'polish-store-text', text: product.title, format: 'json' -%}{%- endcapture -%}
+    {%- liquid
+      assign number = ''
+      assign number_src = ''
+      if product.title contains 'Nr'
+        assign number_src = product.title | split: 'Nr' | last
+      elsif product.title contains 'No.'
+        assign number_src = product.title | split: 'No.' | last
+      endif
+      if number_src != ''
+        assign after = number_src | strip
+        assign after_head = after | slice: 0, 1
+        if after_head == '.'
+          assign after = after | remove_first: '.' | strip
+        endif
+        assign after_chars = after | split: ''
+        for c in after_chars
+          if digits contains c
+            assign number = number | append: c
+          else
+            break
+          endif
+        endfor
+        if number != ''
+          assign number = number | plus: 0 | append: ''
+        endif
+      endif
+
+      assign inspiration = ''
+      assign insp = product.metafields.custom.inspired_by.value
+      if insp != blank and insp.name != blank
+        assign inspiration = insp.name | append: ''
+      elsif product.metafields.custom.inspired_by_name != blank
+        assign inspiration = product.metafields.custom.inspired_by_name.value | append: ''
+      endif
+
+      assign brand_slug = ''
+      assign bestseller = false
+      for t in product.tags
+        assign tl = t | downcase | strip
+        if tl == 'bestseller'
+          assign bestseller = true
+        endif
+        assign tl_head = tl | slice: 0, 6
+        if brand_slug == '' and tl_head == 'marke:'
+          assign brand_slug = tl | remove_first: 'marke:' | strip
+        endif
+      endfor
+      assign brand = ''
+      case brand_slug
+        when ''
+          assign brand = ''
+        when 'ysl'
+          assign brand = 'YSL'
+        when 'jpgaultier'
+          assign brand = 'Jean Paul Gaultier'
+        when 'lancome'
+          assign brand = 'Lancôme'
+        when 'hermes'
+          assign brand = 'Hermès'
+        when 'dolce-gabbana'
+          assign brand = 'Dolce & Gabbana'
+        else
+          assign brand_words = brand_slug | split: '-'
+          for w in brand_words
+            assign brand_word = w | capitalize
+            if brand == ''
+              assign brand = brand_word
+            else
+              assign brand = brand | append: ' ' | append: brand_word
+            endif
+          endfor
+      endcase
+
+      assign image = ''
+      if product.featured_image
+        assign image = product.featured_image | image_url: width: 160
+        assign image_head = image | slice: 0, 2
+        if image_head == '//'
+          assign image = 'https:' | append: image
+        endif
+      endif
+
+      assign price = product.price | money | strip_html
+      if product.price_varies
+        assign price = 'products.product.price.from_price_html' | t: price: price | strip_html
+      endif
+      assign compare = ''
+      if product.compare_at_price > product.price
+        assign compare = product.compare_at_price | money | strip_html
+      endif
+
+      assign g = ''
+      assign g_man = false
+      assign g_woman = false
+      assign g_uni = false
+      assign type_key = product.type | downcase | strip
+      if product.type == 'DLA MĘŻCZYZN' or type_key == 'dla mężczyzn' or product.type == 'FÜR MÄNNER' or type_key == 'für männer'
+        assign g_man = true
+      elsif product.type == 'DLA KOBIET' or type_key == 'dla kobiet' or product.type == 'FÜR FRAUEN' or type_key == 'für frauen'
+        assign g_woman = true
+      endif
+      for t in product.tags
+        assign tg = t | downcase | remove: ' '
+        case tg
+          when 'fürmänner', 'fuer-maenner', 'dla-mezczyzn', 'men'
+            assign g_man = true
+          when 'fürfrauen', 'fuer-frauen', 'dla-kobiet', 'women'
+            assign g_woman = true
+          when 'unisex'
+            assign g_uni = true
+        endcase
+      endfor
+      if g_uni or g_man and g_woman
+        assign g = 'unisex'
+      elsif g_man
+        assign g = 'man'
+      elsif g_woman
+        assign g = 'woman'
+      endif
+
+      assign rp = ''
+      assign di = ''
+      if cart.currency.iso_code == 'PLN' and product.metafields.custom.original_retail_price != blank
+        # Same as the product page: the money value in shop currency (cents), up to the next ,99 (484,36 -> 484,99)
+        assign rp_cents = product.metafields.custom.original_retail_price.value | times: 1 | plus: 99 | divided_by: 100 | times: 100 | minus: 1
+        if rp_cents > 0
+          assign rp = rp_cents | money | strip_html | strip
+        endif
+      endif
+      # The bottle as on the product page's "inspired by" block (custom.inspired_by -> image.value)
+      if rp != '' and insp != blank and insp.image.value != blank
+        assign di = insp.image.value | image_url: width: 160
+        assign di_head = di | slice: 0, 2
+        if di_head == '//'
+          assign di = 'https:' | append: di
+        endif
+      endif
+    -%}
+    {{- item_sep -}}
+    {"id":{{ product.id }},"url":{{ product.url | json }},"title":{{ title_json | strip }},"number":{{ number | json }},"inspiration":{{ inspiration | json }},"brand":{{ brand | json }},"type":{{ product.type | json }},"image":{{ image | json }},"price":{{ price | json }},"compare":{{ compare | json }},"bestseller":{{ bestseller }},"available":{{ product.available }},"g":{{ g | json }},"rp":{{ rp | json }},"di":{{ di | json }},"v":[
+    {%- if rp != '' -%}
+      {%- for variant in product.variants -%}
+        {%- unless forloop.first -%},{%- endunless -%}
+        [{{ variant.id }},{{ variant.title | json }},{{ variant.price }},{{ variant.available }}]
+      {%- endfor -%}
+    {%- endif -%}
+    ],"tags":[
+    {%- assign tag_sep = '' -%}
+    {%- for t in product.tags -%}
+      {%- assign tn = t | downcase | replace: '_', '-' | strip -%}
+      {%- assign tn_head = tn | slice: 0, 5 -%}
+      {%- if tn == 'dfw-active' or tn == 'hidden' or tn == 'hide-bundle' or tn == 'bundle-price-show' or tn == 'bundle-no-show' or tn == 'voids-exclude' or tn == 'fixed-bundle' or tn == 'fixed' or tn == 'local-image' or tn == 'en' or tn == 'onsale' or tn == 'special-offer' or tn == 'searchanise-ignore' or tn_head == 'test-' -%}
+        {%- continue -%}
+      {%- endif -%}
+      {{- tag_sep -}}{{- t | json -}}
+      {%- assign tag_sep = ',' -%}
+    {%- endfor -%}
+    {%- assign family = product.metafields.custom.fragrance_family.value | default: product.metafields.custom.fragrance_family -%}
+    {%- if family != blank -%}{{- tag_sep -}}{{- family | append: '' | json -}}{%- endif -%}
+    ]}
+    {%- assign item_sep = ',' -%}
+  {%- endfor -%}
+{%- endpaginate -%}
+{%- endfor -%}
+]}

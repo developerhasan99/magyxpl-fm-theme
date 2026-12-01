@@ -3506,5 +3506,23 @@
     "tsr_offer_heading": "Nasza najlepsza oferta: skomponuj własny zestaw!",
     "tsr_offer_price_prefix": "Tylko",
     "tsr_offer_price_suffix": "za flakon"
+  },
+  "mgx_search": {
+    "find_fragrance": "Znajdź swój zapach",
+    "compare": {
+      "group": "Nasze zapachy",
+      "title": "Porównanie cen",
+      "back": "Wróć do wyszukiwania",
+      "shop": "MAGYX",
+      "ours": "Nasza cena",
+      "ours_name": "MAGYX Nr {number}",
+      "designer": "Perfumy markowe",
+      "per_100ml": "{price} za 100 ml",
+      "save": "Oszczędzasz {amount} ({percent}%)",
+      "view_product": "Zobacz produkt",
+      "man": "Męskie",
+      "woman": "Damskie",
+      "unisex": "Unisex"
+    }
   }
 }

@@ -64,7 +64,7 @@
           "type": "custom_liquid",
           "disabled": true,
           "settings": {
-            "custom_liquid": "<div class=\"my-6\">\n  <div class=\"flex items-center gap-3 text-base\">\n    <img\n      src=\"https://cdn.shopify.com/s/files/1/0623/0691/0402/files/thimbs_up.png?v=1751372431\"\n      alt=\"Thumbs up badge\"\n      class=\"w-10 h-10 flex-shrink-0\"\n      width=\"40\"\n      height=\"40\" />\n    <div class=\"text-slate-900\">\n      <strong class=\"font-semibold\">Wypróbuj przez 60 dni — bez ryzyka.</strong>\n      <div class=\"[display:none] md:block\">Jeśli produkt nie spełni Twoich oczekiwań, zwrócimy Ci pełną kwotę!</div>\n    </div>\n  </div>\n</div>"
+            "custom_liquid": "<div class=\"my-6\">\n  <div class=\"flex items-center gap-3 text-base\">\n    <img\n      src=\"https://cdn.shopify.com/s/files/1/0623/0691/0402/files/thimbs_up.png?v=1751372431\"\n      alt=\"Thumbs up badge\"\n      class=\"w-10 h-10 flex-shrink-0\"\n      width=\"40\"\n      height=\"40\" />\n    <div class=\"text-slate-900\">\n      <strong class=\"font-semibold\">Wypróbuj przez 60 dni bez ryzyka.</strong>\n      <div class=\"[display:none] md:block\">Jeśli produkt nie spełni Twoich oczekiwań, zwrócimy Ci pełną kwotę!</div>\n    </div>\n  </div>\n</div>"
           }
         },
         "payment_badges_FkCwVc": {
@@ -157,7 +157,7 @@
           "settings": {
             "heading": "Czym jest odpowiednik perfum?",
             "icon": "none",
-            "content": "<p>Ten zapach jest inspirowany tymi samymi nutami i należy do tej samej rodziny zapachowej — stężenie olejków wynoszące 20% (Eau de Parfum) zapewnia wyjątkową trwałość.</p>",
+            "content": "<p>Ten zapach jest inspirowany tymi samymi nutami i należy do tej samej rodziny zapachowej, a stężenie olejków wynoszące 20% (Eau de Parfum) zapewnia wyjątkową trwałość.</p>",
             "page": ""
           }
         },
@@ -265,10 +265,10 @@
         "bundle_total": 5,
         "bundle_discount_qty": 3,
         "discount_percent": 60,
-        "offer_badge": "Dzień wypłaty!",
+        "offer_badge": "Sekretna oferta świąteczna",
         "heading": "Zbuduj swoją garderobę perfum",
         "heading_accent": "3 GRATIS!",
-        "subheading": "<p>Kup 2x100ml swoich ulubionych perfum i otrzymaj <strong>3x100ml GRATIS</strong> w pakiecie PayDay</p>",
+        "subheading": "<p>Kup 2x100ml swoich ulubionych perfum i otrzymaj <strong>3x100ml GRATIS</strong>. Płacisz 60% mniej w tej sekretnej ofercie świątecznej!</p>",
         "slot_label": "Wybierz swój zapach",
         "discount_slot_label": "Wybierz swój zapach",
         "discount_pill_label": "Gratis!",

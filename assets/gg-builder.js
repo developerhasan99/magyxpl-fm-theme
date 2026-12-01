@@ -339,8 +339,18 @@
         frag.appendChild(li);
       });
       this.$.goalsList.textContent = '';
+      if (!this.steps.length) {
+        /* Flat offer (no bottle steps): the step bars (box + sticky bar) carry the Kite goals, as on tryscent.co */
+        this.querySelectorAll('[data-steps] .gg-bb__steps-list').forEach(function (list) {
+          Array.prototype.forEach.call(frag.childNodes, function (li, i) {
+            var c = li.cloneNode(true);
+            c.setAttribute('data-goal-i', String(i));
+            list.appendChild(c);
+          });
+        });
+      }
       this.$.goalsList.appendChild(frag);
-      this.$.goals.hidden = false;
+      this.$.goals.hidden = !this.steps.length;
       this.renderSummary();
     }
 
@@ -378,12 +388,21 @@
       var t = this.t;
       var c = this.cart || {};
       var v = (typeof c.items_subtotal_price === 'number' ? c.items_subtotal_price : (c.total_price || 0)) - window.giftWrapCents(c);
-      this.$.goalsFill.style.width = trackPos(this.goals.map(function (g) { return g.amount; }), v) + '%';
+      var gPos = trackPos(this.goals.map(function (g) { return g.amount; }), v);
+      this.$.goalsFill.style.width = gPos + '%';
+      var flat = !this.steps.length;
+      if (flat) this.$.fills.forEach(function (f) { f.style.width = Math.min(100, gPos) + '%'; });
       var marks = this.$.goalsList.children;
+      var self = this;
       var next = null;
       this.goals.forEach(function (g, i) {
         var hit = v >= g.amount;
         if (marks[i]) marks[i].classList.toggle('is-reached', hit);
+        if (flat) {
+          self.querySelectorAll('[data-steps] [data-goal-i="' + i + '"]').forEach(function (m) {
+            m.classList.toggle('is-reached', hit);
+          });
+        }
         if (!hit && !next) next = g;
       });
       var txt = next
@@ -807,6 +826,7 @@
 
     nextText(s) {
       var t = this.t;
+      if (!this.steps.length) return t.start || ''; /* flat offer: one fixed line */
       if (!s.next) return s.cur ? t.top || '' : '';
       var left = s.next.min - s.n;
       var key = s.cur ? (left === 1 ? 'toNext' : 'toNextMany') : (left === 1 ? 'toFirst' : 'toFirstMany');

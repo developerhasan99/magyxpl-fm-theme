@@ -24,9 +24,9 @@
         "eyebrow": "Przewodnik po prezentach 2026",
         "rating_text": "[rating]/5 z ponad [count] opinii",
         "heading": "Zapachowe prezenty, po które naprawdę sięgną",
-        "text": "Zestawy na prezent dla każdego z Twojej listy: od pewnego wyboru po kogoś, kto ma już wszystko.",
+        "text": "Nie wiesz, co podarować bliskiej osobie? Pomożemy!\nGotowe zestawy to nasze bestsellerowe zapachy, więc nie musisz niczego zgadywać.\nDo tego są prawie 30% tańsze niż te same zapachy kupione osobno.\nA jeśli chcesz więcej, skomponuj własny zestaw i odbierz 30% rabatu!",
         "button_1_label": "Zobacz zestawy prezentowe",
-        "button_2_label": "Skomponuj zestaw i oszczędź do 40%"
+        "button_2_label": "Skomponuj zestaw i oszczędź 30%"
       }
     },
     "trust": {
@@ -376,7 +376,8 @@
       "settings": {
         "image": "shopify://shop_images/geschenkguide-fur-alle.webp",
         "anchor": "build-your-own",
-        "discount_steps": "2:25,4:30,6:35,8:40",
+        "discount_steps": "2:30",
+        "flat_text": "30% rabatu na całe zamówienie od 2 zapachów",
         "discount_collections": "top-sellers,bestseller-singles,black-utique",
         "pool_collection": "top-sellers",
         "pool_limit": 200,
@@ -384,7 +385,7 @@
         "pool_extra": "black-utique:100ml",
         "eyebrow": "Własny zestaw",
         "heading": "Skomponuj własny zestaw",
-        "text": "Dodaj do koszyka tyle zapachów, ile chcesz. Rabat rośnie z każdym krokiem: 25% od 2 flakonów, 30% od 4, 35% od 6 i 40% od 8.",
+        "text": "Dodaj do koszyka tyle zapachów, ile chcesz. Świąteczna promocja: 30% rabatu na całe zamówienie od 2 zapachów.",
         "inspired_word": "Inspiracja:",
         "number_label": "Nr [n]",
         "presets_label": "Dodaj gotowy zestaw prezentowy",
@@ -524,13 +525,13 @@
       "settings": {
         "eyebrow": "Jeszcze się zastanawiasz?",
         "heading": "Jeszcze nie teraz? Odbierz oferty przed innymi.",
-        "text": "Nasze świąteczne oferty już wkrótce. Zapisz się, a damy Ci znać, gdy tylko wystartują.",
+        "text": "Nasza świąteczna oferta już trwa. Zapisz się, a o kolejnej promocji dowiesz się przed innymi.",
         "chips_label": "Szukasz prezentu dla",
         "chip_labels": "Niej,Niego,Obojga,Siebie",
         "placeholder": "Twój adres e-mail",
         "button_label": "Daj mi znać",
         "fine_print": "<p>Zero spamu. Wypiszesz się w każdej chwili.</p>",
-        "success_text": "Dzięki, jesteś na liście. Damy Ci znać, gdy tylko oferty wystartują."
+        "success_text": "Dzięki, jesteś na liście. O kolejnej promocji dowiesz się przed innymi."
       }
     },
     "good_to_know": {

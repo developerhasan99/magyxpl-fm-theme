@@ -23,7 +23,10 @@
    the drawer. Tapping the line opens the cart drawer, or the cart page where there is no drawer.
 
    Scrolling back up shows the sticky header again but not the top bar: a copy of the line (makeStrip) hangs under
-   the header while it is shown, and hides when the header hides or the page is back at the top. */
+   the header while it is shown, and hides when the header hides or the page is back at the top.
+
+   Goal source "Kite goals" (data-source="kite", initKite): no discount steps; the markers are Kite's goals (cart
+   value), the sentence is the next goal's line written in the page (gift / free shipping) with the amount left. */
 (function () {
   if (window.tbGoalReady) return;
   window.tbGoalReady = true;
@@ -42,7 +45,8 @@
     var rate = parseFloat(window.Shopify && window.Shopify.currency && window.Shopify.currency.rate) || 1;
     var out = [];
     (data.consolidatedCombinedDiscount || []).forEach(function (c) {
-      if (!c || c.isEnabled === false || c.discountFunctionType !== 'CONSOLIDATED_PROGRESS_BAR') return;
+      // Kite's bar type differs per store (CONSOLIDATED_PROGRESS_BAR / CONSOLIDATED_COMBINED_DISCOUNT): both count.
+      if (!c || c.isEnabled === false || !/^CONSOLIDATED_/.test(c.discountFunctionType || '')) return;
       ((c.segmentsData && c.segmentsData.segmentsList) || []).forEach(function (s) {
         var r = ((s.buyXRulesData && s.buyXRulesData.rulesList) || [])[0];
         if (!r || !/subtotal/i.test(r.ruleType || '')) return;
@@ -51,10 +55,16 @@
         (rv.marketValues || []).forEach(function (m) {
           if (m && m.handle === market && parseFloat(m.value) > 0) amount = parseFloat(m.value);
         });
-        if (amount > 0) out.push({ amount: Math.round(amount * 100) });
+        if (amount > 0) out.push({ amount: Math.round(amount * 100), ship: s.goalType !== 'FREE_GIFT' });
       });
     });
     return out.sort(function (a, b) { return a.amount - b.amount; });
+  }
+
+  // Cart value Kite counts toward its goals: the cart total without the gift wrap.
+  function cartValue(cart) {
+    var wrap = typeof window.giftWrapCents === 'function' ? window.giftWrapCents(cart) : 0;
+    return Math.max(0, ((cart && cart.total_price) || 0) - (wrap || 0));
   }
 
   // "2:25, 4:30, 6:35, 8:40" -> [{ n: 2, pct: 25 }, ...], sorted, one per bottle count.
@@ -92,6 +102,7 @@
   function init(root) {
     if (root.dataset.started) return;
     root.dataset.started = '1';
+    if (root.dataset.source === 'kite') return initKite(root);
 
     var market = root.dataset.market || '';
     var key = 'tb-goal-' + market;
@@ -344,6 +355,164 @@
     if (!root.hasAttribute('data-tg-sticky')) makeStrip(root);
   }
 
+  // Goal source "Kite goals" (port of tryscent.co): markers = Kite's goals for this market (evenly spaced, like the
+  // bottle steps), fill = cart value between them, sentence = the next goal's line from the page (gift / free
+  // shipping) with the amount still needed, or the "done" line. The goals are kept for the visit (sessionStorage) so
+  // the next page draws at once; on a first visit the line waits for Kite's settings (retry ~12 s). A market where
+  // Kite has no goals gets no line.
+  function initKite(root) {
+    var fill = root.querySelector('[data-tg-fill]');
+    var marksEl = root.querySelector('[data-tg-marks]');
+    var lines = root.querySelectorAll('[data-kline]');
+    var market = root.dataset.market || '';
+    var key = 'tb-goal-kite-' + market;
+    var goals = null;
+    var marks = [];
+    var painted = false;
+    var items = [];
+    try { items = JSON.parse(root.querySelector('[data-tg-items]').textContent); } catch (e) { items = []; }
+    var total = cartValue({ total_price: parseInt(root.dataset.total, 10) || 0, items: items });
+
+    // Whole currency units in the shop's own format (the server renders "€0" / "0 €" for this market)
+    function money(cents) {
+      var whole = Math.ceil((Number(cents) || 0) / 100);
+      return (root.dataset.money || '0').replace(/\d+(?:[.,]\d+)?/, String(whole));
+    }
+
+    function build() {
+      marksEl.textContent = '';
+      marks = goals.map(function (g, i) {
+        var el = document.createElement('span');
+        el.className = 'tb-goal__mark';
+        el.style.setProperty('--p', String((i + 1) / goals.length));
+        marksEl.appendChild(el);
+        return { goal: g, el: el };
+      });
+    }
+
+    function fillPercent() {
+      if (!goals.length || total <= 0) return 0;
+      var prev = 0;
+      for (var i = 0; i < goals.length; i++) {
+        var at = goals[i].amount;
+        if (total < at) return ((i + (total - prev) / (at - prev)) / goals.length) * 100;
+        prev = at;
+      }
+      return 100;
+    }
+
+    function render(animate) {
+      if (!goals || !goals.length) return;
+      var to = fillPercent();
+      var width = to >= 100 ? '100%' : to <= 0 ? '0px' : 'calc(' + to / 100 + ' * (100% - 12px) + 6px)';
+      if (!painted && !reduceMotion && to > 0) {
+        requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = width; }); });
+      } else {
+        fill.style.width = width;
+      }
+      painted = true;
+
+      var next = null;
+      for (var i = 0; i < goals.length; i++) if (goals[i].amount > total) { next = goals[i]; break; }
+      root.classList.toggle('is-done', !next);
+
+      marks.forEach(function (m) {
+        var on = total >= m.goal.amount;
+        var was = m.el.classList.contains('is-reached');
+        m.el.classList.toggle('is-reached', on);
+        m.el.classList.toggle('is-next', m.goal === next);
+        if (animate && on && !was && !reduceMotion) {
+          m.el.classList.remove('is-pop');
+          void m.el.offsetWidth;
+          m.el.classList.add('is-pop');
+          setTimeout(function () { m.el.classList.remove('is-pop'); }, 800);
+        }
+      });
+
+      var show = next ? (next.ship ? 'ship' : 'gift') : 'done';
+      lines.forEach(function (line) { line.hidden = line.dataset.kline !== show; });
+      if (next) {
+        var left = money(Math.ceil((next.amount - total) / 100) * 100);
+        root.querySelectorAll('[data-left]').forEach(function (el) { el.textContent = left; });
+      }
+    }
+
+    function applyCart(cart, animate) {
+      if (!cart || typeof cart.total_price !== 'number') return;
+      total = cartValue(cart);
+      render(animate);
+    }
+
+    function refreshCart(animate) {
+      var base = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+      return fetch(base + 'cart.js', { headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (c) { applyCart(c, animate); })
+        .catch(function () {});
+    }
+
+    function openCart(event) {
+      event.preventDefault();
+      event.stopPropagation();
+      var d = document.querySelector('cart-drawer');
+      if (d && typeof d.open === 'function' && !/\/cart\/?$/.test(location.pathname)) d.open(root);
+      else window.location.href = root.dataset.cartUrl || '/cart';
+    }
+
+    function setGoals(list, save) {
+      if (save) {
+        try { sessionStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+      }
+      if (!list.length) {
+        drop();
+        return;
+      }
+      if (goals && JSON.stringify(goals) === JSON.stringify(list)) return;
+      var first = goals === null;
+      goals = list;
+      build();
+      render(false);
+      root.classList.add('is-ready');
+      if (first && !root.hasAttribute('data-tg-sticky')) makeStrip(root);
+    }
+
+    // Kite's settings arrive ~1-3 s after load: retry ~12 s. No settings at all and nothing saved = no line.
+    function findGoals(tries) {
+      if (!root.isConnected) return;
+      var list = readGoals(market);
+      if (list) return setGoals(list, true);
+      if (tries < 24) setTimeout(function () { findGoals(tries + 1); }, 500);
+      else if (goals === null) drop();
+    }
+
+    // No goals for this market: the line goes, and so does its copy's strip under the header.
+    function drop() {
+      (root.closest('.tb-goal-strip') || root).remove();
+    }
+
+    // The line sits inside the bar's link: a click here opens the cart and never follows that link.
+    root.addEventListener('click', openCart);
+    root.addEventListener('auxclick', function (event) { event.preventDefault(); event.stopPropagation(); });
+    root.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') openCart(event);
+    });
+
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (e) {}
+    if (Array.isArray(saved) && saved.length) setGoals(saved, false);
+    findGoals(0);
+
+    if (typeof subscribe === 'function' && typeof PUB_SUB_EVENTS !== 'undefined') {
+      subscribe(PUB_SUB_EVENTS.cartUpdate, function (e) {
+        if (!root.isConnected) return;
+        // The drawer publishes the whole cart; an add publishes only the added line, so fetch the cart then.
+        if (e && e.cartData && typeof e.cartData.total_price === 'number' && e.cartData.items) applyCart(e.cartData, true);
+        else refreshCart(true);
+      });
+    }
+    window.addEventListener('pageshow', function (e) { if (e.persisted) refreshCart(false); });
+  }
+
   // Scrolling back up brings the header back, while the top bar stays scrolled away. A copy of the line hangs
   // under the header while it is shown again (tb-goal-line.css). It takes no room, so nothing on the page moves;
   // --tg-strip-h lets the collection filter bar sit under it.
@@ -362,6 +531,8 @@
       copyText.textContent = '';
       copyText.removeAttribute('aria-live');
     }
+    var copyKite = copy.querySelector('[data-tg-kite]');
+    if (copyKite) copyKite.removeAttribute('aria-live');
     var copyFill = copy.querySelector('[data-tg-fill]');
     if (copyFill) copyFill.removeAttribute('style');
     var copyMarks = copy.querySelector('[data-tg-marks]');

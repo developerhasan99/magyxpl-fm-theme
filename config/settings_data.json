@@ -129,7 +129,7 @@
     "show_cart_note": false,
     "cart_drawer_collection": "bestsellers",
     "cart_color_scheme": "scheme-1",
-    "product_card_promo_text": "Black Friday: 40% zniżki + 2 butelki w prezencie!",
+    "product_card_promo_text": "Świąteczna wyprzedaż: 30% taniej od 2 flakonów!",
     "pm_color_muted": "#707070",
     "pm_color_line": "#e7e7e7",
     "sections": {
@@ -256,6 +256,17 @@
           "button_label": "#ffffff",
           "secondary_button_label": "#232323",
           "shadow": "#000000"
+        }
+      },
+      "scheme-xmas": {
+        "settings": {
+          "background": "#0e3b27",
+          "background_gradient": "",
+          "text": "#ffffff",
+          "button": "#ffffff",
+          "button_label": "#0e3b27",
+          "secondary_button_label": "#ffffff",
+          "shadow": "#0a2a1c"
         }
       }
     }

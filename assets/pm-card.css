@@ -614,12 +614,11 @@
   overflow: hidden;
   padding-block: 7px;
   white-space: nowrap;
-  /* Black Friday: black strip, neon-red hairline on top, glowing red dots (same red as the Black Friday hero) */
-  background: linear-gradient(180deg, #1a0505 0%, #070707 100%);
-  border-top: 1px solid #ff3b3b;
-  box-shadow: 0 -4px 14px rgba(255, 59, 59, 0.45);
+  /* Christmas sale: the header's dark green, a gold hairline on top, glowing gold dots (gold = the menu button) */
+  background: linear-gradient(180deg, #14502f 0%, #0e3b27 100%);
+  border-top: 1px solid #d4a72c;
+  box-shadow: 0 -4px 14px rgba(212, 167, 44, 0.35);
   color: #fff;
-  text-shadow: 0 0 8px rgba(255, 59, 59, 0.55);
 }
 
 /* FM quick square sits above the strip instead of on it */
@@ -662,8 +661,8 @@
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: #ff3b3b;
-  box-shadow: 0 0 6px 1px rgba(255, 59, 59, 0.9);
+  background: #d4a72c;
+  box-shadow: 0 0 6px 1px rgba(212, 167, 44, 0.9);
 }
 
 @media (prefers-reduced-motion: reduce) {

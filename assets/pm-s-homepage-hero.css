@@ -35,7 +35,9 @@
   border-radius: var(--pm-radius-0);
 }
 
+/* display: block beats base.css `div:empty { display: none }` (the overlay div has no children) */
 .premium .pm-hero__overlay {
+  display: block;
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -114,6 +116,33 @@
 
 /* Below 750 with bottom buttons: the two buttons share one row so the frame can stay short */
 @media (max-width: 749px) {
+  /* Overlay copy centred on phones: stars on their own line, claim + title + subtitle in balanced lines */
+  .premium .pm-hero--overlay .pm-hero__content {
+    align-items: center;
+    text-align: center;
+  }
+
+  /* As on federicomahora.co: the 12px stars run inline in front of the claim (one line there; a longer claim
+     wraps under the stars like text, not in a column beside them). */
+  .premium .pm-hero--overlay .pm-hero__eyebrow {
+    display: block;
+    max-width: 340px;
+    text-wrap: balance;
+  }
+
+  .premium .pm-hero--overlay .pm-hero__stars {
+    display: inline-flex;
+    margin-right: 8px;
+    vertical-align: -1px;
+  }
+
+  .premium .pm-hero--overlay .pm-hero__title,
+  .premium .pm-hero--overlay .pm-hero__subtitle {
+    margin-left: auto;
+    margin-right: auto;
+    text-wrap: balance;
+  }
+
   .premium .pm-hero--m-bottom .pm-hero__actions {
     flex-direction: row;
   }
@@ -123,35 +152,6 @@
     min-width: 0;
     padding-left: 12px;
     padding-right: 12px;
-  }
-
-  /* mobile_text_align = center: eyebrow, headline and subtitle centred in the column */
-  .premium .pm-hero--m-center .pm-hero__content {
-    align-items: center;
-    text-align: center;
-  }
-}
-
-/* 2b. Mobile image offset (tryscent.eu): below 750 the mobile image starts --pm-hero-m-offset below the top of the
-   frame; the strip above is black and the image top fades into it over 60px, so the copy reads on a calm field. */
-@media (max-width: 749px) {
-  .premium .pm-hero--m-offset .pm-hero__frame {
-    background: var(--pm-black);
-  }
-
-  .premium .pm-hero--m-offset .pm-hero__media {
-    top: var(--pm-hero-m-offset, 0px);
-  }
-
-  .premium .pm-hero--m-offset .pm-hero__media::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    height: 60px;
-    background: linear-gradient(var(--pm-black), rgba(0, 0, 0, 0));
-    pointer-events: none;
   }
 }
 
@@ -203,6 +203,15 @@
     object-position: 100% 45%;
   }
 
+  /* image_position = top: centred, top edge kept (people's heads stay in frame) */
+  .premium .pm-hero--dpos-top .pm-hero__img {
+    object-position: 50% 0;
+  }
+
+  .premium .pm-hero--dpos-center .pm-hero__img {
+    object-position: 50% 50%;
+  }
+
   .premium .pm-hero__content {
     justify-content: center;
     max-width: 600px;
@@ -237,6 +246,14 @@
   }
 }
 
+/* 4a. Tablets (750-989): the cover image is cropped from the left, so a product on the right of the photo moves
+   toward the middle; the copy column stays in the left half so it never runs over it. */
+@media (min-width: 750px) and (max-width: 989px) {
+  .premium .pm-hero--overlay .pm-hero__content {
+    max-width: 50%;
+  }
+}
+
 /* 5. From 1200: 60px padding on every side of the copy column; the overlay headline gets a 620px measure (two lines) */
 @media (min-width: 1200px) {
   .premium .pm-hero__content {
@@ -250,4 +267,211 @@
   .premium .pm-hero--overlay .pm-hero__title {
     max-width: 620px;
   }
+}
+
+/* 5a. Desktop overlay (990+), laid out like the Black Friday hero (pm-s-bf-hero.css): at most 600px tall, copy in a
+   600px column of the centred page width, vertically centred, big headline. The picture is never cropped top or
+   bottom (star and bottle bases stay whole): it is always as tall as the frame and stands on the right edge.
+   Wider than the picture, the left side is the section background colour and the picture's left edge fades into it;
+   narrower, only the empty left part of the picture is cut. */
+@media (min-width: 990px) {
+  /* The fill is the background colour lifted a quarter toward white: the average of the picture's left edge
+     (light rays run from darker to lighter), so the 30% fade below shows no seam. */
+  .premium .pm-hero--overlay .pm-hero__frame {
+    min-height: min(var(--pm-hero-min, 480px), 600px);
+    background: color-mix(in srgb, var(--pm-hero-bg, #fff) 75%, #fff);
+  }
+
+  .premium .pm-hero--overlay .pm-hero__media {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .premium .pm-hero--overlay .pm-hero__img {
+    flex: none;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 30%);
+    mask-image: linear-gradient(to right, transparent 0, #000 30%);
+  }
+
+  /* Copy column: from 1600 it starts where the page column starts (like the Black Friday hero); narrower, it moves
+     left so it ends 30px before the products (left edge of the product group = 47% of the picture, and the picture
+     is 1416px wide at 600px tall), never closer than the gutter to the screen edge. Text measure up to 600px. */
+  .premium .pm-hero--overlay .pm-hero__inner {
+    max-width: none;
+  }
+
+  .premium .pm-hero--overlay .pm-hero__content {
+    --pm-hero-x: max(var(--pm-gutter), min(50vw - 540px, 100vw - 1340px));
+    max-width: min(var(--pm-hero-x) + 600px, max(47vw, 100vw - 750px) - 30px);
+    padding: 56px 0 56px var(--pm-hero-x);
+  }
+
+  .premium .pm-hero--overlay .pm-hero__eyebrow {
+    font-size: 13px;
+    margin-bottom: 16px;
+    white-space: nowrap;
+  }
+
+  .premium .pm-hero--overlay .pm-hero__title {
+    max-width: none;
+    font-size: clamp(44px, 4.4vw, 72px);
+    line-height: 1.05;
+  }
+
+  .premium .pm-hero--overlay .pm-hero__subtitle {
+    max-width: 520px;
+    margin-top: 16px;
+    font-size: clamp(17px, 1.5vw, 22px);
+  }
+
+  .premium .pm-hero--overlay .pm-hero__actions,
+  .premium .pm-hero--overlay.pm-hero--m-bottom .pm-hero__actions {
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .premium .pm-hero--overlay .pm-hero__btn {
+    min-height: 56px;
+    padding: 0 32px;
+    font-size: 16px;
+  }
+}
+
+/* 990-1399: narrower buttons, so both fit one row in the shorter column before the gift box */
+@media (min-width: 990px) and (max-width: 1399px) {
+  .premium .pm-hero--overlay .pm-hero__actions,
+  .premium .pm-hero--overlay.pm-hero--m-bottom .pm-hero__actions {
+    gap: 12px;
+  }
+
+  .premium .pm-hero--overlay .pm-hero__btn {
+    min-width: 0;
+    padding: 0 18px;
+  }
+}
+
+/* 990-1131: the 480px frame makes the picture wider than the screen, so the gift box (bottom-left of the product
+   group) starts at about 100vw - 600px: the buttons stack so they end well before it (the text above sits on empty
+   background). */
+@media (min-width: 990px) and (max-width: 1131px) {
+  .premium .pm-hero--overlay .pm-hero__actions,
+  .premium .pm-hero--overlay.pm-hero--m-bottom .pm-hero__actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* 6. overlay_style = fade: a wash behind the copy only, in the opposite colour of the text tone
+   (white under dark copy, black under light copy). --pm-hero-overlay sets its strength.
+   Phones: the wash rises from the bottom and the copy sits there; desktop: it runs in from the left. */
+.premium .pm-hero--overlay-fade .pm-hero__overlay {
+  --pm-hero-wash: 255 255 255;
+  opacity: 1;
+  /* x1.2: the copy sits on this band, so the slider's 80% gives a near-solid wash under it */
+  background: linear-gradient(
+    0deg,
+    rgb(var(--pm-hero-wash) / calc(var(--pm-hero-overlay, 0) * 1.2)) 0%,
+    rgb(var(--pm-hero-wash) / calc(var(--pm-hero-overlay, 0) * 1.2)) 30%,
+    rgb(var(--pm-hero-wash) / calc(var(--pm-hero-overlay, 0) * 0.7)) 44%,
+    rgb(var(--pm-hero-wash) / 0) 60%
+  );
+}
+
+.premium .pm-hero--overlay-fade.pm-hero--light .pm-hero__overlay {
+  --pm-hero-wash: 0 0 0;
+}
+
+@media (max-width: 749px) {
+  .premium .pm-hero--overlay-fade .pm-hero__content {
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 750px) {
+  .premium .pm-hero--overlay-fade .pm-hero__overlay {
+    background: linear-gradient(
+      90deg,
+      rgb(var(--pm-hero-wash) / var(--pm-hero-overlay, 0)) 0%,
+      rgb(var(--pm-hero-wash) / calc(var(--pm-hero-overlay, 0) * 0.9)) 32%,
+      rgb(var(--pm-hero-wash) / calc(var(--pm-hero-overlay, 0) * 0.5)) 48%,
+      rgb(var(--pm-hero-wash) / 0) 66%
+    );
+  }
+}
+
+/* 7. mobile_image_position: which part of the phone image stays in the frame (default top = 50% 0 above) */
+@media (max-width: 749px) {
+  .premium .pm-hero--mpos-center .pm-hero__img {
+    object-position: 50% 50%;
+  }
+
+  /* Bottom: the image always spans the full width and sits on the bottom edge (never scaled to the frame height,
+     which cut the sides and moved the picture). Frame = extra height + % of width, so the space between copy and
+     picture stays the same on every phone. Where the frame is taller than the picture, the background colour
+     (section setting) fills the top and the picture's top edge fades into it. */
+  .premium .pm-hero--mpos-bottom .pm-hero__frame {
+    background: var(--pm-hero-bg, transparent);
+  }
+
+  .premium .pm-hero--mpos-bottom .pm-hero__media {
+    top: auto;
+  }
+
+  /* Same headline height on every phone (two lines), so the fixed copy room above the picture fits at every width. */
+  .premium .pm-hero--mpos-bottom .pm-hero__title {
+    max-width: 320px;
+  }
+
+  .premium .pm-hero--mpos-bottom .pm-hero__img {
+    height: auto;
+    object-position: 50% 100%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 12%);
+  }
+
+  /* Setting "Phones: fit hero in the first screen" (.pm-hero--fit, set by the section's script, which also sets
+     --pm-hero-top = where the frame starts on the page and --pm-hero-room = copy height + 20px). The picture width is
+     what makes the frame end at the bottom of the first screen (100svh), between 62% and 100% of the phone width;
+     the frame is the copy room plus the picture's % height. Narrower than the phone, the picture sits centred and
+     its side edges fade into the background colour as well. */
+  /* --pm-hero-lift (script): the picture stands on the top of the buttons instead of running under them. */
+  .premium .pm-hero--fit .pm-hero__frame {
+    --pm-hero-fit-w: clamp(62vw, calc((100vh - var(--pm-hero-top) - var(--pm-hero-room) - var(--pm-hero-lift, 0px)) / var(--pm-hero-ratio)), 100vw);
+    min-height: calc(var(--pm-hero-room) + var(--pm-hero-fit-w) * var(--pm-hero-ratio) + var(--pm-hero-lift, 0px));
+  }
+
+  @supports (height: 100svh) {
+    .premium .pm-hero--fit .pm-hero__frame {
+      --pm-hero-fit-w: clamp(62vw, calc((100svh - var(--pm-hero-top) - var(--pm-hero-room) - var(--pm-hero-lift, 0px)) / var(--pm-hero-ratio)), 100vw);
+    }
+  }
+
+  .premium .pm-hero--fit .pm-hero__media {
+    bottom: var(--pm-hero-lift, 0px);
+  }
+
+  .premium .pm-hero--fit .pm-hero__img {
+    width: var(--pm-hero-fit-w);
+    margin-inline: auto;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 94%, transparent 100%),
+      linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 94%, transparent 100%),
+      linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+    mask-composite: intersect;
+  }
+}
+
+/* Section settings "Star colour" / "Button colour": empty = stars in the text colour and the theme's buttons. */
+.premium .pm-hero .pm-hero__stars {
+  color: var(--pm-hero-star, currentColor);
+}
+
+.premium .pm-hero--btn-custom .pm-hero__btn {
+  background: var(--pm-hero-btn);
+  border-color: var(--pm-hero-btn);
+  color: var(--pm-white, #fff);
 }

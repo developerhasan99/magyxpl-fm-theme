@@ -116,7 +116,7 @@
         <h1 class="gg-display gg-hero__heading">{{ section.settings.heading | escape }}</h1>
       {%- endif -%}
       {%- if section.settings.text != blank -%}
-        <p class="gg-hero__text">{{ section.settings.text | escape }}</p>
+        <p class="gg-hero__text">{{ section.settings.text | escape | newline_to_br }}</p>
       {%- endif -%}
       <div class="gg-hero__actions">
         {%- if section.settings.button_1_label != blank -%}

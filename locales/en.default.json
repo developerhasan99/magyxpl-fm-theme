@@ -760,5 +760,23 @@
     "tsr_offer_heading": "Our best deal: Build your own bundle!",
     "tsr_offer_price_prefix": "Only",
     "tsr_offer_price_suffix": "per bottle"
+  },
+  "mgx_search": {
+    "find_fragrance": "Find your fragrance",
+    "compare": {
+      "group": "Our scents",
+      "title": "Price comparison",
+      "back": "Search again",
+      "shop": "MAGYX",
+      "ours": "Our price",
+      "ours_name": "MAGYX Nr {number}",
+      "designer": "Designer perfume",
+      "per_100ml": "{price} per 100 ml",
+      "save": "You save {amount} ({percent}%)",
+      "view_product": "View product",
+      "man": "Men",
+      "woman": "Women",
+      "unisex": "Unisex"
+    }
   }
 }

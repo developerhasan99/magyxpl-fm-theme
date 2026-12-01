@@ -8,7 +8,8 @@
   Below 750px only the deal (append, or prepend when append is empty) and a clock icon + timer show.
   Goal line (snippets/tb-goal-line.liquid, "Goal line" settings): next goal in words + one marker per goal (discount
   steps, gift app's goals). Classic style: after the countdown, or in its own slot after the offer when the countdown
-  is off. Minimal style: its own row under the bar. Not on the Bundle & Save page.
+  is off. Minimal style: its own row under the bar. Not on the Bundle & Save page. "Goal source" = Kite goals
+  (port of tryscent.co, 12.2026): markers and sentence follow Kite's cart-value goals instead of the discount steps.
   The same settings and the same countdown script drive both styles; the colour pickers and badge
   blocks only apply to "classic".
 {%- endcomment -%}
@@ -525,6 +526,37 @@
         "id": "goal_line_lang",
         "label": "Language",
         "info": "Weglot language code the texts are written in (e.g. pl). The line is hidden on pages Weglot translated into another language. Empty = no check."
+      },
+      {
+        "type": "select",
+        "id": "goal_source",
+        "label": "Goal source",
+        "info": "Kite goals = the gift app's progress bar goals for the shopper's market (free gifts, free shipping), filled with the cart value. The line stays hidden on markets where Kite has no goals.",
+        "options": [
+          { "value": "steps", "label": "Discount steps (bottles)" },
+          { "value": "kite", "label": "Kite goals (cart value)" }
+        ],
+        "default": "steps"
+      },
+      {
+        "type": "text",
+        "id": "goal_kite_gift",
+        "label": "Kite text, next goal is a gift",
+        "info": "[x] = amount still needed",
+        "default": "Jeszcze [x] do darmowego beauty boxa!"
+      },
+      {
+        "type": "text",
+        "id": "goal_kite_ship",
+        "label": "Kite text, next goal is free shipping",
+        "info": "[x] = amount still needed",
+        "default": "Jeszcze [x] do darmowej dostawy!"
+      },
+      {
+        "type": "text",
+        "id": "goal_kite_done",
+        "label": "Kite text, every goal reached",
+        "default": "Darmowa dostawa + beauty box gratis odblokowane 🎉"
       },
       {
         "type": "text",

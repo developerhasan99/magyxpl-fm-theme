@@ -1,0 +1,458 @@
+{%- comment -%}
+  MAGYX search overlay, port of magyxco.nl's (magicperfume.co FM preview 1:1). magyx.pl: the Polish texts are the
+  section settings saved in sections/header-group.json, fixed labels are locale keys. One instance lives in
+  the header group, so it is on every page. Hidden until a trigger (the header search pill .pm-hsearch in
+  sections/header.liquid, any [data-mgx-search-open]) opens it; assets/mgx-search.js runs it, matching comes from
+  assets/mgx-search-core.js and the products from /collections/all?view=mgx-search-index
+  (templates/collection.mgx-search-index.liquid), fetched on first intent.
+
+  Before typing: category pills (links), scent pills (type their word into the field), set cards and
+  a hint. While typing: up to 20 result rows plus a link to the full /search page.
+  The input has no name attribute, so search apps that bind to name="q" leave it alone.
+
+  Price comparison (port of tryscent.co's search step B, assets/mgx-compare.js): while typing, designer
+  perfumes with a designer price (custom.original_retail_price) come first as rows (name, house, gender),
+  then "Our scents". Picking one fills [data-mgx-search-compare]: our scent vs the designer price, per
+  100 ml and the saving. Its labels are locale keys (mgx_search.compare.*) in the hidden texts below.
+{%- endcomment -%}
+{{ 'mgx-search.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mgx-search-core.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'mgx-compare.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'mgx-search.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign sid = section.id
+  assign category_blocks = section.blocks | where: 'type', 'category'
+  assign term_blocks = section.blocks | where: 'type', 'term'
+  assign product_blocks = section.blocks | where: 'type', 'product'
+
+  # Bundles (product type Bundle / tag bundle) never show in search: a product card with a bundle is
+  # skipped, and the heading goes when no card is left (an empty picker still shows in the editor).
+  assign product_cards_shown = 0
+  for block in product_blocks
+    assign card_product = block.settings.product
+    if card_product == blank
+      if request.design_mode
+        assign product_cards_shown = product_cards_shown | plus: 1
+      endif
+    elsif card_product.type != 'Bundle'
+      unless card_product.tags contains 'bundle'
+        assign product_cards_shown = product_cards_shown | plus: 1
+      endunless
+    endif
+  endfor
+-%}
+
+<div
+  id="MgxSearch"
+  class="mgx-search"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'general.search.search' | t | escape }}"
+  data-mgx-search
+  data-index-url="{{ routes.all_products_collection_url }}?view=mgx-search-index"
+  data-search-url="{{ routes.search_url }}"
+  data-inspired-label="{{ section.settings.inspired_label | escape }}"
+  data-view-all-label="{{ section.settings.view_all_label | escape }}"
+  data-empty-text="{{ section.settings.empty_text | escape }}"
+  data-loading-text="{{ section.settings.loading_text | escape }}"
+  data-count-text="{{ section.settings.count_text | escape }}"
+>
+  <div class="mgx-search__head">
+    <div class="mgx-search__bar">
+      <div class="mgx-search__field">
+        <svg class="mgx-search__glass" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="10.5" cy="10.5" r="6.75" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M15.6 15.6 20.5 20.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <input
+          id="MgxSearchInput-{{ sid }}"
+          class="mgx-search__input"
+          type="search"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="MgxSearchList-{{ sid }}"
+          aria-label="{{ section.settings.placeholder | escape }}"
+          placeholder="{{ section.settings.placeholder | escape }}"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          enterkeyhint="search"
+        >
+        <button type="button" class="mgx-search__clear" data-mgx-search-clear aria-label="{{ 'general.search.reset' | t | escape }}" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 6 18 18M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <button type="button" class="mgx-search__close" data-mgx-search-close aria-label="{{ 'accessibility.close' | t | escape }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M5.5 5.5 18.5 18.5M18.5 5.5 5.5 18.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mgx-search__body">
+    <div class="mgx-search__start" data-mgx-search-start>
+      {%- if category_blocks.size > 0 -%}
+        <h2 class="mgx-search__label">{{ section.settings.heading_categories | escape }}</h2>
+        <div class="mgx-search__pills">
+          {%- for block in category_blocks -%}
+            {%- if block.settings.link != blank -%}
+              <a class="mgx-search__cat" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+                {{- block.settings.label | escape -}}
+              </a>
+            {%- elsif request.design_mode -%}
+              <span class="mgx-search__cat mgx-search__cat--nolink" {{ block.shopify_attributes }}>
+                {{- block.settings.label | escape -}}
+              </span>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if term_blocks.size > 0 -%}
+        <h2 class="mgx-search__label">{{ section.settings.heading_terms | escape }}</h2>
+        <div class="mgx-search__pills">
+          {%- for block in term_blocks -%}
+            {%- liquid
+              assign term_query = block.settings.query | strip
+              if term_query == blank
+                assign term_query = block.settings.label | strip
+              endif
+              assign term_style = ''
+              if block.settings.color_1 != blank
+                assign term_style = term_style | append: '--mgx-term-1: ' | append: block.settings.color_1 | append: ';'
+              endif
+              if block.settings.color_2 != blank
+                assign term_style = term_style | append: '--mgx-term-2: ' | append: block.settings.color_2 | append: ';'
+              endif
+            -%}
+            <button
+              type="button"
+              class="mgx-search__term"
+              data-mgx-search-term="{{ term_query | escape }}"
+              {% if term_style != '' %}
+                style="{{ term_style }}"
+              {% endif %}
+              {{ block.shopify_attributes }}
+            >
+              {%- if block.settings.emoji != blank -%}
+                <span class="mgx-search__emoji" aria-hidden="true">{{ block.settings.emoji | escape }}</span>
+              {%- endif -%}
+              <span>{{ block.settings.label | escape }}</span>
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if product_cards_shown > 0 -%}
+        <h2 class="mgx-search__label">{{ section.settings.heading_products | escape }}</h2>
+        <div class="mgx-search__cards">
+          {%- for block in product_blocks -%}
+            {%- assign card_product = block.settings.product -%}
+            {%- if card_product != blank and card_product.type == 'Bundle' -%}{%- continue -%}{%- endif -%}
+            {%- if card_product != blank and card_product.tags contains 'bundle' -%}{%- continue -%}{%- endif -%}
+            {%- if card_product != blank -%}
+              <a class="mgx-search__card" href="{{ card_product.url }}" {{ block.shopify_attributes }}>
+                <span class="mgx-search__card-media">
+                  {%- if card_product.featured_image -%}
+                    <img
+                      src="{{ card_product.featured_image | image_url: width: 160 }}"
+                      alt=""
+                      width="58"
+                      height="58"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  {%- endif -%}
+                </span>
+                <span class="mgx-search__card-text">
+                  <span class="mgx-search__card-title">{{ card_product.title | escape }}</span>
+                  {%- if block.settings.subtitle != blank -%}
+                    <span class="mgx-search__card-sub">{{ block.settings.subtitle | escape }}</span>
+                  {%- endif -%}
+                  <span class="mgx-search__card-price">
+                    <span class="mgx-search__card-now">
+                      {%- assign card_price = card_product.price | money -%}
+                      {%- if card_product.price_varies -%}
+                        {{- 'products.product.price.from_price_html' | t: price: card_price -}}
+                      {%- else -%}
+                        {{- card_price -}}
+                      {%- endif -%}
+                    </span>
+                    {%- if card_product.compare_at_price > card_product.price -%}
+                      <s class="mgx-search__card-was">{{ card_product.compare_at_price | money }}</s>
+                    {%- endif -%}
+                  </span>
+                </span>
+              </a>
+            {%- elsif request.design_mode -%}
+              <div class="mgx-search__card mgx-search__card--empty" {{ block.shopify_attributes }}>
+                <span class="mgx-search__card-media"></span>
+                <span class="mgx-search__card-text">
+                  <span class="mgx-search__card-title">Choose a product</span>
+                  {%- if block.settings.subtitle != blank -%}
+                    <span class="mgx-search__card-sub">{{ block.settings.subtitle | escape }}</span>
+                  {%- endif -%}
+                </span>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.hint != blank -%}
+        <p class="mgx-search__hint">{{ section.settings.hint | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="mgx-search__results" data-mgx-search-results hidden>
+      <p class="mgx-search__msg" data-mgx-search-msg hidden></p>
+      <ul
+        id="MgxSearchList-{{ sid }}"
+        class="mgx-search__list"
+        role="listbox"
+        aria-label="{{ section.settings.placeholder | escape }}"
+        data-mgx-search-list
+      ></ul>
+      <a class="mgx-search__all" href="{{ routes.search_url }}" data-mgx-search-all hidden></a>
+      {%- if category_blocks.size > 0 -%}
+        <div class="mgx-search__pills mgx-search__pills--empty" data-mgx-search-empty hidden>
+          {%- for block in category_blocks -%}
+            {%- if block.settings.link != blank -%}
+              <a class="mgx-search__cat" href="{{ block.settings.link }}">{{ block.settings.label | escape }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <section class="mgx-search__compare" data-mgx-search-compare hidden></section>
+
+    <p class="mgx-search__status visually-hidden" role="status" aria-live="polite" data-mgx-search-status></p>
+  </div>
+
+  {%- comment -%} Labels for assets/mgx-compare.js (step B and the perfume rows), one element each. {%- endcomment -%}
+  <div class="mgx-search__texts" hidden>
+    <span data-mgx-cmp-text="group">{{ 'mgx_search.compare.group' | t }}</span>
+    <span data-mgx-cmp-text="title">{{ 'mgx_search.compare.title' | t }}</span>
+    <span data-mgx-cmp-text="back">{{ 'mgx_search.compare.back' | t }}</span>
+    <span data-mgx-cmp-text="shop">{{ 'mgx_search.compare.shop' | t }}</span>
+    <span data-mgx-cmp-text="ours">{{ 'mgx_search.compare.ours' | t }}</span>
+    <span data-mgx-cmp-text="oursName">{{ 'mgx_search.compare.ours_name' | t }}</span>
+    <span data-mgx-cmp-text="designer">{{ 'mgx_search.compare.designer' | t }}</span>
+    <span data-mgx-cmp-text="per100">{{ 'mgx_search.compare.per_100ml' | t }}</span>
+    <span data-mgx-cmp-text="save">{{ 'mgx_search.compare.save' | t }}</span>
+    <span data-mgx-cmp-text="viewProduct">{{ 'mgx_search.compare.view_product' | t }}</span>
+    <span data-mgx-cmp-text="soldOut">{{ 'products.product.sold_out' | t }}</span>
+    <span data-mgx-cmp-text="man">{{ 'mgx_search.compare.man' | t }}</span>
+    <span data-mgx-cmp-text="woman">{{ 'mgx_search.compare.woman' | t }}</span>
+    <span data-mgx-cmp-text="unisex">{{ 'mgx_search.compare.unisex' | t }}</span>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MAGYX search",
+  "tag": "div",
+  "class": "mgx-search-section",
+  "limit": 1,
+  "max_blocks": 24,
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Full-screen search, opened by every search button and the search pill in the header. Results come from all active products; typing needs no page load."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Field placeholder",
+      "default": "Szukaj po zapachu, marce lub numerze"
+    },
+    {
+      "type": "header",
+      "content": "Before typing"
+    },
+    {
+      "type": "text",
+      "id": "heading_categories",
+      "label": "Heading above the categories",
+      "default": "Kategorie"
+    },
+    {
+      "type": "text",
+      "id": "heading_terms",
+      "label": "Heading above the scent pills",
+      "default": "Rodziny zapachów"
+    },
+    {
+      "type": "text",
+      "id": "heading_products",
+      "label": "Heading above the set cards",
+      "default": "Popularne zestawy"
+    },
+    {
+      "type": "text",
+      "id": "hint",
+      "label": "Hint line",
+      "default": "Wpisz zapach, markę lub numer."
+    },
+    {
+      "type": "header",
+      "content": "While typing"
+    },
+    {
+      "type": "text",
+      "id": "inspired_label",
+      "label": "Text before the inspiration name",
+      "default": "Inspirowane przez"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "Link to all results",
+      "info": "[query] = the typed text.",
+      "default": "Pokaż wszystkie wyniki dla „[query]”"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "No results",
+      "info": "[query] = the typed text. The category pills follow it.",
+      "default": "Brak wyników dla „[query]”. Wpisz markę lub numer."
+    },
+    {
+      "type": "text",
+      "id": "loading_text",
+      "label": "While the products load",
+      "default": "Ładowanie zapachów..."
+    },
+    {
+      "type": "text",
+      "id": "count_text",
+      "label": "Result count (screen readers only)",
+      "info": "[count] = the number of matches.",
+      "default": "Liczba wyników: [count]"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Dla niego"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Usually a collection. Without a link the pill is not shown."
+        }
+      ]
+    },
+    {
+      "type": "term",
+      "name": "Scent pill",
+      "settings": [
+        {
+          "type": "text",
+          "id": "emoji",
+          "label": "Emoji",
+          "default": "🌿"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Świeże"
+        },
+        {
+          "type": "text",
+          "id": "query",
+          "label": "Search word",
+          "info": "Typed into the field on tap. Empty = the label.",
+          "default": "świeże"
+        },
+        {
+          "type": "color",
+          "id": "color_1",
+          "label": "Colour 1 (top left)",
+          "default": "#d9f5ec"
+        },
+        {
+          "type": "color",
+          "id": "color_2",
+          "label": "Colour 2 (bottom right)",
+          "default": "#c0ecde"
+        }
+      ]
+    },
+    {
+      "type": "product",
+      "name": "Set card",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Line under the title",
+          "default": "6 zapachów do wyboru, po 50 ml"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MAGYX search",
+      "blocks": [
+        { "type": "category", "settings": { "label": "Dla niego" } },
+        { "type": "category", "settings": { "label": "Dla niej" } },
+        { "type": "category", "settings": { "label": "Bestsellery" } },
+        { "type": "category", "settings": { "label": "Nowości" } },
+        {
+          "type": "term",
+          "settings": { "emoji": "🍦", "label": "Wanilia", "query": "wanilia", "color_1": "#fdf3dd", "color_2": "#f7e7c2" }
+        },
+        {
+          "type": "term",
+          "settings": { "emoji": "🌿", "label": "Świeże", "query": "świeże", "color_1": "#d9f5ec", "color_2": "#c0ecde" }
+        },
+        {
+          "type": "term",
+          "settings": { "emoji": "🪵", "label": "Drzewne", "query": "drzewne", "color_1": "#ecdfd0", "color_2": "#ddc9b0" }
+        },
+        {
+          "type": "term",
+          "settings": { "emoji": "🌸", "label": "Kwiatowe", "query": "kwiatowe", "color_1": "#ffe0f0", "color_2": "#ffc9e6" }
+        },
+        {
+          "type": "term",
+          "settings": { "emoji": "🌙", "label": "Orientalne", "query": "orientalne", "color_1": "#fde6cf", "color_2": "#f9cfa5" }
+        },
+        {
+          "type": "term",
+          "settings": { "emoji": "🍓", "label": "Owocowe", "query": "owocowe", "color_1": "#ffe3ec", "color_2": "#ffd0de" }
+        },
+        { "type": "product", "settings": { "subtitle": "6 zapachów do wyboru, po 50 ml" } },
+        { "type": "product", "settings": { "subtitle": "3 zapachy do wyboru, po 50 ml" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

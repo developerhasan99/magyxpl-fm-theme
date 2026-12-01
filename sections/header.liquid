@@ -100,6 +100,130 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  /* Christmas header (scheme-xmas, green): the black wordmark file shows white, as on scheme-3 / scheme-4 (pm-header.css) */
+  .premium .header-wrapper.color-scheme-xmas .header__heading-logo {
+    filter: brightness(0) invert(1);
+  }
+
+  {%- if section.settings.search_style == 'icon' -%}
+    /* Search pill .pm-hsearch (port of magyxco.nl, pm-header.css 1b): opens the MAGYX search overlay
+       (sections/mgx-search.liquid). Phones: burger, centred logo and icons stay one row, the pill is row 2.
+       990+: burger, logo, pill (max 690, centred in the free space), icons in one row (drawer menu);
+       with a dropdown / mega menu the logo leads and the menu links are row 2, as on magyxco.nl.
+       The search icon of the old search bar is hidden; the pill replaces it. */
+    .premium .header.header.pm-header--icon-search {
+      grid-template-areas:
+        'left-icons heading icons'
+        'search search search';
+      row-gap: 6px;
+      padding-bottom: 10px;
+    }
+
+    .premium .pm-header--icon-search .header__icon--search {
+      display: none;
+    }
+
+    .premium .pm-hsearch {
+      grid-area: search;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-sizing: border-box;
+      width: 100%;
+      height: 40px;
+      margin: 0;
+      padding: 0 12px 0 16px;
+      border: 1px solid rgba(var(--color-foreground), 0.16);
+      border-radius: var(--pm-radius-sm);
+      background: rgba(var(--color-foreground), 0.08);
+      color: rgba(var(--color-foreground), 0.72);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0;
+      text-align: left;
+      text-decoration: none;
+      cursor: text;
+      transition: background var(--pm-dur) var(--pm-ease), border-color var(--pm-dur) var(--pm-ease);
+    }
+
+    .premium .pm-hsearch:hover {
+      border-color: rgba(var(--color-foreground), 0.4);
+    }
+
+    .premium .pm-hsearch:focus-visible {
+      outline: 2px solid rgb(var(--color-foreground));
+      outline-offset: 2px;
+    }
+
+    .premium .pm-hsearch__text {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .premium .pm-hsearch .pm-hsearch__icon {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      color: rgb(var(--color-foreground));
+    }
+
+    @media (min-width: 990px) {
+      .premium .header.header.pm-header--icon-search {
+        grid-template-areas:
+          'heading search icons'
+          'navigation navigation navigation';
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        column-gap: 48px;
+        row-gap: 2px;
+        padding-top: 14px;
+        padding-bottom: 2px;
+      }
+
+      .premium .header.header.pm-header--icon-search.drawer-menu {
+        grid-template-areas: 'left-icons heading search icons';
+        grid-template-columns: auto auto minmax(0, 1fr) auto;
+        column-gap: 24px;
+        row-gap: 0;
+        padding-bottom: 14px;
+      }
+
+      .premium .scrolled-past-header .header.header.pm-header--icon-search {
+        padding-top: 10px;
+        padding-bottom: 0;
+      }
+
+      .premium .scrolled-past-header .header.header.pm-header--icon-search.drawer-menu {
+        padding-bottom: 10px;
+      }
+
+      .premium .pm-header--icon-search:not(.drawer-menu) header-drawer {
+        display: none;
+      }
+
+      .premium .pm-hsearch {
+        justify-self: center;
+        max-width: 690px;
+        height: 44px;
+        padding: 0 14px 0 20px;
+        border-color: transparent;
+        background: rgba(var(--color-foreground), 0.1);
+        font-size: 15px;
+      }
+
+      .premium .pm-hsearch:hover {
+        background: rgba(var(--color-foreground), 0.14);
+      }
+
+      .premium .pm-hsearch .pm-hsearch__icon {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  {%- endif -%}
 {%- endstyle -%}
 
 <script src="{{ 'details-disclosure.js' | asset_url }}" defer="defer"></script>
@@ -192,6 +316,17 @@
       {%- if request.page_type == 'index' -%}
         </h1>
       {%- endif -%}
+    {%- endif -%}
+
+    {%- if section.settings.search_style == 'icon' -%}
+      {%- comment -%}
+        Field-look search trigger (port of magyxco.nl; row 2 on phones, next to the logo from 990). Opens the
+        MAGYX search overlay (sections/mgx-search.liquid in the header group); without JS it is a plain link to /search.
+      {%- endcomment -%}
+      <a href="{{ routes.search_url }}" class="pm-hsearch" role="button" aria-haspopup="dialog" aria-controls="MgxSearch" data-mgx-search-open>
+        <span class="pm-hsearch__text">{{ 'mgx_search.find_fragrance' | t }}</span>
+        {%- render 'pm-icon', icon: 'search', size: 18, stroke: 1.5, class: 'pm-hsearch__icon' -%}
+      </a>
     {%- endif -%}
 
     {%- liquid

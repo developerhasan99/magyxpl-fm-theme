@@ -352,3 +352,43 @@ html.tg-has-strip:has(.section-header.shopify-section-header-sticky.scrolled-pas
     padding: 8px 24px 8px 22px;
   }
 }
+
+/* Kite goals (Goal source = Kite goals): one sentence per goal kind, written in the page from the section settings
+   (translated per language by Shopify). Every text part is its own block, shown inline; the longer sentences may
+   take two lines on narrow bars. */
+.tb-goal__kite {
+  white-space: normal;
+}
+
+.tb-goal__kline[hidden] {
+  display: none;
+}
+
+.tb-goal__t {
+  display: inline;
+}
+
+/* From tablet up the Kite sentence stays on one line (a second line would make the bar taller); the line gets the
+   room the longer sentence needs. */
+@media screen and (min-width: 768px) {
+  .tb-goal__kite {
+    white-space: nowrap;
+  }
+
+  /* Not the copy under the header (.tb-goal-strip): that one lays sentence and track out in a row of its own. */
+  .tb-goal:not([data-tg-sticky]):has(.tb-goal__kite) .tb-goal__body {
+    flex-basis: 360px;
+  }
+}
+
+/* 1360-1439: the line sits beside the countdown with the least room; the Kite sentence goes 1px smaller and keeps
+   the steps line's width, so the bar stays one row. */
+@media screen and (min-width: 1360px) and (max-width: 1439px) {
+  .tb-goal__kite {
+    font-size: 13px;
+  }
+
+  .tb-goal:not([data-tg-sticky]):has(.tb-goal__kite) .tb-goal__body {
+    flex-basis: 320px;
+  }
+}

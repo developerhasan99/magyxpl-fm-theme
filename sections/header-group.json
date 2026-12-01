@@ -78,25 +78,29 @@
       ],
       "name": "Offer Timebar",
       "settings": {
-        "style": "minimal",
+        "style": "classic",
         "color_scheme": "scheme-4",
-        "enable_top_bar": false,
-        "enable_timer": false,
+        "enable_top_bar": true,
+        "enable_timer": true,
         "enable_badges": false,
-        "primary_color": "#000000",
+        "primary_color": "#b3121f",
         "secondary_color": "#ffffff",
-        "timer_box_color": "#100f0d",
+        "timer_box_color": "#14502f",
         "timer_label_color": "#ffffff",
-        "top_banner_text": "Promocja Jesienna",
-        "prepend_text": "",
+        "top_banner_text": "Świąteczna wyprzedaż ruszyła",
+        "prepend_text": "30% TANIEJ OD 2 FLAKONÓW",
         "countdown_date": "",
-        "append_text": "Wczesny Black Friday: zbuduj swój zestaw i zaoszczędź 40%",
+        "append_text": "",
         "cta_text": "Kup teraz",
-        "link": "shopify://products/zestaw-perfum",
+        "link": "shopify://collections/all",
         "goal_line_enable": true,
         "goal_line_markets": "",
         "goal_line_lang": "pl",
-        "goal_steps": "2:25, 4:30, 6:35, 8:40",
+        "goal_source": "kite",
+        "goal_kite_gift": "Jeszcze [x] do darmowego beauty boxa!",
+        "goal_kite_ship": "Jeszcze [x] do darmowej dostawy!",
+        "goal_kite_done": "Darmowa dostawa + beauty box gratis odblokowane 🎉",
+        "goal_steps": "",
         "goal_bs_handle": "zestaw-perfum",
         "goal_text_empty": "Dodaj [n] i zyskaj [pct] RABATU",
         "goal_text_step": "Dodaj jeszcze [n] i zyskaj [pct] RABATU",
@@ -182,7 +186,7 @@
         "menu_type_desktop": "drawer",
         "sticky_header_type": "always",
         "show_line_separator": false,
-        "color_scheme": "scheme-4",
+        "color_scheme": "scheme-xmas",
         "menu_color_scheme": "scheme-4",
         "enable_country_selector": false,
         "enable_language_selector": false,
@@ -192,12 +196,138 @@
         "padding_top": 0,
         "padding_bottom": 0
       }
+    },
+    "mgx_search": {
+      "type": "mgx-search",
+      "blocks": {
+        "category_him": {
+          "type": "category",
+          "settings": {
+            "label": "Dla niego",
+            "link": "shopify://collections/man"
+          }
+        },
+        "category_her": {
+          "type": "category",
+          "settings": {
+            "label": "Dla niej",
+            "link": "shopify://collections/woman"
+          }
+        },
+        "category_unisex": {
+          "type": "category",
+          "settings": {
+            "label": "Unisex",
+            "link": "shopify://collections/unisex"
+          }
+        },
+        "category_best": {
+          "type": "category",
+          "settings": {
+            "label": "Bestsellery",
+            "link": "shopify://collections/top-sellers"
+          }
+        },
+        "category_new": {
+          "type": "category",
+          "settings": {
+            "label": "Nowości",
+            "link": "shopify://collections/neue-angesagte-dufte"
+          }
+        },
+        "term_vanilla": {
+          "type": "term",
+          "settings": {
+            "emoji": "🍦",
+            "label": "Wanilia",
+            "query": "wanilia",
+            "color_1": "#fdf3dd",
+            "color_2": "#f7e7c2"
+          }
+        },
+        "term_fresh": {
+          "type": "term",
+          "settings": {
+            "emoji": "🌿",
+            "label": "Świeże",
+            "query": "świeże",
+            "color_1": "#d9f5ec",
+            "color_2": "#c0ecde"
+          }
+        },
+        "term_woody": {
+          "type": "term",
+          "settings": {
+            "emoji": "🪵",
+            "label": "Drzewne",
+            "query": "drzewne",
+            "color_1": "#ecdfd0",
+            "color_2": "#ddc9b0"
+          }
+        },
+        "term_floral": {
+          "type": "term",
+          "settings": {
+            "emoji": "🌸",
+            "label": "Kwiatowe",
+            "query": "kwiatowe",
+            "color_1": "#ffe0f0",
+            "color_2": "#ffc9e6"
+          }
+        },
+        "term_oriental": {
+          "type": "term",
+          "settings": {
+            "emoji": "🌙",
+            "label": "Orientalne",
+            "query": "orientalne",
+            "color_1": "#fde6cf",
+            "color_2": "#f9cfa5"
+          }
+        },
+        "term_fruity": {
+          "type": "term",
+          "settings": {
+            "emoji": "🍓",
+            "label": "Owocowe",
+            "query": "owocowe",
+            "color_1": "#ffe3ec",
+            "color_2": "#ffd0de"
+          }
+        }
+      },
+      "block_order": [
+        "category_him",
+        "category_her",
+        "category_unisex",
+        "category_best",
+        "category_new",
+        "term_vanilla",
+        "term_fresh",
+        "term_woody",
+        "term_floral",
+        "term_oriental",
+        "term_fruity"
+      ],
+      "settings": {
+        "placeholder": "Szukaj po zapachu, marce lub numerze",
+        "heading_categories": "Kategorie",
+        "heading_terms": "Rodziny zapachów",
+        "heading_products": "Popularne zestawy",
+        "hint": "Wpisz zapach, markę lub numer.",
+        "inspired_label": "Inspirowane przez",
+        "view_all_label": "Pokaż wszystkie wyniki dla „[query]”",
+        "empty_text": "Brak wyników dla „[query]”. Wpisz markę lub numer.",
+        "loading_text": "Ładowanie zapachów...",
+        "count_text": "Liczba wyników: [count]"
+      }
     }
   },
   "order": [
     "offer_annoucement_4tnBfB",
     "offer_timebar_4WVn7P",
     "blocky_lys_scrolling_text_bar_GLkKNr",
-    "header"
+    "header",
+    "mgx_search"
   ]
 }
