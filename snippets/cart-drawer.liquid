@@ -16,9 +16,6 @@
 
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
-{%- comment -%} Gift wrap card (snippets/gift-wrap.liquid). Kept outside .drawer__inner so section re-renders never re-insert it. {%- endcomment -%}
-{{ 'gift-wrap.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'gift-wrap.js' | asset_url }}" defer="defer"></script>
 
 <style>
   .drawer {
@@ -77,8 +74,6 @@
                 <table class="cart-items" role="table">
                   <tbody role="rowgroup">
                     {%- for item in cart.items -%}
-                      {%- comment -%} The gift wrap line is shown as the card in the footer (snippets/gift-wrap.liquid). {%- endcomment -%}
-                      {%- if item.product.handle == 'gift-wrapping' -%}{%- continue -%}{%- endif -%}
                       <tr
                         id="CartDrawer-Item-{{ item.index | plus: 1 }}"
                         class="cart-item pm-cart__item"
@@ -426,7 +421,6 @@
             </cart-note>
           </details>
         {%- endif -%}
-        {% render 'gift-wrap' %}
 
         <!-- Cart-level discounts + totals -->
         <div class="cart-drawer__footer">
