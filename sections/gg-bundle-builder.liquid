@@ -310,6 +310,15 @@
                   assign bb_s = bb_pc.title
                 endunless
                 assign bb_seen = bb_seen | append: p.id | append: ','
+                # Search-only words: the product's "search:<words>" tags (e.g. "search:Creed Aventus"). Never shown on
+                # the card; assets/gg-builder.js adds them to the search text, so designer names still find the scent.
+                assign bb_k = ''
+                for t in p.tags
+                  assign t_low = t | downcase
+                  if t_low contains 'search:'
+                    assign bb_k = bb_k | append: ' ' | append: t | remove_first: 'search:' | remove_first: 'Search:'
+                  endif
+                endfor
                 assign p_fam_list = p_fam | split: ','
                 for fam in p_fam_list
                   assign fam_c = fam | strip
@@ -322,7 +331,7 @@
                 endfor
               -%}
               {%- if bb_count > 0 -%},{%- endif -%}
-              {"v":"{{ v.id }}","pid":{{ p.id }},"n":{{ bb_n | json }},"t":{{ bb_t | json }},"s":{{ bb_s | json }},"i":{{ bb_m[1] | default: '' | strip | json }},"o":{{ bb_m[2] | default: '' | strip | json }},"f":{{ p_fam | json }},"g":"{{ p_g }}","b":{{ p_best }},"w":{{ p_new }},"p":{{ v.price }},"img":{%- if p.featured_image != blank -%}{{ p.featured_image | image_url: width: 400 | json }}{%- else -%}""{%- endif -%},"c":{{ bb_m[4] | default: p.title | strip | json }}}
+              {"v":"{{ v.id }}","pid":{{ p.id }},"n":{{ bb_n | json }},"t":{{ bb_t | json }},"s":{{ bb_s | json }},"i":{{ bb_m[1] | default: '' | strip | json }},"o":{{ bb_m[2] | default: '' | strip | json }},"f":{{ p_fam | json }},"k":{{ bb_k | strip | json }},"g":"{{ p_g }}","b":{{ p_best }},"w":{{ p_new }},"p":{{ v.price }},"img":{%- if p.featured_image != blank -%}{{ p.featured_image | image_url: width: 400 | json }}{%- else -%}""{%- endif -%},"c":{{ bb_m[4] | default: p.title | strip | json }}}
               {%- assign bb_count = bb_count | plus: 1 -%}
             {%- endunless -%}
           {%- endfor -%}

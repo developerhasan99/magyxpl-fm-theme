@@ -155,7 +155,7 @@
           .split(',')
           .map(function (x) { return x.trim(); })
           .filter(Boolean);
-        it.hay = norm([it.n, 'nr ' + it.n, 'nr. ' + it.n, it.t, it.i, it.o, it.fams.join(' ')].join(' '));
+        it.hay = norm([it.n, 'nr ' + it.n, 'nr. ' + it.n, it.t, it.i, it.o, it.fams.join(' '), it.k].join(' '));
         self.byId[it.v] = it;
         (it.b ? best : rest).push(it);
       });
