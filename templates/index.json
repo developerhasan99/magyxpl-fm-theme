@@ -217,56 +217,6 @@
         "padding_bottom": 36
       }
     },
-    "home_category_pm": {
-      "type": "home-category",
-      "blocks": {
-        "category_him": {
-          "type": "category",
-          "settings": {
-            "image": "shopify://shop_images/IG_Magyx_Male.webp",
-            "image_position": "center",
-            "collection": "man",
-            "text": "Dla niego",
-            "descriptor": "Zapachy dla mężczyzn",
-            "link": ""
-          }
-        },
-        "category_her": {
-          "type": "category",
-          "settings": {
-            "image": "shopify://shop_images/IG_Magyx_Fem.webp",
-            "image_position": "center",
-            "collection": "woman",
-            "text": "Dla niej",
-            "descriptor": "Zapachy dla kobiet",
-            "link": ""
-          }
-        },
-        "category_unisex": {
-          "type": "category",
-          "settings": {
-            "image": "shopify://shop_images/IG_Magyx_Bestsellers.webp",
-            "image_position": "center",
-            "collection": "unisex",
-            "text": "Unisex",
-            "descriptor": "Zapachy dla każdego",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "category_him",
-        "category_her",
-        "category_unisex"
-      ],
-      "settings": {
-        "color_scheme": "scheme-1",
-        "background_color": "#ffffff",
-        "title": "Wybierz kategorię",
-        "padding_top": 72,
-        "padding_bottom": 72
-      }
-    },
     "tabs_family": {
       "type": "home-product-tabs",
       "blocks": {
@@ -337,6 +287,56 @@
         "button_link": "",
         "padding_top": 80,
         "padding_bottom": 80
+      }
+    },
+    "home_category_pm": {
+      "type": "home-category",
+      "blocks": {
+        "category_him": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/IG_Magyx_Male.webp",
+            "image_position": "center",
+            "collection": "man",
+            "text": "Dla niego",
+            "descriptor": "Zapachy dla mężczyzn",
+            "link": ""
+          }
+        },
+        "category_her": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/IG_Magyx_Fem.webp",
+            "image_position": "center",
+            "collection": "woman",
+            "text": "Dla niej",
+            "descriptor": "Zapachy dla kobiet",
+            "link": ""
+          }
+        },
+        "category_unisex": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/IG_Magyx_Bestsellers.webp",
+            "image_position": "center",
+            "collection": "unisex",
+            "text": "Unisex",
+            "descriptor": "Zapachy dla każdego",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "category_him",
+        "category_her",
+        "category_unisex"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "background_color": "#ffffff",
+        "title": "Wybierz kategorię",
+        "padding_top": 72,
+        "padding_bottom": 72
       }
     },
     "bundle_feed": {
@@ -575,8 +575,8 @@
     "marquee_labels_pm",
     "fuel06_finder",
     "home_tabs_best",
-    "home_category_pm",
     "tabs_family",
+    "home_category_pm",
     "bundle_feed",
     "image_and_text_TQajG3",
     "makes_different_pm",
