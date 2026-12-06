@@ -7,6 +7,19 @@
   if hero_eyebrow == blank
     assign hero_eyebrow = section.settings.review_text
   endif
+  comment
+    Live rating from Judge.me's shop totals (judgeme.all_reviews_rating / all_reviews_count, the same numbers as the
+    Judge.me all-reviews widget). Rating rounded to one decimal with a comma. No totals yet = the text above stays.
+  endcomment
+  if section.settings.review_from_judgeme and section.settings.review_judgeme_text != blank
+    assign jm_rating = shop.metafields.judgeme.all_reviews_rating.value | default: shop.metafields.judgeme.all_reviews_rating | plus: 0
+    assign jm_count = shop.metafields.judgeme.all_reviews_count.value | default: shop.metafields.judgeme.all_reviews_count | plus: 0
+    if jm_rating > 0 and jm_count > 0
+      assign jm_rating_text = jm_rating | times: 10 | round | divided_by: 10.0 | append: '' | replace: '.', ','
+      assign jm_count_text = jm_count | append: ''
+      assign hero_eyebrow = section.settings.review_judgeme_text | replace: '[rating]', jm_rating_text | replace: '[count]', jm_count_text
+    endif
+  endif
   assign hero_desktop = section.settings.background_image
   assign hero_mobile = section.settings.mobile_background_image
   if hero_mobile == blank
@@ -359,6 +372,20 @@
         "id": "review_text",
         "label": "Review Text",
         "default": "LOVED BY 10,000 CUSTOMERS"
+      },
+      {
+        "type": "checkbox",
+        "id": "review_from_judgeme",
+        "label": "Use live Judge.me rating",
+        "info": "Replaces Eyebrow and Review Text with the text below, filled from Judge.me's shop totals.",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "review_judgeme_text",
+        "label": "Judge.me rating text",
+        "info": "[rating] = average rating (e.g. 4,8), [count] = number of reviews.",
+        "default": "[rating]/5 · [count] reviews"
       },
       {
         "type": "text",

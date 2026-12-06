@@ -98,6 +98,8 @@
         "mobile_min_height": 620,
         "eyebrow": "",
         "review_text": "10 000+ ZADOWOLONYCH KLIENTÓW",
+        "review_from_judgeme": true,
+        "review_judgeme_text": "[rating]/5 · [count] opinii",
         "title": "Znajdź zapach, dzięki któremu zostaniesz zapamiętany.",
         "title_color": "#121212",
         "subtitle": "Francuskie esencje z Grasse, 20% zaperfumowania (Eau de Parfum). Odkryj prawdziwą jakość bez przepłacania za logo.",
@@ -171,47 +173,45 @@
       "type": "fuel06-finder",
       "settings": {}
     },
-    "tabs_best": {
-      "type": "home-product-tabs",
+    "home_tabs_best": {
+      "type": "home-tabs",
       "blocks": {
-        "tab_F78aJ9": {
-          "type": "tab",
+        "collection_utique": {
+          "type": "collection",
           "settings": {
-            "title": "NOWOŚĆ: Kolekcja Utique",
+            "tab_title": "NOWOŚĆ: Kolekcja Utique",
             "collection": "black-utique",
-            "filter": ""
+            "button_text": "Odkryj"
           }
         },
-        "tab_bestsellers": {
-          "type": "tab",
+        "collection_bestsellers": {
+          "type": "collection",
           "settings": {
-            "title": "Bestsellery",
+            "tab_title": "Bestsellery",
             "collection": "bestsellers",
-            "filter": ""
+            "button_text": "Odkryj"
           }
         },
-        "tab_new": {
-          "type": "tab",
+        "collection_new": {
+          "type": "collection",
           "settings": {
-            "title": "Nowości",
+            "tab_title": "Nowości",
             "collection": "neue-angesagte-dufte",
-            "filter": ""
+            "button_text": "Odkryj"
           }
         }
       },
       "block_order": [
-        "tab_F78aJ9",
-        "tab_bestsellers",
-        "tab_new"
+        "collection_utique",
+        "collection_bestsellers",
+        "collection_new"
       ],
       "settings": {
-        "color_scheme": "scheme-1",
-        "show_rating": true,
+        "background_color": "",
         "heading": "Bestsellery",
         "subheading": "Nasze wybory na ten sezon",
-        "products_per_tab": 12,
-        "button_text": "Odkryj",
-        "button_link": "shopify://collections/top-sellers",
+        "products_to_show": 4,
+        "show_rating": true,
         "padding_top": 80,
         "padding_bottom": 80
       }
@@ -573,7 +573,7 @@
     "homepage_hero_pm",
     "marquee_labels_pm",
     "fuel06_finder",
-    "tabs_best",
+    "home_tabs_best",
     "home_category_pm",
     "tabs_family",
     "bundle_feed",
