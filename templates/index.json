@@ -11,7 +11,6 @@
   "sections": {
     "black_friday_hero": {
       "type": "black-friday-hero",
-      "disabled": true,
       "blocks": {
         "tier_1": {
           "type": "tier",
@@ -59,6 +58,7 @@
         "tier_3",
         "tier_4"
       ],
+      "disabled": true,
       "settings": {
         "image": "shopify://shop_images/geschenkguide-hero-desktop.webp",
         "mobile_image": "shopify://shop_images/geschenkguide-hero-mobile.webp",
@@ -88,8 +88,8 @@
         "mobile_background_image": "shopify://shop_images/Magyx_Christmas_Mobile_hero.jpg",
         "image_position": "right",
         "mobile_height_vw": 120,
-        "mobile_height_add": 250,
         "mobile_image_position": "bottom",
+        "mobile_height_add": 250,
         "mobile_fit_screen": true,
         "overlay_style": "solid",
         "overlay_opacity": 0,
@@ -113,7 +113,8 @@
         "padding_top": 0,
         "padding_bottom": 0,
         "mobile_padding_top": 0,
-        "mobile_padding_bottom": 0
+        "mobile_padding_bottom": 0,
+        "custom_css": ""
       }
     },
     "marquee_labels_pm": {
@@ -176,19 +177,19 @@
     "home_tabs_best": {
       "type": "home-tabs",
       "blocks": {
-        "collection_utique": {
-          "type": "collection",
-          "settings": {
-            "tab_title": "NOWOŚĆ: Kolekcja Utique",
-            "collection": "black-utique",
-            "button_text": "Odkryj"
-          }
-        },
         "collection_bestsellers": {
           "type": "collection",
           "settings": {
             "tab_title": "Bestsellery",
             "collection": "bestsellers",
+            "button_text": "Odkryj"
+          }
+        },
+        "collection_utique": {
+          "type": "collection",
+          "settings": {
+            "tab_title": "NOWOŚĆ: Kolekcja Utique",
+            "collection": "black-utique",
             "button_text": "Odkryj"
           }
         },
@@ -202,18 +203,18 @@
         }
       },
       "block_order": [
-        "collection_utique",
         "collection_bestsellers",
+        "collection_utique",
         "collection_new"
       ],
       "settings": {
         "background_color": "",
         "heading": "Bestsellery",
         "subheading": "Nasze wybory na ten sezon",
-        "products_to_show": 4,
+        "products_to_show": 8,
         "show_rating": true,
-        "padding_top": 80,
-        "padding_bottom": 80
+        "padding_top": 40,
+        "padding_bottom": 36
       }
     },
     "home_category_pm": {
