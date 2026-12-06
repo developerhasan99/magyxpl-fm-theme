@@ -229,6 +229,8 @@
       });
       var count = this.base.length;
       this.hist = hist;
+      /* Only shop mode shows its own recount; other modes keep the store totals rendered by Liquid (Judge.me) */
+      if (this.mode !== 'shop') return;
       if (!count) return;
       var avg = sum / count;
       var big = String(Number(avg.toFixed(2)));

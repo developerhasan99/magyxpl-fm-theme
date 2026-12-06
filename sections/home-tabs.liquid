@@ -10,6 +10,18 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  /* Phones: smaller tab labels and tighter tabs, so a long label stays within two lines on a 360px screen */
+  @media screen and (max-width: 749px) {
+    #{{ section.id }} .home-tabs__row {
+      gap: 8px;
+    }
+    #{{ section.id }} .products-tab-btn {
+      padding-inline: 10px;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+  }
 {%- endstyle -%}
 <div
   id="{{ section.id }}"
@@ -18,7 +30,7 @@
   <div class="page-width">
     <h2 class="text-center text-2xl md:text-4xl font-semibold mb-6 mt-0">{{ section.settings.heading }}</h2>
     <p class="text-center text-sm md:text-base mgx-text-muted mb-8">{{ section.settings.subheading }}</p>
-    <div class="flex gap-3 justify-center [&>.active]:[border:2px_solid_#000000]">
+    <div class="home-tabs__row flex gap-3 justify-center [&>.active]:[border:2px_solid_#000000]">
       {% for block in section.blocks %}
         <button class="bg-white text-black border-2 mgx-border rounded-lg border-solid font-semibold text-sm md:text-lg px-4 py-2 cursor-pointer products-tab-btn">
           {% if block.settings.tab_icon %}

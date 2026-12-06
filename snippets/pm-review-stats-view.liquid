@@ -14,6 +14,34 @@
   - store_avg / store_count / store_hist: the raw store value as plain text (for capture).
 {%- endcomment -%}
 {%- liquid
+  comment
+    Store totals live from Judge.me's shop data (judgeme.all_reviews_rating / all_reviews_count and the histogram in
+    all_reviews_widget_v2025_data), so they match the Judge.me widget and the homepage hero. Done here, not in the
+    generated pm-review-stats.liquid, so a rebuild of the review data keeps it. No Judge.me totals = the numbers
+    passed in stay. Per-product numbers are not touched.
+  endcomment
+  assign jm_store_avg = shop.metafields.judgeme.all_reviews_rating.value | default: shop.metafields.judgeme.all_reviews_rating | plus: 0
+  assign jm_store_count = shop.metafields.judgeme.all_reviews_count.value | default: shop.metafields.judgeme.all_reviews_count | plus: 0
+  if jm_store_avg > 0 and jm_store_count > 0
+    assign store_avg = jm_store_avg
+    assign store_count = jm_store_count
+    assign jm_hist = shop.metafields.judgeme.all_reviews_widget_v2025_data.value.histogram
+    if jm_hist.size > 0
+      capture jm_hist_text
+        for jm_h in jm_hist
+          echo jm_h.rating | append: ':' | append: jm_h.frequency
+          unless forloop.last
+            echo ','
+          endunless
+        endfor
+      endcapture
+      assign store_hist = jm_hist_text | strip
+    endif
+    if mode == 'summary' or mode == 'pdp_store'
+      assign avg = jm_store_avg
+      assign count = jm_store_count
+    endif
+  endif
   assign pm_v_count = count | default: 0 | plus: 0
   assign pm_v_avg = avg | default: 0 | plus: 0
   if mode == 'pdp' and pm_v_count == 0
