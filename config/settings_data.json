@@ -200,6 +200,11 @@
         "type": "shopify://apps/kite-discount-free-gift/blocks/app-embed/2c7302c4-455d-4078-a829-48563ba26089",
         "disabled": true,
         "settings": {}
+      },
+      "17809907239693950494": {
+        "type": "shopify://apps/ribbon/blocks/ribbon-embed/01a23cea-d3f8-7e72-822f-5d890ab6ddd4",
+        "disabled": false,
+        "settings": {}
       }
     },
     "color_schemes": {
