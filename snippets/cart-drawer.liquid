@@ -63,6 +63,7 @@
 
       {%- if cart != empty -%}{%- render 'cart-promo-notice' -%}{%- endif -%}
       <cart-drawer-items class="pm-cart__body{% if cart == empty %} is-empty{% endif %}">
+       <div data-ribbon-bar data-ribbon-location="drawer"></div>
         <form
           action="{{ routes.cart_url }}"
           id="CartDrawer-Form"
