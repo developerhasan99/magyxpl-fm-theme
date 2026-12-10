@@ -247,7 +247,7 @@
         {%- endif -%}
         <span class="pm-timebar__ends">
           {%- render 'pm-icon', icon: 'clock', size: 12, stroke: 1.75, class: 'pm-timebar__icon' -%}
-          <span class="pm-timebar__desk">{{ 'premium.announcement.ends_in' | t }}</span>
+         <span class="pm-timebar__desk">Dostawa świąteczna kończy się za</span>
           <span class="pm-timebar__clock" data-mgx-countdown data-deadline="{{ section.settings.countdown_date | escape }}" role="timer" aria-live="off">
             {%- comment -%} No days cell: the script then counts hours past 24 (e.g. 53:12:33) {%- endcomment -%}
             <span data-unit="h">00</span>:<span data-unit="m">00</span>:<span data-unit="s">00</span>
@@ -284,7 +284,7 @@
 
       {%- if section.settings.enable_timer -%}
         <div class="mgx-tb__timer">
-          <span class="mgx-tb__ends">{{ 'sections.offer_timebar.ends_in' | t }}</span>
+          <span class="mgx-tb__ends">Dostawa świąteczna kończy się za</span>
           <span class="mgx-tb__clock" data-mgx-countdown data-deadline="{{ section.settings.countdown_date | escape }}" role="timer" aria-live="off">
             {%- if section.settings.countdown_date != blank -%}
               <span class="mgx-tb__unit"><span class="mgx-tb__num" data-unit="d">00</span><span class="mgx-tb__cap">Dni</span></span>
