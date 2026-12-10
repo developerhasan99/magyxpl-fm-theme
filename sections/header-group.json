@@ -87,12 +87,11 @@
         "secondary_color": "#ffffff",
         "timer_box_color": "#14502f",
         "timer_label_color": "#ffffff",
-        "top_banner_text": "Świąteczna wyprzedaż ruszyła",
-        "prepend_text": "30% TANIEJ",
+        "top_banner_text": "WYPRZEDAŻ ŚWIĄTECZNA JUŻ TUTAJ",
+        "prepend_text": "30% ZNIŻKI NA CAŁY KOSZYK",
         "countdown_date": "",
         "append_text": "",
         "cta_text": "Kup teraz",
-        "link": "shopify://collections/all",
         "goal_line_enable": true,
         "goal_line_markets": "",
         "goal_line_lang": "pl",
@@ -108,7 +107,8 @@
         "goal_text_done": "Masz [pct] RABATU",
         "goal_label_pct": "[pct] RABATU",
         "goal_word_one": "flakon",
-        "goal_word_many": "flakony"
+        "goal_word_many": "flakony",
+        "link": "shopify://collections/all"
       }
     },
     "blocky_lys_scrolling_text_bar_GLkKNr": {
@@ -182,6 +182,7 @@
           "type": "nav_category",
           "settings": {
             "label": "Prezenty",
+            "collection": "",
             "url": "shopify://pages/pomysly-na-prezent",
             "image": "shopify://shop_images/geschenkguide-hero-mobile.webp"
           }
@@ -191,6 +192,7 @@
           "settings": {
             "label": "Dla niej",
             "collection": "woman",
+            "url": "",
             "image": "shopify://shop_images/geschenkguide-fur-sie.webp"
           }
         },
@@ -199,6 +201,7 @@
           "settings": {
             "label": "Dla niego",
             "collection": "man",
+            "url": "",
             "image": "shopify://shop_images/Magyx_Website_01.webp"
           }
         },
@@ -207,6 +210,7 @@
           "settings": {
             "label": "Unisex",
             "collection": "unisex",
+            "url": "",
             "image": "shopify://shop_images/Magyx_Website_03.webp"
           }
         },
@@ -264,8 +268,7 @@
             "product": "zestaw-perfum",
             "variant": "2 flakony",
             "title": "Zestaw 2 perfum",
-            "badge": "",
-            "image": ""
+            "badge": ""
           }
         },
         "nav_deal_3": {
@@ -274,8 +277,7 @@
             "product": "zestaw-perfum",
             "variant": "3 flakony",
             "title": "Zestaw 3 perfum",
-            "badge": "",
-            "image": ""
+            "badge": ""
           }
         }
       },
