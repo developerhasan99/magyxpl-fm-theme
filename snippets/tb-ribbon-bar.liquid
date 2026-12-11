@@ -1,0 +1,251 @@
+{% comment %}
+  Ribbon progress in the classic top bar (sections/offer-timebar.liquid): after the countdown, or in its own slot
+  after the offer when the countdown is off. The Ribbon app embed (assets/ribbon.js of the app) renders its bar
+  into the [data-ribbon-bar] div: tiers, amounts and labels come from Ribbon. This file only restyles it for the
+  bar: the next tier's label as one line above the track (the other labels hidden; with Ribbon's heading switched
+  on, the heading instead), track and dots in the bar's colours, fill and reached dots in the bar's accent (the
+  countdown separator colour; Secondary when there is no countdown). Tapping it opens the cart drawer.
+  No data-ribbon-location: Ribbon's "side cart / cart page / product page" switches don't hide it here.
+
+  Shown on the markets in the section's "Ribbon progress" settings. Ribbon hides it ([hidden]) when the shopper
+  isn't eligible.
+
+  Accepts:
+  - section: {Object} the hosting offer-timebar section (required)
+{% endcomment %}
+{%- liquid
+  assign st = section.settings
+  assign tr_markets = st.ribbon_markets | default: '' | remove: ' ' | split: ','
+  assign tr_on = false
+  if st.ribbon_enable
+    if tr_markets.size == 0 or tr_markets contains localization.market.handle
+      assign tr_on = true
+    endif
+  endif
+
+  # Background behind the bar: the countdown box, or the offer colour in its own slot. Accent: the countdown
+  # separators' colour; on the offer colour itself that would vanish, so there the bar's text colour.
+  assign tr_bg = st.primary_color
+  assign tr_accent = st.secondary_color
+  if st.enable_timer
+    assign tr_bg = st.timer_box_color
+    assign tr_accent = st.primary_color | color_lighten: 12
+  endif
+-%}
+{%- if tr_on -%}
+  {%- capture s -%}#shopify-section-{{ section.id }}{%- endcapture -%}
+  <style>
+    {{ s }} .tb-ribbon {
+      --tr-fg: {{ st.secondary_color }};
+      --tr-bg: {{ tr_bg }};
+      --tr-accent: {{ tr_accent }};
+      --tr-accent-hi: {{ tr_accent | color_lighten: 10 }};
+      --tr-glow: {{ tr_accent | color_modify: 'alpha', 0.55 }};
+      --tr-empty: {{ st.secondary_color | color_modify: 'alpha', 0.2 }};
+      --tr-edge: {{ st.secondary_color | color_modify: 'alpha', 0.55 }};
+      --tr-rule: {{ st.secondary_color | color_modify: 'alpha', 0.15 }};
+      flex: 0 1 340px;
+      min-width: 260px;
+      min-height: 36px; /* room kept until Ribbon paints, so the bar does not grow under the shopper */
+      color: var(--tr-fg);
+      font-family: var(--font-body-family, Figtree, sans-serif);
+      text-align: left;
+      cursor: pointer;
+    }
+    {{ s }} .tb-ribbon[hidden] {
+      display: none;
+    }
+    {{ s }} .tb-ribbon:focus-visible {
+      outline: 2px solid var(--tr-fg);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Ribbon's bar (ribbon.css scopes "[data-ribbon-bar] .ribbon ..."; these win on specificity, any load order).
+       Its colours come in as variables on the div; redefined on .ribbon so ours apply. */
+    {{ s }} .tb-ribbon[data-ribbon-bar] .ribbon {
+      --ribbon-fill: var(--tr-accent);
+      --ribbon-empty: var(--tr-empty);
+      --ribbon-icon: var(--tr-accent);
+      --ribbon-text: var(--tr-fg);
+      position: relative;
+      padding: 20px 0 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      font-size: 13px;
+      line-height: 16px;
+      text-align: left;
+    }
+    {{ s }} .tb-ribbon[data-ribbon-bar] .ribbon .ribbon__track {
+      height: 6px;
+      margin: 0;
+      border-radius: 6px;
+      overflow: visible;
+    }
+    {{ s }} .tb-ribbon[data-ribbon-bar] .ribbon .ribbon__fill {
+      border-radius: 6px;
+      background-image:
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.16) 0 6px, rgba(255, 255, 255, 0) 6px 12px),
+        linear-gradient(90deg, var(--tr-accent) 0%, var(--tr-accent-hi) 100%);
+      background-size: 17px 17px, 100% 100%;
+      box-shadow: 0 0 10px var(--tr-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      animation: tr-stripes 900ms linear infinite;
+      transition: width 600ms cubic-bezier(0.22, 1.2, 0.36, 1);
+    }
+    /* Steps out of the flow of positioning, so the next label can sit above the track; dots stay over the fill. */
+    {{ s }} .tb-ribbon[data-ribbon-bar] .ribbon .ribbon__steps {
+      position: static;
+      margin-top: -10px;
+    }
+    {{ s }} .tb-ribbon[data-ribbon-bar] .ribbon .ribbon__step {
+      gap: 0;
+    }
+    {{ s }} .tb-ribbon[data-ribbon-bar] .ribbon .ribbon__dot {
+      position: relative;
+      z-index: 1;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--tr-edge);
+      background: var(--tr-bg);
+      transition: background-color 300ms ease, border-color 300ms ease;
+    }
+    {{ s }} .tb-ribbon[data-ribbon-bar] .ribbon .ribbon__step.is-done .ribbon__dot {
+      border-color: var(--tr-accent-hi);
+      background: var(--tr-accent);
+      box-shadow: 0 0 8px var(--tr-glow);
+    }
+    {{ s }} .tb-ribbon[data-ribbon-bar] .ribbon .ribbon__step.is-done .ribbon__dot::after {
+      width: 6px;
+      height: 3px;
+    }
+    /* The next tier: its dot pulses, its label is the line above the track. Other labels: hidden. */
+    {{ s }} .tb-ribbon[data-ribbon-bar] .ribbon .ribbon__label {
+      display: none;
+    }
+    {{ s }} .tb-ribbon[data-ribbon-bar] .ribbon .ribbon__step:first-child:not(.is-done) .ribbon__dot,
+    {{ s }} .tb-ribbon[data-ribbon-bar] .ribbon .ribbon__step.is-done + .ribbon__step:not(.is-done) .ribbon__dot {
+      border-color: var(--tr-accent-hi);
+      animation: tr-pulse 1600ms ease-out infinite;
+    }
+    {{ s }} .tb-ribbon[data-ribbon-bar] .ribbon:not(:has(.ribbon__heading)) .ribbon__step:first-child:not(.is-done) .ribbon__label,
+    {{ s }} .tb-ribbon[data-ribbon-bar] .ribbon:not(:has(.ribbon__heading)) .ribbon__step.is-done + .ribbon__step:not(.is-done) .ribbon__label,
+    {{ s }} .tb-ribbon[data-ribbon-bar] .ribbon .ribbon__heading {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      margin: 0;
+      overflow: hidden;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 16px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      text-align: left;
+    }
+    /* Every tier reached and no heading: no line above, the full bar sits in the middle. */
+    {{ s }} .tb-ribbon[data-ribbon-bar] .ribbon:not(:has(.ribbon__heading, .ribbon__step:not(.is-done))) {
+      padding-top: 15px;
+    }
+    {{ s }} .tb-ribbon[data-ribbon-bar] .ribbon .ribbon__add {
+      display: none; /* gifts are added in the cart, not from the top bar */
+    }
+    @keyframes tr-stripes {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 17px 0, 0 0; }
+    }
+    @keyframes tr-pulse {
+      0% { box-shadow: 0 0 0 0 var(--tr-glow); }
+      70% { box-shadow: 0 0 0 7px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      {{ s }} .tb-ribbon[data-ribbon-bar] .ribbon .ribbon__fill,
+      {{ s }} .tb-ribbon[data-ribbon-bar] .ribbon .ribbon__dot {
+        animation: none;
+        transition: none;
+      }
+    }
+
+    /* Where the bar shows, the badge strip under the top bar gives it its place. */
+    {{ s }}:has(.tb-ribbon:not([hidden])) .mgx-tb-strip {
+      display: none;
+    }
+    /* Under 1360px: its own row under the countdown. */
+    @media screen and (max-width: 1359px) {
+      {{ s }} .mgx-tb__timer:has(.tb-ribbon:not([hidden])) {
+        flex-wrap: wrap;
+        row-gap: 6px;
+      }
+      {{ s }} .mgx-tb__timer .tb-ribbon {
+        flex: 0 1 360px;
+        margin: 0 auto;
+      }
+    }
+    @media screen and (min-width: 768px) and (max-width: 1359px) {
+      {{ s }} .mgx-tb__timer .tb-ribbon {
+        margin: 0;
+      }
+      {{ s }} .mgx-tb:has(.tb-ribbon:not([hidden])) .mgx-tb__offer {
+        align-content: center;
+      }
+    }
+    /* From 1360px: beside the countdown, behind a divider; under 1940px the badges step aside for it. */
+    @media screen and (min-width: 1360px) {
+      {{ s }} .mgx-tb__timer .tb-ribbon {
+        flex: 0 0 340px;
+        margin-left: 16px;
+        padding-left: 16px;
+        border-left: 1px solid var(--tr-rule);
+      }
+    }
+    @media screen and (max-width: 1939px) {
+      {{ s }} .mgx-tb__timer:has(.tb-ribbon:not([hidden])) .mgx-tb__badges {
+        display: none;
+      }
+    }
+    /* Countdown switched off: its own centred row under the offer, one colour, no slanted edge. */
+    {{ s }} .tb-ribbon-slot:has(.tb-ribbon:not([hidden])) {
+      display: flex;
+      justify-content: center;
+      padding: 6px 16px 8px;
+    }
+    @media screen and (min-width: 768px) {
+      {{ s }} .mgx-tb--no-timer:has(.tb-ribbon-slot .tb-ribbon:not([hidden])) {
+        flex-direction: column;
+        background-color: {{ tr_bg }};
+      }
+      {{ s }} .mgx-tb--no-timer:has(.tb-ribbon-slot .tb-ribbon:not([hidden])) .mgx-tb__offer {
+        flex: none;
+        justify-content: center;
+        padding: 7px 24px 4px;
+        clip-path: none;
+      }
+    }
+  </style>
+  <div
+    class="tb-ribbon"
+    data-ribbon-bar
+    data-cart-url="{{ routes.cart_url }}"
+    role="button"
+    tabindex="0"
+    aria-haspopup="dialog"></div>
+  <script>
+    (function () {
+      // The bar sits inside the top bar's link: a tap opens the cart drawer (or the cart page) instead.
+      var el = document.currentScript.previousElementSibling;
+      function open(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var d = document.querySelector('cart-drawer');
+        if (d && typeof d.open === 'function' && !/\/cart\/?$/.test(location.pathname)) d.open(el);
+        else location.href = el.dataset.cartUrl || '/cart';
+      }
+      el.addEventListener('click', open);
+      el.addEventListener('auxclick', function (e) { e.preventDefault(); e.stopPropagation(); });
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') open(e); });
+    })();
+  </script>
+{%- endif -%}

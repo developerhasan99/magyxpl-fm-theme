@@ -6,12 +6,11 @@
   Style "minimal" (premium, set in header-group.json): one 36px line on the section's colour scheme,
   {eyebrow} · {prepend} · {append} · ENDS IN hh:mm:ss, hours count past 24 instead of a days cell.
   Below 750px only the deal (append, or prepend when append is empty) and a clock icon + timer show.
-  Goal line (snippets/tb-goal-line.liquid, "Goal line" settings): next goal in words + one marker per goal (discount
-  steps, gift app's goals). Classic style: after the countdown, or in its own slot after the offer when the countdown
-  is off. Minimal style: its own row under the bar. Not on the Bundle & Save page. "Goal source" = Kite goals
-  (port of tryscent.co, 12.2026): markers and sentence follow Kite's cart-value goals instead of the discount steps.
-  The same settings and the same countdown script drive both styles; the colour pickers and badge
-  blocks only apply to "classic".
+  Goal line (snippets/tb-goal-line.liquid): retained for Magyx.pl's minimal style and its existing settings.
+  Ribbon progress (snippets/tb-ribbon-bar.liquid): the Ribbon app's reward bar, restyled to match the classic
+  top bar. Classic style only, not on the Bundle & Save page. It appears after the countdown, or in its own
+  row after the offer when the countdown is off. Ribbon has separate settings so it does not conflict with
+  Magyx.pl's existing goal-line settings.
 {%- endcomment -%}
 {%- liquid
   assign tb_offer_bg = section.settings.primary_color
@@ -265,7 +264,7 @@
   </div>
   {%- else -%}
   <div id="{{ section.id }}">
-    <a href="{{ section.settings.link }}" class="mgx-tb">
+    <a href="{{ section.settings.link }}" class="mgx-tb{% unless section.settings.enable_timer %} mgx-tb--no-timer{% endunless %}">
 
       <div class="mgx-tb__offer">
         {%- if section.settings.enable_top_bar and section.settings.top_banner_text != blank -%}
@@ -297,7 +296,7 @@
             <span class="mgx-tb__unit"><span class="mgx-tb__num" data-unit="s">00</span><span class="mgx-tb__cap">Sek.</span></span>
           </span>
 
-          {%- unless tb_bs -%}{% render 'tb-goal-line', section: section %}{%- endunless -%}
+          {%- unless tb_bs -%}{% render 'tb-ribbon-bar', section: section %}{%- endunless -%}
 
           {%- if section.settings.enable_badges and section.blocks.size > 0 -%}
             <span class="mgx-tb__badges">
@@ -317,7 +316,7 @@
           {%- endif -%}
         </div>
       {%- else -%}
-        <div class="tb-goal-slot">{% render 'tb-goal-line', section: section %}</div>
+        <div class="tb-ribbon-slot">{% render 'tb-ribbon-bar', section: section %}</div>
       {%- endif -%}
 
     </a>
@@ -516,6 +515,26 @@
         "id": "cta_text",
         "label": "Button text",
         "info": "Minimal style only: white button with an arrow at the end of the bar. Empty = no button. In Append Text, put [square brackets] around the words to underline."
+      },
+      {
+        "type": "header",
+        "content": "Ribbon progress"
+      },
+      {
+        "type": "paragraph",
+        "content": "Shows the Ribbon app reward progress bar in the classic announcement bar. Configure reward tiers, amounts and labels in the Ribbon app. This setting is separate from Magyx.pl's existing Goal line."
+      },
+      {
+        "type": "checkbox",
+        "id": "ribbon_enable",
+        "label": "Show Ribbon progress",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "ribbon_markets",
+        "label": "Ribbon markets",
+        "info": "Market handles, comma separated. Leave empty to show in every market."
       },
       {
         "type": "header",
