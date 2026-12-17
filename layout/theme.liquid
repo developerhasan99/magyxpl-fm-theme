@@ -501,6 +501,7 @@ body {
       {%- render 'fuel06-finder', mode: 'dialog' -%}
     {%- endif -%}
     {% render 'bundle-cart-guard' %}
+    {%- if template.name == 'product' -%}{% render 'concentration-swatch', product: product %}{%- endif -%}
   </body>
 
   <script>

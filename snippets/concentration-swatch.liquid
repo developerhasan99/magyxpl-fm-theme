@@ -1,0 +1,135 @@
+{%- comment -%}
+  Concentration swatch: links a 20% product to its 30% Intense twin (and back) via the product metafield
+  custom.concentration_pair. Not a variant: each card is a link to the other product page.
+  Rendered once from layout/theme.liquid; a script moves it under the page's size buttons (#variant-selector),
+  or above the add-to-cart form when the page shows no size buttons.
+  shortcut: placement is done in JS because each product template draws its size picker in a different snippet; move to server-side placement if the pickers are ever unified.
+{%- endcomment -%}
+{%- liquid
+  assign cp_product = product.metafields.custom.concentration_pair.value
+  assign cp_show = false
+  if cp_product != blank and cp_product.available and product.available
+    assign cp_show = true
+  endif
+  assign cp_this_intense = false
+  if product.tags contains 'Intense'
+    assign cp_this_intense = true
+  endif
+  case request.locale.iso_code
+    when 'pl'
+      assign cp_heading = 'Wybierz stężenie'
+    when 'de'
+      assign cp_heading = 'Konzentration wählen'
+    when 'nl'
+      assign cp_heading = 'Kies de concentratie'
+    when 'fr'
+      assign cp_heading = 'Choisissez la concentration'
+    when 'it'
+      assign cp_heading = 'Scegli la concentrazione'
+    when 'es'
+      assign cp_heading = 'Elige la concentración'
+    when 'pt-PT', 'pt'
+      assign cp_heading = 'Escolha a concentração'
+    when 'et'
+      assign cp_heading = 'Vali kontsentratsioon'
+    when 'lt'
+      assign cp_heading = 'Pasirinkite koncentraciją'
+    when 'lv'
+      assign cp_heading = 'Izvēlieties koncentrāciju'
+    when 'sv'
+      assign cp_heading = 'Välj koncentration'
+    when 'da'
+      assign cp_heading = 'Vælg koncentration'
+    when 'fi'
+      assign cp_heading = 'Valitse pitoisuus'
+    else
+      assign cp_heading = 'Choose concentration'
+  endcase
+-%}
+{%- if cp_show -%}
+<style>
+  .cs-swatch{margin:16px 0}
+  .cs-swatch__head{margin:0 0 10px;font-size:15px;font-weight:600;line-height:1.3}
+  .cs-swatch__row{display:flex;gap:12px}
+  .cs-swatch__card{flex:1 1 0;display:flex;align-items:center;gap:8px;padding:8px 12px;border:2px solid #e5e7eb;border-radius:8px;background:#fff;color:inherit;text-decoration:none;font-size:14px;font-weight:600;line-height:1.2;cursor:pointer}
+  .cs-swatch__card:hover{border-color:#9ca3af}
+  .cs-swatch__card.is-selected{border-color:rgb(var(--color-foreground,17,17,17));cursor:default}
+  .cs-swatch__card img{width:44px;height:44px;object-fit:cover;border-radius:8px;flex:none}
+</style>
+<div class="cs-swatch" id="concentration-swatch" hidden>
+  <p class="cs-swatch__head">{{ cp_heading }}</p>
+  <div class="cs-swatch__row" role="group" aria-label="{{ cp_heading | escape }}">
+    {%- for side in (1..2) -%}
+      {%- liquid
+        if side == 1
+          assign cp_want_intense = false
+        else
+          assign cp_want_intense = true
+        endif
+        if cp_want_intense == cp_this_intense
+          assign cp_card = product
+        else
+          assign cp_card = cp_product
+        endif
+      -%}
+      {%- capture cp_inner -%}
+        {%- if cp_card.featured_image -%}
+          {{ cp_card.featured_image | image_url: width: 120 | image_tag: width: 44, height: 44, loading: 'lazy', alt: '' }}
+        {%- endif -%}
+        <span>{% if cp_want_intense %}30% Intense{% else %}20%{% endif %}</span>
+      {%- endcapture -%}
+      {%- if cp_card.id == product.id -%}
+        <div class="cs-swatch__card is-selected" aria-current="true">{{ cp_inner }}</div>
+      {%- else -%}
+        <a class="cs-swatch__card" href="{{ cp_card.url }}" data-cs-link>{{ cp_inner }}</a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+<script>
+  (function () {
+    var box = document.getElementById('concentration-swatch');
+    if (!box) return;
+    // variant id -> ml, for this product
+    var ML = {{ product.variants | map: 'id' | json }}.reduce(function (m, id, i) {
+      m[id] = ({{ product.variants | map: 'title' | json }}[i].match(/(\d+)\s*ml/i) || [])[1]; return m;
+    }, {});
+    function info() { return document.querySelector('[id^="ProductInfo-"]') || document.querySelector('.product__info-container'); }
+    function visible(el) { return el && el.offsetParent !== null && el.getBoundingClientRect().height > 0; }
+    function pickers(root) { return Array.prototype.filter.call((root || document).querySelectorAll('[id="variant-selector"]'), visible); }
+    function place() {
+      var root = info(); if (!root) return;
+      var vs = pickers(root).pop();
+      if (vs) vs.parentNode.insertBefore(box, vs.nextSibling);
+      else {
+        var form = root.querySelector('product-form') || root.querySelector('form[data-type="add-to-cart-form"]');
+        if (!form) return;
+        form.parentNode.insertBefore(box, form);
+      }
+      box.hidden = false;
+    }
+    function currentMl() {
+      var root = info() || document;
+      var input = root.querySelector('form[data-type="add-to-cart-form"] [name="id"]') || root.querySelector('[name="id"]');
+      return input ? ML[input.value] : null;
+    }
+    box.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-cs-link]'); if (!a) return;
+      var ml = currentMl();
+      if (ml) { e.preventDefault(); location.href = a.href.split('#')[0] + '#cp-' + ml; }
+    });
+    function applyHash() {
+      var m = location.hash.match(/^#cp-(\d+)$/); if (!m) return;
+      history.replaceState(null, '', location.pathname + location.search);
+      var btns = [];
+      pickers(info()).forEach(function (vs) { btns = btns.concat(Array.prototype.slice.call(vs.querySelectorAll('.variant-button, button, [data-variant-id]'))); });
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i], ml = b.dataset.variantMl || ((b.dataset.variantTitle || b.textContent || '').match(/(\d+)\s*ml/i) || [])[1];
+        if (ml === m[1]) { b.click(); return; }
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
+    if (document.readyState === 'complete') applyHash(); else window.addEventListener('load', applyHash);
+  })();
+</script>
+{%- endif -%}
