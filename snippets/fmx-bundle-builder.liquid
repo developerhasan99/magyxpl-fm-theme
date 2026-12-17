@@ -98,7 +98,7 @@
                 <div class="fmx-slot__name line-clamp-1" x-text="$store.bundleBuilder.selectedProducts[index - 1].name"></div>
                 {%- comment -%} Designer line = perfume name without the brand, see NO-DESIGNERS.md. {%- endcomment -%}
                 <template x-if="$store.bundleBuilder.selectedProducts[index - 1].inspiration_name">
-                  <div class="fmx-slot__meta line-clamp-1" x-text="$store.bundleBuilder.selectedProducts[index - 1].inspiration_name"></div>
+                  <div class="fmx-slot__meta" x-text="$store.bundleBuilder.selectedProducts[index - 1].inspiration_name"></div>
                 </template>
             </div>
             {% unless product.tags contains 'fixed_bundle' %}

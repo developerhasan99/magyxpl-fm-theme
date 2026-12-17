@@ -13,7 +13,7 @@
      .pm-card__body        info column: 12px top gap (16px from 990)
      .pm-card__title       card token 13/18 700 .02em uppercase, 2-line clamp, 70% on card hover from 990
      .pm-card__rule        20x1 rule in currentColor
-     .pm-card__meta        11/16 muted (12/16 from 990), 1 line
+     .pm-card__meta        11/16 muted (12/16 from 990), 1 line; "Inspired by" text wraps in full
      .pm-card__price       13/18 500 row; keep .ab-current-price on the price span
      .pm-card__compare     12/18 400 muted line-through
      .pm-card--row         horizontal variant: 56px thumb + text (+ optional quick square at the row end)
@@ -512,7 +512,8 @@
   min-width: 0;
 }
 
-/* Card meta keeps its one-line clamp on the text; the row is as tall as the tile on every card so prices line up */
+/* Card meta: the "Inspired by" text wraps so the full designer name shows (no clamp, 17.12.2026);
+   the row is at least as tall as the tile on every card */
 .premium .pm-card__meta.pm-dmeta {
   min-height: 36px;
 }
@@ -523,10 +524,7 @@
 }
 
 .premium .pm-card__meta .pm-dmeta__text {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
-  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 990px) {
