@@ -30,6 +30,13 @@
   assign pm_rv_handle = ''
   if pm_rv_mode == 'product' and product != blank
     assign pm_rv_handle = product.handle
+    # Opt-in per template: an Intense (30% EDP) page lists its 20% twin's reviews first (custom.concentration_pair).
+    if section.settings.review_product == 'concentration_pair'
+      assign pm_rv_pair = product.metafields.custom.concentration_pair.value
+      if pm_rv_pair != blank
+        assign pm_rv_handle = pm_rv_pair.handle
+      endif
+    endif
   endif
 
   assign pm_rv_heading = section.settings.heading
@@ -232,6 +239,17 @@
       ],
       "default": "product",
       "info": "Outside a product page \"This product first\" shows all reviews."
+    },
+    {
+      "type": "select",
+      "id": "review_product",
+      "label": "\"This product\" means",
+      "options": [
+        { "value": "self", "label": "The product on the page" },
+        { "value": "concentration_pair", "label": "Its paired product (custom.concentration_pair)" }
+      ],
+      "default": "self",
+      "info": "Paired product: an Intense page shows its regular twin's reviews first."
     },
     {
       "type": "range",
