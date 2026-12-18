@@ -30,6 +30,9 @@
   if product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm'
     assign mi_type = 'body_balm_marketing_images'
   endif
+  if product.template_suffix == 'tsr-fm-utique-candle' or template.suffix == 'tsr-fm-utique-candle'
+    assign mi_type = 'candle_marketing_images'
+  endif
   if product.template_suffix == 'tsr-fm-utique-shower-gel'
     assign mi_type = 'shower_gel_marketing_images'
   endif
@@ -82,9 +85,9 @@
   assign slide_index = 0
 %}
 
-{%- if mi_type == 'body_balm_marketing_images' -%}
+{%- if mi_type == 'body_balm_marketing_images' or mi_type == 'candle_marketing_images' -%}
   {%- comment -%}
-    UTIQUE body balm only. layout/theme.liquid does not load Swiper, and pm-pdp.css (loaded on every product page)
+    UTIQUE body balm and candle only. layout/theme.liquid does not load Swiper, and pm-pdp.css (loaded on every product page)
     hides the thumbnails and stacks the slides from 990px. Load Swiper and restore the slider: one large image,
     counter + arrows, thumbnail row.
   {%- endcomment -%}
@@ -101,7 +104,7 @@
 {%- endif -%}
 <div id="pm-gallery-{{ gid }}" class="pm-gallery">
   <div class="pm-gallery__row">
-    {%- unless product.template_suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm' -%}
+    {%- unless mi_type == 'candle_marketing_images' or product.template_suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm' -%}
     <div
       class="doftmatch-tooltip pm-badge pm-gallery__tag"
       tabindex="0"
