@@ -82,6 +82,23 @@
   assign slide_index = 0
 %}
 
+{%- if mi_type == 'body_balm_marketing_images' -%}
+  {%- comment -%}
+    UTIQUE body balm only. layout/theme.liquid does not load Swiper, and pm-pdp.css (loaded on every product page)
+    hides the thumbnails and stacks the slides from 990px. Load Swiper and restore the slider: one large image,
+    counter + arrows, thumbnail row.
+  {%- endcomment -%}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer="defer"></script>
+  <style>
+    @media (min-width: 990px) {
+      #pm-gallery-{{ gid }}.pm-gallery .pm-gallery__side { display: block; }
+      #pm-gallery-{{ gid }}.pm-gallery .swiper { overflow: hidden; }
+      #pm-gallery-{{ gid }}.pm-gallery .swiper-wrapper { display: flex; gap: 0; width: 100%; }
+      #pm-gallery-{{ gid }}.pm-gallery .pm-gallery__row .swiper-slide { flex: 0 0 100%; }
+    }
+  </style>
+{%- endif -%}
 <div id="pm-gallery-{{ gid }}" class="pm-gallery">
   <div class="pm-gallery__row">
     {%- unless product.template_suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm' -%}
