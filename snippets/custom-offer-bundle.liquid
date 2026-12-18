@@ -120,7 +120,7 @@
             >
             <div class="text-left min-w-0 flex-1 flex flex-col gap-1">
                 <div class="font-bold text-sm leading-tight text-black line-clamp-1" x-text="$store.bundleBuilder.selectedProducts[index - 1]?.name"></div>
-                <div class="text-xs line-clamp-1 mgx-text-muted"><span x-text="$store.bundleBuilder.selectedProducts[index - 1]?.inspiration_name"></span> - <span x-text="$store.bundleBuilder.selectedProducts[index - 1]?.variant.title"></span></div>
+                <div class="text-xs mgx-text-muted"><span x-text="$store.bundleBuilder.selectedProducts[index - 1]?.inspiration_name"></span> - <span x-text="$store.bundleBuilder.selectedProducts[index - 1]?.variant.title"></span></div>
             </div>
             {% unless product.tags contains 'fixed_bundle' %}
               <button @click.stop.prevent="$store.bundleBuilder.removeProduct(index - 1)" class="ml-auto size-7 shrink-0 bg-red-50 flex items-center justify-center rounded text-xs cursor-pointer border-0">

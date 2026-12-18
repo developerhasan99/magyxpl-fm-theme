@@ -1645,11 +1645,11 @@
   border-radius: 4px;
 }
 
+/* The full designer name shows: the text wraps instead of ending in "..." (17.12.2026) */
 .premium .pm-slot__meta .pm-dmeta__text,
 .premium .pm-pick__insp .pm-dmeta__text {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .premium .pm-pick__insp {
