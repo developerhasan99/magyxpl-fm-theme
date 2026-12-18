@@ -27,6 +27,9 @@
   # metaobject shower_gel_marketing_images (same entries: swedish, finnish, danish, norwegian), so the
   # perfume ads never show on shower gels. Products tagged 'own_gallery' show only their own images.
   assign mi_type = 'marketing_images'
+  if product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm'
+    assign mi_type = 'body_balm_marketing_images'
+  endif
   if product.template_suffix == 'tsr-fm-utique-shower-gel'
     assign mi_type = 'shower_gel_marketing_images'
   endif
@@ -81,7 +84,7 @@
 
 <div id="pm-gallery-{{ gid }}" class="pm-gallery">
   <div class="pm-gallery__row">
-    {%- unless product.template_suffix == 'tsr-fm-utique-shower-gel' -%}
+    {%- unless product.template_suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm' -%}
     <div
       class="doftmatch-tooltip pm-badge pm-gallery__tag"
       tabindex="0"
