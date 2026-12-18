@@ -2,7 +2,7 @@
   comment
     Default price shown in the bar: the 50 ml variant when the product has one
     (matched case-insensitively, ignoring spaces: "50ML", "50Ml", "50 ML"), else the selected/first available one.
-    Alpine's syncGlobalPrices() keeps every .current-price in step with the buy box afterwards.
+    The script below keeps the bar's .current-price in step with the buy box afterwards.
   endcomment
   assign selected_variant = product.selected_or_first_available_variant
   for variant in product.variants
@@ -59,6 +59,21 @@
         const quizButton = document.getElementById('scent-quiz-fab');
 
         if(!atcBtn || !floatingAtc || !floatingAtcBtn) return;
+
+        // Bar price mirrors the buy box price (the selected size), at load and on every size switch
+        const buyBox = atcBtn.closest('.shopify-section') || document;
+        const mainPrice = Array.from(buyBox.querySelectorAll('.current-price')).find((el) => !floatingAtc.contains(el));
+        const syncBarPrice = () => {
+            const text = mainPrice.textContent.trim();
+            if (!text) return;
+            floatingAtc.querySelectorAll('.current-price').forEach((el) => {
+                if (el.textContent.trim() !== text) el.textContent = text;
+            });
+        };
+        if (mainPrice) {
+            syncBarPrice();
+            new MutationObserver(syncBarPrice).observe(mainPrice, { childList: true, characterData: true, subtree: true });
+        }
 
         // Observe the scrollToTarget's bottom crossing the viewport top
         const observer = new IntersectionObserver(
