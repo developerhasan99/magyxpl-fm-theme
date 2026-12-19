@@ -546,7 +546,7 @@
 
       {%- comment -%} 3. Countdown: off by default on tryscent.eu (no forced urgency); only for a real, dated offer {%- endcomment -%}
       {%- if st.show_timer -%}
-        <div class="pm-bs-timer" role="timer"{% if st.timer_label != blank %} aria-label="{{ st.timer_label | escape }}"{% endif %}>
+        <div class="pm-bs-timer" x-ref="bsTimer" style="display: none" role="timer"{% if st.timer_label != blank %} aria-label="{{ st.timer_label | escape }}"{% endif %}>
           <div class="pm-bs-timer__text">
             {%- if st.timer_eyebrow != blank -%}
               {%- liquid
@@ -1317,29 +1317,22 @@
             this.scrollEnd = l.scrollTop + l.clientHeight >= l.scrollHeight - 8;
           },
 
-          /* Countdown: to the fixed end date (timer_end, Polish time) while it is in the future, */
-          /* otherwise to the shopper's next local midnight, the same deadline as the top bar (offer-timebar) */
+          /* Countdown: only to a set end date (timer_end, Polish time) that is still ahead on the visitor's clock. */
+          /* No date, a bad date or a passed date keeps the box hidden (display: none in the markup); at zero it hides again. */
           startTimer: function () {
             var self = this;
-            var nextMidnight = function () {
-              var d = new Date();
-              d.setHours(24, 0, 0, 0);
-              return d.getTime();
-            };
-            var fixedEnd = this.parseWarsaw(this.cfg.timerEnd);
-            var end = fixedEnd && fixedEnd > Date.now() ? fixedEnd : nextMidnight();
+            var box = this.$refs.bsTimer;
+            var end = this.parseWarsaw(this.cfg.timerEnd);
+            clearInterval(this._timerId);
+            if (!box || !end || end <= Date.now()) return;
             var pad = function (n) { return (n < 10 ? '0' : '') + n; };
             var tick = function () {
-              if (Date.now() >= end) end = nextMidnight();
-              var left = Math.max(0, end - Date.now());
-              var s = Math.floor(left / 1000);
-              var withDays = end === fixedEnd;
-              var d = withDays ? Math.floor(s / 86400) : null;
-              var h = withDays ? Math.floor((s % 86400) / 3600) : Math.floor(s / 3600);
-              self.clock = { d: d === null ? null : pad(d), h: pad(h), m: pad(Math.floor((s % 3600) / 60)), s: pad(s % 60) };
+              var s = Math.floor((end - Date.now()) / 1000);
+              if (s <= 0) { clearInterval(self._timerId); box.style.display = 'none'; return false; }
+              self.clock = { d: pad(Math.floor(s / 86400)), h: pad(Math.floor((s % 86400) / 3600)), m: pad(Math.floor((s % 3600) / 60)), s: pad(s % 60) };
             };
-            tick();
-            clearInterval(this._timerId);
+            if (tick() === false) return;
+            box.style.display = '';
             this._timerId = setInterval(tick, 1000);
           },
 

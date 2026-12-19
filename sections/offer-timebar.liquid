@@ -1,7 +1,8 @@
 {%- comment -%}
   Top bar in two halves: the offer on Primary colour, the countdown on Timer background.
   Phones stack them (offer above, timer below); from 768px they share one row with a slanted join.
-  The countdown is plain JS (no flip library): HH:MM:SS to midnight, or to "Countdown date" with days.
+  The countdown is plain JS (no flip library): it counts to "Countdown date" with days, only while that date is ahead.
+  No date, a bad date or a passed date keeps the timer (label, separator and digits) hidden; the bar itself still shows.
 
   Style "minimal" (premium, set in header-group.json): one 36px line on the section's colour scheme,
   {eyebrow} · {prepend} · {append} · ENDS IN hh:mm:ss, hours count past 24 instead of a days cell.
@@ -242,9 +243,9 @@
       {%- endif -%}
       {%- if section.settings.enable_timer -%}
         {%- if tb_has_copy -%}
-          <span class="pm-timebar__sep{% unless tb_mobile_copy %} pm-timebar__desk{% endunless %}" aria-hidden="true">&middot;</span>
+          <span class="pm-timebar__sep{% unless tb_mobile_copy %} pm-timebar__desk{% endunless %}" aria-hidden="true" data-tb-timer style="display: none">&middot;</span>
         {%- endif -%}
-        <span class="pm-timebar__ends">
+        <span class="pm-timebar__ends" data-tb-timer style="display: none">
           {%- render 'pm-icon', icon: 'clock', size: 12, stroke: 1.75, class: 'pm-timebar__icon' -%}
          <span class="pm-timebar__desk">Dostawa świąteczna kończy się za</span>
           <span class="pm-timebar__clock" data-mgx-countdown data-deadline="{{ section.settings.countdown_date | escape }}" role="timer" aria-live="off">
@@ -283,8 +284,8 @@
 
       {%- if section.settings.enable_timer -%}
         <div class="mgx-tb__timer">
-          <span class="mgx-tb__ends">Dostawa świąteczna kończy się za</span>
-          <span class="mgx-tb__clock" data-mgx-countdown data-deadline="{{ section.settings.countdown_date | escape }}" role="timer" aria-live="off">
+          <span class="mgx-tb__ends" data-tb-timer style="display: none">Dostawa świąteczna kończy się za</span>
+          <span class="mgx-tb__clock" data-tb-timer style="display: none" data-mgx-countdown data-deadline="{{ section.settings.countdown_date | escape }}" role="timer" aria-live="off">
             {%- if section.settings.countdown_date != blank -%}
               <span class="mgx-tb__unit"><span class="mgx-tb__num" data-unit="d">00</span><span class="mgx-tb__cap">Dni</span></span>
               <i class="mgx-tb__sep" aria-hidden="true">:</i>
@@ -380,24 +381,23 @@
 
   <script>
     (function () {
-      var clock = document.querySelector('#shopify-section-{{ section.id }} [data-mgx-countdown]');
+      var root = document.getElementById('shopify-section-{{ section.id }}');
+      var clock = root && root.querySelector('[data-mgx-countdown]');
       if (!clock) return;
+
+      // Only a set "Countdown date" that is still ahead on the visitor's clock shows the timer. No date, a bad
+      // date or a passed date leaves it hidden (display: none in the markup); at zero on an open page it hides again.
+      var end = Date.parse(clock.dataset.deadline || '');
+      if (isNaN(end) || end <= Date.now()) return;
+      var parts = root.querySelectorAll('[data-tb-timer]');
       var cells = {};
       clock.querySelectorAll('[data-unit]').forEach(function (el) { cells[el.dataset.unit] = el; });
-
-      // "Countdown date" when it parses, else the next local midnight (rolls over every day)
-      function deadline() {
-        var set = Date.parse(clock.dataset.deadline || '');
-        if (!isNaN(set) && set > Date.now()) return set;
-        var midnight = new Date();
-        midnight.setHours(24, 0, 0, 0);
-        return midnight.getTime();
-      }
-      var end = deadline();
+      function show(on) { parts.forEach(function (el) { el.style.display = on ? '' : 'none'; }); }
       function pad(n) { return (n < 10 ? '0' : '') + n; }
+      var timer;
       function tick() {
-        var left = Math.max(0, Math.floor((end - Date.now()) / 1000));
-        if (left === 0 && !clock.dataset.deadline) { end = deadline(); left = Math.floor((end - Date.now()) / 1000); }
+        var left = Math.floor((end - Date.now()) / 1000);
+        if (left <= 0) { clearInterval(timer); show(false); return false; }
         var d = Math.floor(left / 86400);
         var h = Math.floor(left / 3600) - (cells.d ? d * 24 : 0);
         var values = { d: d, h: h, m: Math.floor(left / 60) % 60, s: left % 60 };
@@ -406,8 +406,9 @@
           if (cells[k].textContent !== text) cells[k].textContent = text;
         }
       }
-      tick();
-      setInterval(tick, 1000);
+      if (tick() === false) return;
+      show(true);
+      timer = setInterval(tick, 1000);
     })();
   </script>
 
