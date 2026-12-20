@@ -99,7 +99,7 @@
       </div>
     {%- endif -%}
     {%- if pm_oil != blank -%}
-      {%- comment -%} Separate divs: Weglot glues sibling inline spans into one untranslated sentence {%- endcomment -%}
+      {%- comment -%} Separate divs, one per text part {%- endcomment -%}
       <div class="pm-badge fm-oil-badge">
         <div class="fm-oil-badge__num">{{ pm_oil }}%</div>
         <div class="fm-oil-badge__label">EDP</div>
@@ -119,7 +119,7 @@
             {{- pm_insp.image | image_url: width: 144 | image_tag: width: 48, height: 48, widths: '48, 96, 144', sizes: '48px', loading: 'lazy', alt: '', class: 'pm-dthumb__img' -}}
           </span>
         {%- endif -%}
-        <span class="pm-dmeta__text"><span data-wg-notranslate>{%- case request.locale.iso_code -%}{%- when 'fi' -%}Inspiraationa{%- when 'da' -%}Inspireret af{%- else -%}Inspirerad av{%- endcase -%}</span>: <span class="inspiration_heading" data-wg-notranslate>{{ pm_short }}</span></span>
+        <span class="pm-dmeta__text"><span>{%- case request.locale.iso_code -%}{%- when 'fi' -%}Inspiraationa{%- when 'da' -%}Inspireret af{%- else -%}Inspirerad av{%- endcase -%}</span>: <span class="inspiration_heading">{{ pm_short }}</span></span>
       </p>
     {%- endif -%}
     <div class="pm-card__price">

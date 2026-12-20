@@ -15,9 +15,6 @@
   Logic in assets/tb-goal-line.js. Tapping the line opens the cart drawer. Colours follow the bar: text and track
   from its Secondary colour, the marker fill from the background behind the line.
 
-  Texts are written in the shop language (Weglot does not translate text written by JS), so when "Language" is set
-  the line stays off pages Weglot translated into another language.
-
   Goal source = "Kite goals" (goal_source: kite, port of tryscent.co 12.2026): no discount steps. The markers are
   Kite's goals for this market (free shipping, free gift by cart value), the fill follows the cart value and the
   sentence is the next goal's text (goal_kite_gift / goal_kite_ship, [x] = amount still needed) or goal_kite_done.
@@ -79,27 +76,14 @@
     assign tg_edge = 'rgba(var(--color-foreground), 0.55)'
   endif
 
-  # Weglot: with a language set, the line is hidden on pages Weglot translated into any other language.
-  assign tg_lang = st.goal_line_lang | strip | downcase
 -%}
 {%- if tg_on -%}
   {{ 'tb-goal-line.css' | asset_url | stylesheet_tag }}
   {%- comment -%}
     Rules that change the bar's own parts. The bar scopes its styles to #shopify-section-[id], so these do too.
   {%- endcomment -%}
-  {%- if tg_lang != blank -%}
-    {%- capture tg_sel -%}html:is(:not([data-wg-translated]), [data-wg-translated^='{{ tg_lang | escape }}' i]) #shopify-section-{{ section.id }}{%- endcapture -%}
-  {%- else -%}
-    {%- capture tg_sel -%}#shopify-section-{{ section.id }}{%- endcapture -%}
-  {%- endif -%}
+  {%- capture tg_sel -%}html #shopify-section-{{ section.id }}{%- endcapture -%}
   <style>
-    {%- if tg_lang != blank %}
-    html[data-wg-translated]:not([data-wg-translated^='{{ tg_lang | escape }}' i]) .tb-goal,
-    html[data-wg-translated]:not([data-wg-translated^='{{ tg_lang | escape }}' i]) .tb-goal-slot,
-    html[data-wg-translated]:not([data-wg-translated^='{{ tg_lang | escape }}' i]) .tb-goal-strip {
-      display: none;
-    }
-    {%- endif %}
     /* Under 1940px the countdown half has no room for countdown, goal line and badges: the badges step aside. */
     @media screen and (max-width: 1939px) {
       {{ tg_sel }} .mgx-tb__timer:has(.tb-goal) .mgx-tb__badges {

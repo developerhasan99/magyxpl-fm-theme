@@ -28,7 +28,7 @@
     assign french_marketing_images = shop.metaobjects['marketing_images']['for-french'].images.value
     assign czech_marketing_images = shop.metaobjects['marketing_images']['for-czech'].images.value
 
-    # The page language picks the set (Weglot no longer runs here, it reports no language); Polish is the default
+    # The page language picks the set; Polish is the default
     case request.locale.iso_code
       when 'de'
         assign marketing_images = de_marketing_images
@@ -294,7 +294,7 @@
   <script>
     (function () {
       {% if marketing_images != blank %}
-      // Local images to load for Weglot languages
+      // Local images per language
       var localImages = {
         de: {
           main: [
@@ -484,9 +484,8 @@
 
       function initProductGallery() {
         {% if marketing_images != blank %}
-        var currentLang = (window.Weglot && typeof Weglot.getCurrentLang === 'function' && Weglot.getCurrentLang()) || {{ request.locale.iso_code | json }};
+        var currentLang = {{ request.locale.iso_code | json }};
         changeLocalImages(currentLang, null);
-        if (window.Weglot && typeof Weglot.on === 'function') Weglot.on('languageChanged', changeLocalImages);
         {% endif %}
 
         if (!editorial || gelSlider || !window.matchMedia) { build(); return; }

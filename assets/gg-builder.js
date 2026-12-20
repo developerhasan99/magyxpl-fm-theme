@@ -7,7 +7,7 @@
    or that Shopify already discounted. Saving = original_line_price - final_line_price of those lines (real cart).
    Cart writes run one after another (queue) so fast taps never race; the header bubble is re-rendered after each,
    additions never open the drawer (the sticky bar's cart icon does). Listens to the theme's cartUpdate (drawer edits) and 'gg:preset'.
-   tryscent.co: texts come from the hidden [data-gg-texts] divs (Weglot translates page text, never JS text), config "t" is
+   tryscent.co: texts come from the hidden [data-gg-texts] divs (page text gets translated, JS text does not), config "t" is
    the fallback; Insureful's switch only exists in the drawer once the cart has items (syncIns re-checks after each change);
    checkout goes through Subscribfy's guest link in the drawer. */
 (function () {
@@ -222,7 +222,7 @@
       this.startIns(0);
     }
 
-    /* Strings the JS writes: the hidden page text (translated by Weglot on da / fi / no) over the config fallback */
+    /* Strings the JS writes: the hidden page text (translated on da / fi / no) over the config fallback */
     readTexts(fallback) {
       var t = {};
       Object.keys(fallback).forEach(function (k) { t[k] = fallback[k]; });
@@ -660,7 +660,7 @@
         if (this.$.fGroup) this.$.fGroup.hidden = true;
         return;
       }
-      /* Pill text = the hidden page text (Weglot-translated), data-f = the raw value used to filter */
+      /* Pill text = the hidden page text (translated), data-f = the raw value used to filter */
       var labels = {};
       Array.prototype.forEach.call(this.querySelectorAll('[data-gg-fams] [data-f]'), function (d) {
         var v = d.textContent.trim();

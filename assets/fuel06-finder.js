@@ -940,7 +940,7 @@
           sections: this.cartSections()
             .map((section) => section.id)
             .join(','),
-          // Shopify's own path for the page (assets/cart.js): on the Weglot
+          // Shopify's own path for the page (assets/cart.js): on the language
           // pages (/da-dk/ and the rest) the page's address is one Shopify
           // does not know.
           sections_url: typeof cartSectionsUrl === 'function' ? cartSectionsUrl() : window.location.pathname,
@@ -977,7 +977,7 @@
     // The finder shows its own confirmation, so the drawer is redrawn and
     // left closed: without this the header count stayed empty and the drawer
     // read "your cart is empty" until the next page load.
-    // Danish, Finnish and Norwegian pages (Weglot): the add answer carries the
+    // Danish, Finnish and Norwegian pages: the add answer carries the
     // drawer in Swedish, its checkout form on Shopify's /sv-dk/ path, so the
     // sections are fetched once more through the page's own path
     // (assets/cart.js, cartTranslateSections), the way the drawer's

@@ -227,7 +227,7 @@
 {% comment %}
   Concentration swatch (20% <-> 30% Intense): not a variant. custom.concentration_pair points at the twin product
   (set on both sides); the twin card links there and keeps the chosen size via ?variant=. The href stays server-rendered
-  so Weglot's language prefix survives; the click only swaps the query string.
+  so the language prefix survives; the click only swaps the query string.
 {% endcomment %}
 {%- assign cp_pair = product.metafields.custom.concentration_pair.value -%}
 {%- if cp_pair != blank and cp_pair.available and product.available -%}

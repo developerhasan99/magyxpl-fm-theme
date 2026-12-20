@@ -10,8 +10,8 @@
     marketing images;
   - otherwise: the first product image, then the marketing images;
   - tag 'own_gallery': no marketing images;
-  - marketing images = metaobject marketing_images/swedish, swapped per Weglot language (fi, da, no)
-    after load, as on live.
+  - marketing images = metaobject marketing_images/swedish, or the Danish/Finnish ones picked on the server
+    by Shopify language.
   The live gallery also renders the Pair Scent desktop slot (fuel03-pair-scent mode v2d); kept here.
 
   Usage: {% render 'fmx-media-gallery' %}
@@ -41,7 +41,7 @@
     assign fi_marketing_images = shop.metaobjects[mi_type]['finnish'].images.value
     assign da_marketing_images = shop.metaobjects[mi_type]['danish'].images.value
     assign no_marketing_images = shop.metaobjects[mi_type]['norwegian'].images.value
-    # F-50: Weglot is gone, so pick the Danish/Finnish marketing images on the server by Shopify locale.
+    # F-50: pick the Danish/Finnish marketing images on the server by Shopify locale.
     case request.locale.iso_code
       when 'da'
         if da_marketing_images != blank
@@ -311,7 +311,7 @@
       }
 
       {% if marketing_images != blank %}
-      // Marketing images per Weglot language (falls back to "sv"), as in the live gallery.
+      // Marketing images per language (falls back to "sv"), as in the live gallery.
       // Swapping a language also drops srcset, otherwise the browser keeps the Swedish srcset image.
       var localImages = {
         sv: {
@@ -387,14 +387,8 @@
       }
 
       function initLocalImages() {
-        var currentLang = (window.Weglot && typeof Weglot.getCurrentLang === 'function' && Weglot.getCurrentLang()) || 'sv';
+        var currentLang = 'sv';
         changeLocalImages(currentLang);
-
-        if (window.Weglot && typeof Weglot.on === 'function') {
-          Weglot.on('languageChanged', function (newLang) {
-            changeLocalImages(newLang);
-          });
-        }
       }
 
       if (document.readyState === 'loading') {

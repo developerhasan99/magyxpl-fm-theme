@@ -177,7 +177,7 @@
                     </div>
                   {%- else -%}
                     {%- if fmx_pm_short != blank -%}
-                      <p class="pm-subtitle" {{ block.shopify_attributes }}><span data-wg-notranslate>{%- case request.locale.iso_code -%}{%- when 'fi' -%}Inspiraationa{%- when 'da' -%}Inspireret af{%- else -%}Inspirerad av{%- endcase -%}</span> <span class="inspiration_heading" data-wg-notranslate>{{ fmx_insp_name }}</span></p>
+                      <p class="pm-subtitle" {{ block.shopify_attributes }}><span>{%- case request.locale.iso_code -%}{%- when 'fi' -%}Inspiraationa{%- when 'da' -%}Inspireret af{%- else -%}Inspirerad av{%- endcase -%}</span> <span class="inspiration_heading">{{ fmx_insp_name }}</span></p>
                     {%- endif -%}
                     {%- if fmx_insp_show_price -%}<p class="pm-inspired__solo">{{ fmx_insp_designer }}</p>{%- endif -%}
                   {%- endif -%}
