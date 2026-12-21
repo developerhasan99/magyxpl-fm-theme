@@ -30,6 +30,9 @@
   if product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm'
     assign mi_type = 'body_balm_marketing_images'
   endif
+  if product.template_suffix == 'tsr-fm-utique-massage-oil' or template.suffix == 'tsr-fm-utique-massage-oil'
+    assign mi_type = 'massage_oil_marketing_images'
+  endif
   if product.template_suffix == 'tsr-fm-utique-candle' or template.suffix == 'tsr-fm-utique-candle'
     assign mi_type = 'candle_marketing_images'
   endif
@@ -79,15 +82,69 @@
     endfor
   endif
 
+  # UTIQUE massage oil only: the gallery is complete in every market.
+  # Product images: all of them. Images tagged bundle_<country> (alt text) show only for their own country, with bundle_pl
+  # as fallback (see bundle-image-alt); if there is neither, the set of the first image shows.
+  # Marketing images: the entry in the page language, else the Polish one, else the Swedish one, else any entry with images.
+  if mi_type == 'massage_oil_marketing_images'
+    capture oil_alt
+      render 'bundle-image-alt', product: product
+    endcapture
+    assign oil_alt = oil_alt | strip
+    if oil_alt == blank
+      assign oil_alt = product.images.first.alt | downcase
+    endif
+
+    unless product.tags contains 'own_gallery'
+      assign marketing_images = nil
+      assign oil_lang = request.locale.iso_code | downcase | split: '-' | first
+      case oil_lang
+        when 'cs'
+          assign oil_entries = 'for-czech,czech,'
+        when 'de'
+          assign oil_entries = 'for-de,german,'
+        when 'en'
+          assign oil_entries = 'for-irish-en,english,'
+        when 'es'
+          assign oil_entries = 'for-spanish,spanish,'
+        when 'fr'
+          assign oil_entries = 'for-french,french,'
+        when 'pt'
+          assign oil_entries = 'for-portuguese,portuguese,'
+        when 'sv'
+          assign oil_entries = 'swedish,for-swedish,'
+        else
+          assign oil_entries = ''
+      endcase
+      assign oil_entries = oil_entries | append: 'for-pl,polish,swedish' | split: ','
+      for oil_entry in oil_entries
+        assign oil_set = shop.metaobjects[mi_type][oil_entry].images.value
+        if oil_set != blank
+          assign marketing_images = oil_set
+          break
+        endif
+      endfor
+      if marketing_images == blank
+        for oil_entry in shop.metaobjects[mi_type].values
+          assign oil_set = oil_entry.images.value
+          if oil_set != blank
+            assign marketing_images = oil_set
+            break
+          endif
+        endfor
+      endif
+    endunless
+  endif
+
   assign slide_class = 'productSwiperImage swiper-slide'
   assign thumb_class = 'productThumbnail swiper-slide'
   assign slide_sizes = '(min-width: 990px) 50vw, 100vw'
   assign slide_index = 0
 %}
 
-{%- if mi_type == 'body_balm_marketing_images' or mi_type == 'candle_marketing_images' -%}
+{%- if mi_type == 'body_balm_marketing_images' or mi_type == 'candle_marketing_images' or mi_type == 'massage_oil_marketing_images' -%}
   {%- comment -%}
-    UTIQUE body balm and candle only. layout/theme.liquid does not load Swiper, and pm-pdp.css (loaded on every product page)
+    UTIQUE body balm, candle and massage oil only. layout/theme.liquid does not load Swiper, and pm-pdp.css (loaded on every product page)
     hides the thumbnails and stacks the slides from 990px. Load Swiper and restore the slider: one large image,
     counter + arrows, thumbnail row.
   {%- endcomment -%}
@@ -104,7 +161,7 @@
 {%- endif -%}
 <div id="pm-gallery-{{ gid }}" class="pm-gallery">
   <div class="pm-gallery__row">
-    {%- unless mi_type == 'candle_marketing_images' or product.template_suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm' -%}
+    {%- unless mi_type == 'candle_marketing_images' or mi_type == 'massage_oil_marketing_images' or product.template_suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm' -%}
     <div
       class="doftmatch-tooltip pm-badge pm-gallery__tag"
       tabindex="0"
@@ -148,6 +205,19 @@
             if img_file contains 'magyx_math_'
               assign show_image = false
             endif
+            assign pimg_alt = image.alt
+            if mi_type == 'massage_oil_marketing_images'
+              assign show_image = true
+              if img_alt contains 'bundle_'
+                assign pimg_alt = product.title
+                if img_alt != oil_alt
+                  assign show_image = false
+                endif
+              endif
+              if img_file contains 'magyx_math_'
+                assign show_image = false
+              endif
+            endif
           -%}
           {%- if show_image -%}
             {%- assign slide_index = slide_index | plus: 1 -%}
@@ -155,7 +225,7 @@
               src="{{ image | image_url: width: 1500 }}"
               srcset="{{ image | image_url: width: 750 }} 750w, {{ image | image_url: width: 1100 }} 1100w, {{ image | image_url: width: 1500 }} 1500w"
               sizes="{{ slide_sizes }}"
-              alt="{%- assign fmxg_alt = image.alt | escape -%}{%- render 'pm-designer-short', product: product, text: fmxg_alt -%}"
+              alt="{%- assign fmxg_alt = pimg_alt | escape -%}{%- render 'pm-designer-short', product: product, text: fmxg_alt -%}"
               height="{{ image.height }}"
               width="{{ image.width }}"
               {% if slide_index == 1 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
@@ -230,12 +300,25 @@
             if img_file contains 'magyx_math_'
               assign show_image = false
             endif
+            assign pimg_alt = image.alt
+            if mi_type == 'massage_oil_marketing_images'
+              assign show_image = true
+              if img_alt contains 'bundle_'
+                assign pimg_alt = product.title
+                if img_alt != oil_alt
+                  assign show_image = false
+                endif
+              endif
+              if img_file contains 'magyx_math_'
+                assign show_image = false
+              endif
+            endif
           -%}
           {%- if show_image -%}
             <img
               id="slider-thumbnail-{{ forloop.index0 }}"
               src="{{ image | image_url: width: 200, height: 200 }}"
-              alt="{%- assign fmxg_alt = image.alt | escape -%}{%- render 'pm-designer-short', product: product, text: fmxg_alt -%}"
+              alt="{%- assign fmxg_alt = pimg_alt | escape -%}{%- render 'pm-designer-short', product: product, text: fmxg_alt -%}"
               height="150"
               width="150"
               loading="lazy"
