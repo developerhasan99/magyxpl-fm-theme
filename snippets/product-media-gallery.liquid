@@ -7,7 +7,7 @@
   see bundle-image-alt / storefront-country) followed by the shared marketing images in the page language (Polish by default).
   Editorial product page (1:1 FM pass, 30.10.2026): FM's gallery, i.e. the product image only (no marketing slides)
   plus FM's "~95% scent match" tag; the classic callers keep their marketing images.
-  Exception: product.tsr-fm-utique-shower-gel adds its own shower gel marketing images (see extra_images)
+  Exception: product.tsr-fm-utique-shower-gel shows main image, scent notes image and shower_gel_marketing_images (see utique-gallery-set)
   and is a slider at every width, with arrows, a "1 / 3" counter and thumbnails under the image (see gel_slider).
 {% endcomment %}
 {% if product == blank %}
@@ -46,23 +46,32 @@
     endif
   endunless
 
-  # Images shown after the product image. The UTIQUE shower gel template gets its own marketing_images entry
-  # (matched by entry ID), in every language, so the perfume images never show on gels and the gel images never show elsewhere.
+  # Images shown after the product image. The UTIQUE shower gel template shows its own set in every market and language:
+  # main image, scent notes image, other product images, then shower_gel_marketing_images (rules in utique-gallery-set).
+  assign gallery_images = product.images
   assign extra_images = marketing_images
   assign gel_images = false
   assign gel_slider = false
+  assign utique_gallery = false
   if template.suffix == 'tsr-fm-utique-shower-gel' and section.settings.layout != blank
     assign gel_slider = pm_editorial
-    unless product.tags contains 'own_gallery'
-      for entry in shop.metaobjects['marketing_images'].values
-        assign entry_id = entry.system.id | append: ''
-        if entry_id contains '380142715139'
-          assign extra_images = entry.images.value
-          assign gel_images = true
-          break
-        endif
-      endfor
-    endunless
+    assign utique_gallery = true
+    capture utique_set
+      render 'utique-gallery-set', product: product, mi_type: 'shower_gel_marketing_images'
+    endcapture
+    assign utique_set = utique_set | strip | split: '|'
+    assign utique_order = utique_set[0] | split: ','
+    assign gallery_images = '' | split: ''
+    for image_index in utique_order
+      assign image_offset = image_index | plus: 0
+      assign one_image = product.images | slice: image_offset, 1
+      assign gallery_images = gallery_images | concat: one_image
+    endfor
+    assign extra_images = nil
+    if utique_set[1] != blank
+      assign extra_images = shop.metaobjects['shower_gel_marketing_images'][utique_set[1]].images.value
+      assign gel_images = true
+    endif
   endif
 
   # Bundle graphic for this visitor: bundle_<storefront country>, then bundle_pl, then the first image.
@@ -137,10 +146,12 @@
     {%- endif -%}
     <div id="productSwiper-{{ gid }}" class="swiper{% if pm_main_gallery and pm_editorial == false %} md:w-[calc(100%-144px)]{% endif %}">
       <div class="swiper-wrapper">
-        {%- for image in product.images -%}
+        {%- for image in gallery_images -%}
           {%- liquid
             assign show_image = false
-            if image_found
+            if utique_gallery
+              assign show_image = true
+            elsif image_found
               assign img_alt = image.alt | downcase
               if img_alt == wanted_alt
                 assign show_image = true
@@ -253,10 +264,12 @@
     {%- endif -%}
     <div id="productThumbnails-{{ gid }}" class="swiper {% if pm_editorial %}pm-gallery__thumbs{% else %}mt-4{% endif %}">
       <div class="swiper-wrapper{% unless pm_editorial %} [&>.swiper-slide-thumb-active]:border-black [&>.swiper-slide-thumb-active]:opacity-100{% endunless %}">
-        {%- for image in product.images -%}
+        {%- for image in gallery_images -%}
           {%- liquid
             assign show_image = false
-            if image_found
+            if utique_gallery
+              assign show_image = true
+            elsif image_found
               assign img_alt = image.alt | downcase
               if img_alt == wanted_alt
                 assign show_image = true

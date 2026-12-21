@@ -1,0 +1,158 @@
+{%- comment -%}
+  Picks the gallery of the four UTIQUE templates (candle, massage oil, shower gel, body balm), in every market.
+  Used by fmx-media-gallery and product-media-gallery, which turn the output into slides and thumbnails.
+
+  Outputs "<product image indexes>|<marketing entry handle>", e.g. "0,2,1|swedish":
+  1. main image: UTIQUE_..._01_<LANG> in the page language, else the first product image that is not a scent notes image;
+  2. scent notes image: file name UTIQUE_..._04_<LANG>, or an alt text containing "scent_notes";
+  3. the other product images (never another language's 01 / 04 image; bundle_<country> alts only for their own country);
+  4. marketing images: the entry of the metaobject mi_type.
+  Languages: page language, then Polish, then Swedish, then whatever there is.
+  Nothing is output for the marketing entry when the product is tagged own_gallery or no entry has images.
+
+  Accepts:
+  - product: {Object}
+  - mi_type: {String} metaobject type with the shared marketing images of this product line
+{%- endcomment -%}
+{%- liquid
+  assign lang = request.locale.iso_code | downcase | split: '-' | first
+  case lang
+    when 'cs'
+      assign codes = 'cz,cs,'
+      assign entries = 'for-czech,czech,'
+    when 'de'
+      assign codes = 'de,'
+      assign entries = 'for-de,german,'
+    when 'en'
+      assign codes = 'en,ie,'
+      assign entries = 'for-irish-en,english,'
+    when 'es'
+      assign codes = 'es,'
+      assign entries = 'for-spanish,spanish,'
+    when 'fr'
+      assign codes = 'fr,'
+      assign entries = 'for-french,french,'
+    when 'pt'
+      assign codes = 'pt,'
+      assign entries = 'for-portuguese,portuguese,'
+    when 'sv'
+      assign codes = 'se,sv,'
+      assign entries = 'swedish,for-swedish,'
+    else
+      assign codes = 'pl,'
+      assign entries = ''
+  endcase
+  assign own_codes = codes | split: ','
+  assign codes = codes | append: 'pl,se' | split: ','
+  assign entries = entries | append: 'for-pl,polish,swedish' | split: ','
+
+  capture bundle_alt
+    render 'bundle-image-alt', product: product
+  endcapture
+  assign bundle_alt = bundle_alt | strip
+  if bundle_alt == blank
+    assign bundle_alt = product.images.first.alt | downcase
+  endif
+
+  # One pass over the product images: the best 01 and 04 image by language rank, and the rest
+  assign main_index = -1
+  assign main_rank = 99
+  assign notes_index = -1
+  assign notes_rank = 99
+  assign first_index = -1
+  assign rest = ''
+  for image in product.images
+    assign file = image.src | split: '/' | last | split: '?' | first | downcase
+    assign alt = image.alt | downcase
+    if file contains 'magyx_math_'
+      continue
+    endif
+    if alt contains 'bundle_' and alt != bundle_alt
+      continue
+    endif
+
+    assign role = 'rest'
+    assign file_start = file | slice: 0, 7
+    if file_start == 'utique_'
+      if file contains '_04_'
+        assign role = 'notes'
+      elsif file contains '_01_'
+        assign role = 'main'
+      endif
+    endif
+    if alt contains 'scent_notes'
+      assign role = 'notes'
+    endif
+
+    assign rank = 50
+    unless role == 'rest'
+      for code in codes
+        assign mark_04 = '_04_' | append: code
+        assign mark_01 = '_01_' | append: code
+        if file contains mark_04 or file contains mark_01
+          assign rank = forloop.index0
+          break
+        endif
+      endfor
+    endunless
+
+    if role == 'notes'
+      if rank < notes_rank
+        assign notes_index = forloop.index0
+        assign notes_rank = rank
+      endif
+    else
+      if role == 'main' and rank < main_rank
+        assign main_index = forloop.index0
+        assign main_rank = rank
+      endif
+      if role == 'rest'
+        if first_index == -1
+          assign first_index = forloop.index0
+        endif
+        assign rest = rest | append: forloop.index0 | append: ','
+      endif
+    endif
+  endfor
+  # A neutral product photo beats a main image made for another language
+  if first_index >= 0 and main_rank >= own_codes.size
+    assign main_index = first_index
+  endif
+
+  assign order = ''
+  if main_index >= 0
+    assign order = order | append: main_index | append: ','
+  endif
+  if notes_index >= 0
+    assign order = order | append: notes_index | append: ','
+  endif
+  assign rest = rest | split: ','
+  for index in rest
+    assign index_number = index | plus: 0
+    if index_number != main_index
+      assign order = order | append: index | append: ','
+    endif
+  endfor
+
+  assign entry_handle = ''
+  unless product.tags contains 'own_gallery'
+    for handle in entries
+      if shop.metaobjects[mi_type][handle].images.value != blank
+        assign entry_handle = handle
+        break
+      endif
+    endfor
+    if entry_handle == ''
+      for entry in shop.metaobjects[mi_type].values
+        if entry.images.value != blank
+          assign entry_handle = entry.system.handle
+          break
+        endif
+      endfor
+    endif
+  endunless
+
+  echo order
+  echo '|'
+  echo entry_handle
+-%}
