@@ -1,0 +1,114 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intense_hero": {
+      "type": "utique-line-hero",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "12+ godzin na skórze",
+            "text": "To 30% Eau de Parfum, więc zapach utrzymuje się do końca dnia."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Czysty skład",
+            "text": "Wegańskie, nietestowane na zwierzętach, produkowane w UE wg norm IFRA."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Bez ftalanów",
+            "text": "Żaden zapach Intense nie zawiera parabenów."
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "title": "Stworzone, by wiązać się ze skórą",
+            "text": "Formuła MagyX pomaga zapachowi związać się ze skórą i na niej zostać."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "custom_css": [
+        ".utq-hero .utq-hero__note {margin-top: 22px;}"
+      ],
+      "settings": {
+        "eyebrow": "MagyX Intense",
+        "heading": "Najtrwalsze Eau de Parfum na rynku.",
+        "subheading": "Bez przytłaczania otoczenia.",
+        "text": "<p>Większość perfum od projektantów i innych marek ma od 10 do 15% olejków zapachowych (EDT). Intense to 30% Eau de Parfum o większej głębi i mocniejszej projekcji, bez przytłaczania otoczenia.</p>",
+        "button_label": "",
+        "note": "",
+        "image": "",
+        "background_color": "",
+        "accent_color": "#121212",
+        "text_color": "#121212",
+        "button_text_color": "#ffffff",
+        "note_opacity": 70
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "blocks": {
+        "featured_product_WYiyqw": {
+          "type": "featured_product",
+          "disabled": true,
+          "settings": {
+            "position": 1,
+            "product": "3x-100ml-perfume-bottles-1"
+          }
+        }
+      },
+      "block_order": [
+        "featured_product_WYiyqw"
+      ],
+      "settings": {
+        "products_per_page": 16,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": true,
+        "quick_add": "none",
+        "enable_filtering": true,
+        "filter_type": "drawer",
+        "enable_sorting": true,
+        "toolbar_style": "pills",
+        "enable_search": true,
+        "search_placeholder": "Szukaj: marka, zapach lub numer",
+        "search_results_text": "Wyniki dla „[query]”: [count]",
+        "search_result_text": "Wyniki dla „[query]”: 1",
+        "search_empty_text": "Brak wyników dla „[query]”. Wpisz markę albo nazwę oryginału.",
+        "search_loading_text": "Szukamy we wszystkich zapachach…",
+        "search_clear_label": "Wyczyść wyszukiwanie",
+        "padding_top": 0,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "intense_hero",
+    "product-grid"
+  ]
+}

@@ -4,10 +4,12 @@
   With no image set, it shows the first 4 product photos of the collection.
 {%- endcomment -%}
 
+{%- assign note_alpha = section.settings.note_opacity | default: 55 | divided_by: 100.0 -%}
+
 {%- style -%}
   #utq-{{ section.id }}{
-    background: {{ section.settings.background_color }};
-    color: #121212;
+    {% if section.settings.background_color != blank %}background: {{ section.settings.background_color }};{% endif %}
+    color: {{ section.settings.text_color }};
     padding: 56px 0;
   }
   #utq-{{ section.id }} .utq-hero__inner{
@@ -30,13 +32,22 @@
     font-weight: 900;
     line-height: 1.1;
     letter-spacing: -.8px;
-    color: #121212;
+    color: {{ section.settings.text_color }};
   }
+  {%- if section.settings.subheading != blank %}
+  #utq-{{ section.id }} .utq-hero__subheading{
+    margin: -6px 0 16px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: {{ section.settings.text_color }};
+  }
+  {%- endif %}
   #utq-{{ section.id }} .utq-hero__text{
     max-width: 560px;
     font-size: 16px;
     line-height: 1.65;
-    color: rgba(18, 18, 18, .72);
+    color: {{ section.settings.text_color | color_modify: 'alpha', 0.72 }};
   }
   #utq-{{ section.id }} .utq-hero__text p{ margin: 0 0 12px; }
   #utq-{{ section.id }} .utq-hero__points{
@@ -57,7 +68,7 @@
     height: 24px;
     border-radius: 50%;
     background: {{ section.settings.accent_color }};
-    color: #fff;
+    color: {{ section.settings.button_text_color }};
     display: flex;
     align-items: center;
     justify-content: center;
@@ -75,15 +86,15 @@
     display: block;
     font-size: 14px;
     line-height: 1.5;
-    color: rgba(18, 18, 18, .65);
+    color: {{ section.settings.text_color | color_modify: 'alpha', 0.65 }};
   }
   #utq-{{ section.id }} .utq-hero__cta{
     display: inline-block;
     margin-top: 28px;
     padding: 16px 34px;
     border-radius: 999px;
-    background: #121212;
-    color: #fff;
+    background: {{ section.settings.text_color }};
+    color: {{ section.settings.button_text_color }};
     font-size: 14px;
     font-weight: 700;
     letter-spacing: .06em;
@@ -93,7 +104,7 @@
   #utq-{{ section.id }} .utq-hero__note{
     margin: 12px 0 0;
     font-size: 13px;
-    color: rgba(18, 18, 18, .55);
+    color: {{ section.settings.text_color | color_modify: 'alpha', note_alpha }};
   }
   #utq-{{ section.id }} .utq-hero__media img{
     display: block;
@@ -140,6 +151,9 @@
       {%- endif -%}
       {%- if section.settings.heading != blank -%}
         <h1 class="utq-hero__heading">{{ section.settings.heading }}</h1>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="utq-hero__subheading">{{ section.settings.subheading }}</p>
       {%- endif -%}
       {%- if section.settings.text != blank -%}
         <div class="utq-hero__text">{{ section.settings.text }}</div>
@@ -195,12 +209,16 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "subheading", "label": "Line under the heading", "info": "Optional. Empty = not shown." },
     { "type": "richtext", "id": "text", "label": "Intro text" },
     { "type": "text", "id": "button_label", "label": "Button label", "info": "Scrolls down to the products." },
     { "type": "text", "id": "note", "label": "Small note under the button" },
     { "type": "image_picker", "id": "image", "label": "Image", "info": "Empty = first 4 product photos of the collection." },
-    { "type": "color", "id": "background_color", "label": "Background", "default": "#faf9f6" },
-    { "type": "color", "id": "accent_color", "label": "Accent", "default": "#121212" }
+    { "type": "color", "id": "background_color", "label": "Background", "info": "Empty = the store's page background.", "default": "#faf9f6" },
+    { "type": "color", "id": "accent_color", "label": "Accent", "default": "#121212" },
+    { "type": "color", "id": "text_color", "label": "Text and button", "default": "#121212" },
+    { "type": "color", "id": "button_text_color", "label": "Button text and ticks", "default": "#ffffff" },
+    { "type": "range", "id": "note_opacity", "min": 50, "max": 100, "step": 5, "unit": "%", "label": "Small note strength", "default": 55 }
   ],
   "blocks": [
     {
