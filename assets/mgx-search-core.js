@@ -15,6 +15,7 @@
  *   buildHay(title, extra, tags)   { hay, compact }; tags: array or "a|b" string
  *   matches(entry, query)          entry from buildHay
  *   score(item, query)             item from /collections/all?view=mgx-search-index, 0 = no match
+ *   loose(items, query)            misspelled designer names: points per item, or null when the query is spelled right
  * query may be a parseQuery() result or the raw text. Loaded twice on some pages (the overlay
  * and the collection bar both include it): the second run does nothing.
  */
@@ -165,6 +166,12 @@
     const padded = ` ${fold(text)}`;
     return terms.every((term) => padded.includes(` ${term}`));
   };
+  const adjust = (item, terms, points) => {
+    let total = points;
+    if (item.bestseller) total += 20;
+    if (fold(item.type) === 'bundle' && !terms.some((term) => SET_WORDS.test(term))) total -= 150;
+    return Math.max(total, 1);
+  };
   const score = (item, rawQuery) => {
     if (!item) return 0;
     const query = toQuery(rawQuery);
@@ -183,11 +190,76 @@
       else if (item.brand && wordStarts(item.brand, terms)) points = 300;
       else points = 100;
     }
-    if (item.bestseller) points += 20;
-    if (fold(item.type) === 'bundle' && !terms.some((term) => SET_WORDS.test(term))) points -= 150;
-    return Math.max(points, 1);
+    return adjust(item, terms, points);
   };
 
-  window.mgxSearchCore = { fold, parseQuery, buildHay, matches, score };
+  // ---------- misspelled designer names ("la male", "savage", "blackopum") ----------
+  // One wrong, missing or extra letter, or two neighbours swapped. Digits have to be the same: 247 is never 248.
+  const near = (a, b) => {
+    if (a === b) return true;
+    if (Math.abs(a.length - b.length) > 1 || a.replace(/\D/g, '') !== b.replace(/\D/g, '')) return false;
+    let i = 0;
+    while (i < a.length && a[i] === b[i]) i += 1;
+    const x = a.slice(i);
+    const y = b.slice(i);
+    return (
+      x.slice(1) === y.slice(1) ||
+      x.slice(1) === y ||
+      x === y.slice(1) ||
+      (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2))
+    );
+  };
+  // Word by word (up to 3 letters only as typed), or the whole query without spaces against neighbouring words
+  // without spaces: "la" alone is too short to judge, "lamale" is one letter from "lemale". 4 letters only match a
+  // whole name ("coed" = Code), or a brand half typed would list others ("vers" = Very Good Girl).
+  const close = (query, text) => {
+    const words = text.split(' ').filter(Boolean);
+    const { terms, compact } = query;
+    if (compact.length < 5) return near(compact, words.join(''));
+    if (terms.every((term) => words.some((word) => term === word || (term.length > 3 && word.length > 3 && near(term, word))))) return true;
+    return words.some((word, from) => {
+      let run = '';
+      for (let i = from; i < words.length && run.length <= compact.length; i += 1) {
+        run += words[i];
+        if (run.length > 3 && near(compact, run)) return true;
+      }
+      return false;
+    });
+  };
+  // The designer names of an item: its inspiration, tags that hold it ("Tom Ford Lost Cherry"), and its house.
+  const namesOf = (item) => {
+    if (!item._names) {
+      const tags = (Array.isArray(item.tags) ? item.tags : String(item.tags || '').split('|')).map((tag) => String(tag).replace(/^[^:]*:/, ''));
+      const name = fold(item.inspiration);
+      const cmp = window.mgxCompare;
+      item._names = {
+        names: name ? [name].concat(tags.map(fold).filter((tag) => ` ${tag} `.includes(` ${name} `))) : [],
+        brand: fold(item.brand || (cmp && cmp.houseOf ? cmp.houseOf(tags) : '')),
+      };
+    }
+    return item._names;
+  };
+  // Only when no item has the query as typed: a name, brand or number match in score(), or every term as a whole
+  // word (from 4 letters: the start of one) anywhere in its text. Name 250, brand 200: above score()'s "any other
+  // match" (100), so "la male" lists Le Male before Ultra Male with its "lavendel" tag. null = nothing to add.
+  const loose = (items, rawQuery) => {
+    const query = toQuery(rawQuery);
+    if (query.compact.length < 4) return null;
+    const typed = (item) =>
+      score(item, query) >= 150 ||
+      query.terms.every((term) => item._hay.hay.includes(term.length > 3 && !/^\d+$/.test(term) ? ` ${term}` : ` ${term} `));
+    if (items.some(typed)) return null;
+    const points = items.map((item) => {
+      const { names, brand } = namesOf(item);
+      let hit = 0;
+      if (names.some((name) => close(query, name))) hit = 250;
+      else if (close(query, brand)) hit = 200;
+      else if (names.length && close(query, `${brand} ${names[0]}`)) hit = 250;
+      return hit && adjust(item, query.terms, hit);
+    });
+    return points.some(Boolean) ? points : null;
+  };
+
+  window.mgxSearchCore = { fold, parseQuery, buildHay, matches, score, loose };
   document.dispatchEvent(new CustomEvent('mgx:search-core:ready'));
 })();

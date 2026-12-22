@@ -385,8 +385,9 @@
     }
 
     const scored = [];
+    const loose = core.loose ? core.loose(items, query) : null;
     items.forEach((item, order) => {
-      const points = core.score(item, query);
+      const points = Math.max(core.score(item, query), loose ? loose[order] : 0);
       if (points > 0) scored.push([points, order, item]);
     });
     // Score first, then title (as the plan ranks), then catalogue order.

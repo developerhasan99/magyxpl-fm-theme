@@ -485,8 +485,23 @@
       if (!needle || !this.index) return [];
       const queryTokens = tokens(query);
 
-      return this.index
-        .map((product) => ({ product, score: this.score(product, needle, queryTokens) }))
+      const hits = this.index.map((product) => ({ product, score: this.score(product, needle, queryTokens) }));
+
+      // Misspelled names ("la male", "savage"), through the search overlay's
+      // matcher (assets/mgx-search-core.js). Only when no name or title holds
+      // the words as typed, and above the partial and scent-word matches.
+      const core = window.mgxSearchCore;
+      if (core && core.loose && !hits.some((hit) => hit.score >= 35)) {
+        const items = this.index.map((product) => ({
+          title: product.title,
+          inspiration: product.inspired,
+          tags: [product.family].concat(product.scents || []),
+        }));
+        const loose = core.loose(items, query);
+        if (loose) hits.forEach((hit, i) => { if (loose[i]) hit.score = 30; });
+      }
+
+      return hits
         .filter((hit) => hit.score > 0)
         // On level scores the base fragrance outranks its flankers - the
         // shortest designer name first, the saving after. Tying on the saving

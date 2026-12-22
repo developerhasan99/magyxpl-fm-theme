@@ -1,7 +1,8 @@
 class MainSearch extends SearchForm {
   constructor() {
     super();
-    this.allSearchInputs = document.querySelectorAll('input[type="search"]');
+    // Only the /search fields: the country filter and the search overlay are type="search" too.
+    this.allSearchInputs = document.querySelectorAll('input[type="search"][name="q"]');
     this.setupEventListeners();
   }
 

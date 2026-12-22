@@ -20,6 +20,7 @@
  *   show(el, { perfume, items })   renders step B; returns Promise<bool> (true = at least one row).
  *   clear(el)                      empties + hides el.
  *   texts(), genderHtml(g)         shared with mgx-search.js (group label and gender pill of the perfume rows).
+ *   houseOf(tags)                  shared with mgx-search-core.js (misspelled brands).
  *   _test                          pure helpers for the offline self-check.
  * Texts: [data-mgx-cmp-text="<key>"] in #MgxSearch (locale strings mgx_search.compare.*), Polish fallbacks below.
  * Events: 'mgx:compare:back' (bubbles) on el from the back button. Safe to load twice.
@@ -387,6 +388,7 @@
     clear,
     texts,
     genderHtml: (gender) => genderHtml(gender),
+    houseOf,
     _test: { toNumber, parseMl, pickVariant, scentNumber, houseOf, fullName, saving, money, oursRowHtml, designerRowHtml },
   };
 })();

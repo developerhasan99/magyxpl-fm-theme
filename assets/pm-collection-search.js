@@ -249,6 +249,17 @@
     return query.terms.every((term) => termHit(hay, term)) || (query.compact.length >= 4 && compact.includes(query.compact));
   };
 
+  // Misspelled designer names: the card as an item for the overlay's matcher (assets/mgx-search-core.js).
+  const itemFor = (li) => {
+    const entry = hayFor(li);
+    if (!entry.item) {
+      const [title = '', inspiration = ''] = (li.dataset.pmHay || '').split(/\s*\|\s*/);
+      const tags = (li.dataset.pmTags || '').split('|');
+      entry.item = { title, inspiration, tags, bestseller: tags.some((tag) => fold(tag) === 'bestseller'), _hay: entry };
+    }
+    return entry.item;
+  };
+
   const fill = (template, values) =>
     String(template || '').replace(/\[(count|query)\]/g, (_, key) => values[key]);
 
@@ -317,10 +328,16 @@
       const active = query.terms.length > 0;
       if (total) total.hidden = active;
       let count = 0;
+      const core = window.mgxSearchCore;
+      const products = active && core && core.loose ? [...grid.children].filter((li) => li.dataset.pmPid) : [];
+      const loose = products.length ? core.loose(products.map(itemFor), query) : null;
       [...grid.children].forEach((li) => {
         if (!li.classList.contains('grid__item')) return;
         const isProduct = !!li.dataset.pmPid;
-        const hide = active && (!isProduct || !matches(li, query));
+        const points = loose && isProduct ? Math.max(core.score(itemFor(li), query), loose[products.indexOf(li)]) : 0;
+        const hide = active && (!isProduct || !(points || matches(li, query)));
+        // Best match first. CSS order, because the page loader relies on the order of the cards in the DOM.
+        li.style.order = points ? -points : '';
         if (hide) {
           li.hidden = true;
           li.dataset.pmCsHidden = '';
