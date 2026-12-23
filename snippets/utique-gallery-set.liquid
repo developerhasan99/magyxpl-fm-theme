@@ -1,11 +1,13 @@
 {%- comment -%}
-  Picks the gallery of the four UTIQUE templates (candle, massage oil, shower gel, body balm), in every market.
+  Picks the gallery of the four UTIQUE templates (candle, massage oil, shower gel, body balm) and of the
+  intense PDP template (product.intense-pdp), in every market.
   Used by fmx-media-gallery and product-media-gallery, which turn the output into slides and thumbnails.
 
   Outputs "<product image indexes>|<marketing entry handle>", e.g. "0,2,1|swedish":
   1. main image: UTIQUE_..._01_<LANG> in the page language, else the first product image that is not a scent notes image;
-  2. scent notes image: file name UTIQUE_..._04_<LANG>, or an alt text containing "scent_notes";
+  2. scent notes image: file name UTIQUE_..._04_<LANG> (intense: INTENSE_..._03_<LANG>), or an alt text containing "scent_notes";
   3. the other product images (never another language's 01 / 04 image; bundle_<country> alts only for their own country);
+     not on the intense PDP, which shows only the main image, the scent notes image and the marketing images, as the reference;
   4. marketing images: the entry of the metaobject mi_type.
   Languages: page language, then Polish, then Swedish, then whatever there is.
   Nothing is output for the marketing entry when the product is tagged own_gallery or no entry has images.
@@ -13,8 +15,17 @@
   Accepts:
   - product: {Object}
   - mi_type: {String} metaobject type with the shared marketing images of this product line
+    (intense_marketing_images = the intense PDP rules above)
 {%- endcomment -%}
 {%- liquid
+  assign file_prefix = 'utique_'
+  assign notes_mark = '_04_'
+  assign show_rest = true
+  if mi_type == 'intense_marketing_images'
+    assign file_prefix = 'intense_'
+    assign notes_mark = '_03_'
+    assign show_rest = false
+  endif
   assign lang = request.locale.iso_code | downcase | split: '-' | first
   case lang
     when 'cs'
@@ -72,9 +83,9 @@
     endif
 
     assign role = 'rest'
-    assign file_start = file | slice: 0, 7
-    if file_start == 'utique_'
-      if file contains '_04_'
+    assign file_start = file | slice: 0, file_prefix.size
+    if file_start == file_prefix
+      if file contains notes_mark
         assign role = 'notes'
       elsif file contains '_01_'
         assign role = 'main'
@@ -87,7 +98,7 @@
     assign rank = 50
     unless role == 'rest'
       for code in codes
-        assign mark_04 = '_04_' | append: code
+        assign mark_04 = notes_mark | append: code
         assign mark_01 = '_01_' | append: code
         if file contains mark_04 or file contains mark_01
           assign rank = forloop.index0
@@ -127,6 +138,9 @@
     assign order = order | append: notes_index | append: ','
   endif
   assign rest = rest | split: ','
+  if show_rest == false
+    assign rest = '' | split: ','
+  endif
   for index in rest
     assign index_number = index | plus: 0
     if index_number != main_index

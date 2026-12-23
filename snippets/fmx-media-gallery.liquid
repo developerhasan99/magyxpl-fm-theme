@@ -39,6 +39,10 @@
   if product.template_suffix == 'tsr-fm-utique-shower-gel'
     assign mi_type = 'shower_gel_marketing_images'
   endif
+  # Intense PDP: main image, scent notes image, then intense_marketing_images, never the perfume ads (utique-gallery-set)
+  if product.template_suffix == 'intense-pdp' or template.suffix == 'intense-pdp'
+    assign mi_type = 'intense_marketing_images'
+  endif
   unless product.tags contains 'own_gallery'
     assign marketing_images = shop.metaobjects[mi_type]['swedish'].images.value
     assign fi_marketing_images = shop.metaobjects[mi_type]['finnish'].images.value
@@ -111,9 +115,9 @@
   assign slide_index = 0
 %}
 
-{%- if mi_type == 'body_balm_marketing_images' or mi_type == 'candle_marketing_images' or mi_type == 'massage_oil_marketing_images' -%}
+{%- if mi_type == 'body_balm_marketing_images' or mi_type == 'candle_marketing_images' or mi_type == 'massage_oil_marketing_images' or mi_type == 'intense_marketing_images' -%}
   {%- comment -%}
-    UTIQUE body balm, candle and massage oil only. layout/theme.liquid does not load Swiper, and pm-pdp.css (loaded on every product page)
+    UTIQUE body balm, candle and massage oil, and the intense PDP only. layout/theme.liquid does not load Swiper, and pm-pdp.css (loaded on every product page)
     hides the thumbnails and stacks the slides from 990px. Load Swiper and restore the slider: one large image,
     counter + arrows, thumbnail row.
   {%- endcomment -%}

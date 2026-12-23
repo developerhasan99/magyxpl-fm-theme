@@ -75,7 +75,7 @@
         "fmx_font_heading": "figtree_n8",
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
-        "hide_media": true,
+        "hide_media": false,
         "media_size": "large",
         "constrain_to_viewport": true,
         "media_fit": "contain",
