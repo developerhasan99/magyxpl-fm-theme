@@ -1,0 +1,292 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "magyx-sample-kit",
+      "blocks": {
+        "scent_1": {
+          "type": "scent",
+          "settings": {
+            "product": "white-florals-amber-50-ml-1-7-fl-oz",
+            "gender": "her"
+          }
+        },
+        "scent_2": {
+          "type": "scent",
+          "settings": {
+            "product": "pink-mirage",
+            "gender": "her"
+          }
+        },
+        "scent_3": {
+          "type": "scent",
+          "settings": {
+            "product": "white-florals-lavender-50-ml-1-7-fl-oz",
+            "gender": "her"
+          }
+        },
+        "scent_4": {
+          "type": "scent",
+          "settings": {
+            "product": "beeren-vanille-132",
+            "gender": "her"
+          }
+        },
+        "scent_5": {
+          "type": "scent",
+          "settings": {
+            "name": "Pachnie jak... Scandal pour homme - Nr 388M",
+            "gender": "him",
+            "top": "Mandarynka · Szałwia muszkatołowa",
+            "heart": "Karmel · Tonka",
+            "base": "Wetyweria"
+          }
+        },
+        "scent_6": {
+          "type": "scent",
+          "settings": {
+            "product": "cinnamon-leather-amber",
+            "gender": "him"
+          }
+        },
+        "scent_7": {
+          "type": "scent",
+          "settings": {
+            "product": "gewurzholz",
+            "gender": "him"
+          }
+        },
+        "scent_8": {
+          "type": "scent",
+          "settings": {
+            "product": "lavendel-minze-247",
+            "gender": "him"
+          }
+        },
+        "scent_9": {
+          "type": "scent",
+          "settings": {
+            "product": "alpha-attraction",
+            "gender": "him"
+          }
+        },
+        "scent_10": {
+          "type": "scent",
+          "settings": {
+            "product": "ananas-rauch-vanille-288",
+            "gender": "him"
+          }
+        },
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "text": "10 zapachów po 3 ml"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "text": "Wegańskie i nietestowane na zwierzętach"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "text": "Bez ftalanów i parabenów"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "text": "Produkcja w UE"
+          }
+        },
+        "pillar_1": {
+          "type": "pillar",
+          "settings": {
+            "heading": "Olejki zapachowe z Grasse.",
+            "text": "Z Francji, z regionu znanego z perfum."
+          }
+        },
+        "pillar_2": {
+          "type": "pillar",
+          "settings": {
+            "heading": "Bez ftalanów i parabenów.",
+            "text": "Zgodnie z normami IFRA."
+          }
+        },
+        "pillar_3": {
+          "type": "pillar",
+          "settings": {
+            "heading": "Produkcja w UE.",
+            "text": "Z kontrolą na każdym etapie."
+          }
+        },
+        "pillar_4": {
+          "type": "pillar",
+          "settings": {
+            "heading": "Wegańskie i nietestowane na zwierzętach."
+          }
+        },
+        "check_1": {
+          "type": "check",
+          "settings": {
+            "text": "10 fiolek po 3 ml"
+          }
+        },
+        "check_2": {
+          "type": "check",
+          "settings": {
+            "text": "Nuty każdego zapachu podane w tabeli"
+          }
+        },
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Co znajdę w zestawie?",
+            "answer": "10 zapachów MagyX w fiolkach po 3 ml. Nuty każdego zapachu znajdziesz w tabeli powyżej."
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Czy to te same zapachy co perfumy znanych marek?",
+            "answer": "Nie. Nasze perfumy są inspirowane znanymi zapachami: mają podobne nuty i należą do tej samej rodziny zapachowej. To nie są kopie ani oryginały."
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Jak najlepiej testować próbki?",
+            "answer": "Nałóż zapach na skórę, nie na papier. Testuj jeden lub dwa zapachy dziennie i daj każdemu kilka minut, żeby się rozwinął."
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Co, jeśli żaden zapach mi się nie spodoba?",
+            "answer": "Nasza 60-dniowa gwarancja zwrotu pieniędzy obejmuje też ten zestaw. Napisz na hello@magyx.co w ciągu 60 dni od dostawy. Z gwarancji możesz skorzystać jeden raz."
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Ile trwa dostawa?",
+            "answer": "Dostawa na terenie Polski trwa 1-3 dni robocze. Koszt dostawy zobaczysz w kasie."
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Czy perfumy MagyX są wegańskie i nietestowane na zwierzętach?",
+            "answer": "Tak, wszystkie są wegańskie i nietestowane na zwierzętach. Produkujemy je w UE."
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "heading": "Zamów zestaw.",
+            "text": "10 zapachów po 3 ml wyślemy prosto do Ciebie."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "heading": "Nałóż zapach na skórę, nie na papier.",
+            "text": "Dopiero na skórze perfumy pokazują swój charakter."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "heading": "Daj mu chwilę.",
+            "text": "Początek jest intensywny. Po kilku minutach poczujesz nuty serca."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "heading": "Noś jeden zapach przez cały dzień.",
+            "text": "Wieczorem będziesz wiedzieć, czy chcesz do niego wrócić."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "heading": "Wybierz swój flakon.",
+            "text": "Zamów ulubiony zapach w pełnym rozmiarze."
+          }
+        }
+      },
+      "block_order": [
+        "scent_1",
+        "scent_2",
+        "scent_3",
+        "scent_4",
+        "scent_5",
+        "scent_6",
+        "scent_7",
+        "scent_8",
+        "scent_9",
+        "scent_10",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "pillar_1",
+        "pillar_2",
+        "pillar_3",
+        "pillar_4",
+        "check_1",
+        "check_2",
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
+      ],
+      "settings": {
+        "kit_product": "zestaw-probek-magyx",
+        "button_label": "Zamów zestaw próbek",
+        "button_unavailable": "Chwilowo niedostępny",
+        "hero_heading": "Znajdź swój zapach, zanim kupisz cały flakon",
+        "hero_text": "Wypróbuj 10 zapachów MagyX w fiolkach po 3 ml. Na własnej skórze, we własnym tempie.",
+        "hero_image_alt": "Otwarte pudełko z próbkami perfum MagyX",
+        "value_heading": "Za co płacisz w MagyX",
+        "value_text": "Płacisz za zapach, a nie za reklamę.",
+        "value_image_alt": "Trzy flakony perfum MagyX",
+        "kit_heading": "Zestaw próbek MagyX",
+        "kit_text": "10 zapachów w jednym pudełku. Przy każdym znajdziesz jego nuty.",
+        "kit_image_alt": "Zamknięte pudełko zestawu próbek MagyX",
+        "delivery_badge": "Dostawa na terenie Polski w 1-3 dni robocze",
+        "table_heading": "W Twoim zestawie",
+        "label_her": "Dla niej",
+        "label_him": "Dla niego",
+        "label_notes": "Nuty zapachowe",
+        "label_top": "Nuty głowy:",
+        "label_heart": "Nuty serca:",
+        "label_base": "Nuty bazy:",
+        "steps_heading": "Jak znaleźć swój zapach",
+        "closing_heading": "Oceń zapach na własnej skórze",
+        "closing_text": "Nie płacimy za kampanie z gwiazdami ani za stoiska w galeriach handlowych. Jak blisko naszym zapachom do tych, którymi się inspirujemy? Zamów próbki i porównaj."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

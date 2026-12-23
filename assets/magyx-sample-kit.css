@@ -1,0 +1,93 @@
+/* magyx-sample-kit: styles for sections/magyx-sample-kit.liquid only, scoped under .msk.
+   Colours, type sizes, buttons and gutters come from the store tokens in pm-base.css. Root font-size is 10px, so px. */
+.msk { font-size: 15px; line-height: 1.6; color: var(--pm-ink); }
+.msk *, .msk *::before, .msk *::after { box-sizing: border-box; }
+.msk h1, .msk h2, .msk h3, .msk p, .msk ul, .msk ol, .msk dl, .msk dd { margin: 0; }
+.msk ul, .msk ol { padding: 0; list-style: none; }
+.msk h1 { font-size: clamp(30px, 4vw, 46px); line-height: 1.12; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+.msk h2 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; font-weight: 800; text-wrap: balance; }
+.msk h3 { font-size: 16px; line-height: 1.35; font-weight: 700; }
+.msk-sec { padding: 40px 0; }
+.msk-sec--tint { background: var(--pm-surface); }
+.msk-hero { padding-top: 20px; }
+.msk-split { display: grid; gap: 28px; align-items: center; }
+.msk-img { display: block; width: 100%; height: auto; border-radius: var(--pm-radius-md); }
+.msk-img--tall { max-height: 460px; object-fit: cover; object-position: 50% 78%; }
+.msk-head { max-width: 640px; margin: 0 auto 28px; text-align: center; }
+.msk-head p { margin-top: 12px; }
+.msk-head--last { margin-bottom: 0; }
+.msk-lead { font-size: 17px; }
+.msk h1 + .msk-lead { margin-top: 16px; }
+
+/* buttons: look comes from pm-btn, only the width is set here */
+.msk-cta { margin-top: 24px; }
+.msk .msk-btn { width: 100%; min-height: 52px; }
+.msk-head .msk-btn { max-width: 420px; }
+.msk-btn .loading__spinner { position: static; width: 18px; }
+.msk-btn .loading__spinner .path { stroke: var(--pm-white); }
+
+/* ticks */
+.msk svg { flex: none; }
+.msk-points { display: grid; gap: 12px; }
+.msk-hero .msk-points { margin-top: 24px; }
+.msk-points li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 600; line-height: 1.45; }
+.msk-points svg { width: 20px; height: 20px; }
+.msk-pillars { background: var(--pm-white); border: 1px solid var(--pm-line); border-radius: var(--pm-radius-md); }
+.msk-pillars li { display: flex; gap: 14px; padding: 18px; }
+.msk-pillars li + li { border-top: 1px solid var(--pm-line); }
+.msk-pillars svg { width: 24px; height: 24px; }
+.msk-pillars p { margin-top: 4px; }
+
+/* scents */
+.msk-scents { max-width: 760px; margin: 0 auto; border: 1px solid var(--pm-line); border-radius: var(--pm-radius-md); overflow: hidden; }
+.msk .msk-scents__title { padding: 14px 16px; background: var(--pm-ink); color: var(--pm-white); font-size: 14px; }
+.msk-scent { display: flex; gap: 14px; padding: 14px 16px; border-top: 1px solid var(--pm-line); }
+.msk-scent img { flex: none; width: 64px; height: 64px; object-fit: cover; border-radius: var(--pm-radius-sm); }
+.msk-scent__body { flex: 1; min-width: 0; }
+.msk-scent__for { display: block; font-size: 12px; line-height: 1.4; color: var(--pm-muted); }
+.msk-scent__name { display: block; font-size: 15px; line-height: 1.35; font-weight: 700; overflow-wrap: anywhere; }
+.msk summary { cursor: pointer; list-style: none; }
+.msk summary::-webkit-details-marker { display: none; }
+.msk summary:focus-visible { outline: 2px solid var(--pm-ink); outline-offset: 2px; }
+.msk-notes summary { display: inline-block; padding: 6px 0; font-size: 13px; line-height: 1.4; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.msk-notes dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding: 2px 0 4px; font-size: 13px; line-height: 1.45; }
+.msk-notes dt { font-weight: 600; }
+
+/* buy box */
+.msk-buy { max-width: 980px; margin: 32px auto 0; padding: 20px; border: 1px solid var(--pm-line); border-radius: var(--pm-radius-md); scroll-margin-top: 100px; }
+.msk .msk-price { margin-top: 20px; font-size: 26px; line-height: 1.2; font-weight: 800; }
+.msk-form { display: block; margin-top: 16px; }
+.msk-error { margin-top: 10px; font-size: 13px; color: var(--pm-error); }
+.msk .msk-error[hidden] { display: none; }
+
+/* the reset above removes the icon row's own top margin */
+.msk .fmx-pay-icons { margin: 20px auto 0; }
+
+/* questions */
+.msk-faq { max-width: 780px; margin: 0 auto; border-top: 1px solid var(--pm-line); }
+.msk-faq details { border-bottom: 1px solid var(--pm-line); }
+.msk-faq summary { position: relative; padding: 18px 36px 18px 0; font-size: 16px; line-height: 1.4; font-weight: 700; }
+.msk-faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-size: 24px; line-height: 1.2; font-weight: 400; }
+.msk-faq details[open] summary::after { content: "\2212"; }
+.msk-faq p { padding: 0 36px 20px 0; }
+
+/* steps */
+.msk-steps { display: grid; gap: 12px; counter-reset: msk; }
+.msk-steps li { padding: 18px; border: 1px solid var(--pm-line); border-radius: var(--pm-radius-md); counter-increment: msk; }
+.msk-steps li::before { content: counter(msk); display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-bottom: 12px; border-radius: 50%; background: var(--pm-ink); color: var(--pm-white); font-size: 14px; font-weight: 700; }
+.msk-steps p { margin-top: 6px; font-size: 14px; }
+
+@media (min-width: 750px) {
+  .msk-points--two { grid-template-columns: 1fr 1fr; }
+  .msk-steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 990px) {
+  .msk-sec { padding: 72px 0; }
+  .msk-hero { padding-top: 40px; }
+  .msk-head { margin-bottom: 40px; }
+  .msk-split { grid-template-columns: 1fr 1fr; gap: 56px; }
+  .msk-img--tall { max-height: 640px; }
+  .msk-hero .msk-btn, .msk-split .msk-cta .msk-btn { max-width: 420px; }
+  .msk-buy { gap: 36px; padding: 28px; }
+  .msk-steps { grid-template-columns: repeat(5, 1fr); }
+}

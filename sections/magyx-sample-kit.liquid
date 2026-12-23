@@ -1,0 +1,330 @@
+{%- comment -%}
+  magyx-sample-kit: landing page of the 10-scent sample kit (templates/page.zestaw-probek.json only).
+  Layout ported from tryscent.co sections/fmx-discovery-kit.liquid.
+  - All customer text is a setting or a block, so it can be translated. Nothing is typed here.
+  - Price, stock and add to cart: the "Kit product" setting (first available variant). Without a product
+    (missing or draft) or without stock the button is disabled and shows "Button when unavailable".
+    A zero price is never printed.
+  - Table rows: one "Scent" block per vial, in kit order. Title, photo and notes come live from the linked
+    product; the gender label is the block's own setting. The typed fields are used only when no published product is linked (No. 388);
+    the photo is then a vial cropped from the kit photo.
+    A row with neither a product nor a typed name is left out.
+  - Under the button: the store's own snippets fmx-payment-icons and fmx-shipping-badges.
+{%- endcomment -%}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{{ 'magyx-sample-kit.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign kit = s.kit_product
+  assign kit_v = kit.selected_or_first_available_variant
+  assign scents = section.blocks | where: 'type', 'scent'
+  assign points = section.blocks | where: 'type', 'point'
+  assign pillars = section.blocks | where: 'type', 'pillar'
+  assign checks = section.blocks | where: 'type', 'check'
+  assign questions = section.blocks | where: 'type', 'question'
+  assign steps = section.blocks | where: 'type', 'step'
+-%}
+{%- capture tick -%}
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+{%- endcapture -%}
+{%- capture cta -%}
+  {%- if s.button_label != blank -%}
+    <div class="msk-cta"><a class="pm-btn pm-btn--primary msk-btn" href="#msk-buy">{{ s.button_label | escape }}</a></div>
+  {%- endif -%}
+{%- endcapture -%}
+
+<div class="msk">
+  <div class="msk-sec msk-hero">
+    <div class="page-width msk-split">
+      <img
+        class="msk-img"
+        src="{{ 'magyx-sample-kit-open.jpg' | asset_url }}"
+        width="1600"
+        height="1200"
+        alt="{{ s.hero_image_alt | escape }}"
+        fetchpriority="high">
+      <div>
+        <h1>{{ s.hero_heading | escape }}</h1>
+        <p class="msk-lead">{{ s.hero_text | escape }}</p>
+        {{ cta }}
+        {%- if points.size > 0 -%}
+          <ul class="msk-points msk-points--two" role="list">
+            {%- for block in points -%}
+              <li {{ block.shopify_attributes }}>{{ tick }}<span>{{ block.settings.text | escape }}</span></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <div class="msk-sec msk-sec--tint">
+    <div class="page-width">
+      <div class="msk-head">
+        <h2>{{ s.value_heading | escape }}</h2>
+        <p>{{ s.value_text | escape }}</p>
+      </div>
+      <div class="msk-split">
+        <img
+          class="msk-img msk-img--tall"
+          src="{{ 'magyx-sample-kit-bottles.jpg' | asset_url }}"
+          width="615"
+          height="1092"
+          alt="{{ s.value_image_alt | escape }}"
+          loading="lazy">
+        <div>
+          <ul class="msk-pillars" role="list">
+            {%- for block in pillars -%}
+              <li {{ block.shopify_attributes }}>
+                {{ tick }}
+                <div>
+                  <h3>{{ block.settings.heading | escape }}</h3>
+                  {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+          {{ cta }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="msk-sec">
+    <div class="page-width">
+      <div class="msk-head">
+        <h2>{{ s.kit_heading | escape }}</h2>
+        <p>{{ s.kit_text | escape }}</p>
+      </div>
+
+      {%- if scents.size > 0 -%}
+        <div class="msk-scents">
+          <h3 class="msk-scents__title" id="msk-scents-title">{{ s.table_heading | escape }}</h3>
+          <ul role="list" aria-labelledby="msk-scents-title">
+            {%- for block in scents -%}
+              {%- liquid
+                assign p = block.settings.product
+                assign name = p.title | default: block.settings.name
+                if name == blank
+                  continue
+                endif
+                assign gender = block.settings.gender
+                assign top = block.settings.top
+                assign heart = block.settings.heart
+                assign base = block.settings.base
+                if p.title
+                  assign top = p.metafields.custom.top_notes.value.heading
+                  assign heart = p.metafields.custom.middle_notes.value.heading
+                  assign base = p.metafields.custom.base_notes.value.heading
+                endif
+              -%}
+              <li class="msk-scent" {{ block.shopify_attributes }}>
+                {%- if p.featured_image -%}
+                  {{ p.featured_image | image_url: width: 192 | image_tag: widths: '96, 192', sizes: '64px', width: 64, height: 64, loading: 'lazy', alt: '' }}
+                {%- else -%}
+                  <img src="{{ 'magyx-sample-kit-vial.jpg' | asset_url }}" width="64" height="64" alt="" loading="lazy">
+                {%- endif -%}
+                <div class="msk-scent__body">
+                  {%- if gender == 'her' -%}
+                    <span class="msk-scent__for">{{ s.label_her | escape }}</span>
+                  {%- elsif gender == 'him' -%}
+                    <span class="msk-scent__for">{{ s.label_him | escape }}</span>
+                  {%- endif -%}
+                  <strong class="msk-scent__name">{{ name | escape }}</strong>
+                  {%- if top != blank or heart != blank or base != blank -%}
+                    <details class="msk-notes">
+                      <summary>{{ s.label_notes | escape }}</summary>
+                      <dl>
+                        {%- if top != blank -%}<dt>{{ s.label_top | escape }}</dt><dd>{{ top | escape }}</dd>{%- endif -%}
+                        {%- if heart != blank -%}<dt>{{ s.label_heart | escape }}</dt><dd>{{ heart | escape }}</dd>{%- endif -%}
+                        {%- if base != blank -%}<dt>{{ s.label_base | escape }}</dt><dd>{{ base | escape }}</dd>{%- endif -%}
+                      </dl>
+                    </details>
+                  {%- endif -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      <div class="msk-buy msk-split" id="msk-buy">
+        <img
+          class="msk-img"
+          src="{{ 'magyx-sample-kit-closed.jpg' | asset_url }}"
+          width="1344"
+          height="600"
+          alt="{{ s.kit_image_alt | escape }}"
+          loading="lazy">
+        <div>
+          {%- if checks.size > 0 -%}
+            <ul class="msk-points" role="list">
+              {%- for block in checks -%}
+                <li {{ block.shopify_attributes }}>{{ tick }}<span>{{ block.settings.text | escape }}</span></li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if kit_v.price > 0 -%}
+            <p class="msk-price">{{ kit_v.price | money }}</p>
+          {%- endif -%}
+          {%- if kit_v.available and kit_v.price > 0 -%}
+            <product-form class="product-form msk-form" data-section-id="{{ section.id }}">
+              {%- form 'product', kit, id: 'msk-buy-form', class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                <input type="hidden" name="id" value="{{ kit_v.id }}">
+                <button type="submit" name="add" class="pm-btn pm-btn--primary msk-btn">
+                  <span>{{ s.button_label | escape }}</span>
+                  {%- render 'loading-spinner' -%}
+                </button>
+                <div class="product-form__error-message-wrapper msk-error" role="alert" hidden>
+                  <span class="product-form__error-message"></span>
+                </div>
+              {%- endform -%}
+            </product-form>
+          {%- else -%}
+            <div class="msk-form">
+              <button type="button" class="pm-btn pm-btn--primary msk-btn" disabled>{{ s.button_unavailable | escape }}</button>
+            </div>
+          {%- endif -%}
+          {%- render 'fmx-payment-icons' -%}
+          {%- render 'fmx-shipping-badges', product: kit, delivery_text: s.delivery_badge -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- if questions.size > 0 -%}
+    <div class="msk-sec msk-sec--tint">
+      <div class="page-width">
+        {%- if s.faq_heading != blank -%}<div class="msk-head"><h2>{{ s.faq_heading | escape }}</h2></div>{%- endif -%}
+        <div class="msk-faq">
+          {%- for block in questions -%}
+            <details {{ block.shopify_attributes }} {% if forloop.first %}open{% endif %}>
+              <summary>{{ block.settings.question | escape }}</summary>
+              <p>{{ block.settings.answer | escape }}</p>
+            </details>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if steps.size > 0 -%}
+    <div class="msk-sec">
+      <div class="page-width">
+        <div class="msk-head"><h2>{{ s.steps_heading | escape }}</h2></div>
+        <ol class="msk-steps" role="list">
+          {%- for block in steps -%}
+            <li {{ block.shopify_attributes }}>
+              <h3>{{ block.settings.heading | escape }}</h3>
+              <p>{{ block.settings.text | escape }}</p>
+            </li>
+          {%- endfor -%}
+        </ol>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="msk-sec msk-sec--tint">
+    <div class="page-width">
+      <div class="msk-head msk-head--last">
+        <h2>{{ s.closing_heading | escape }}</h2>
+        <p>{{ s.closing_text | escape }}</p>
+        {{ cta }}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Sample kit page",
+  "tag": "section",
+  "class": "section-magyx-sample-kit",
+  "limit": 1,
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    { "type": "header", "content": "Products" },
+    { "type": "product", "id": "kit_product", "label": "Kit product", "info": "Price, stock and add to cart come from this product." },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "button_label", "label": "Button" },
+    { "type": "text", "id": "button_unavailable", "label": "Button when unavailable" },
+    { "type": "header", "content": "Hero" },
+    { "type": "text", "id": "hero_heading", "label": "Heading" },
+    { "type": "textarea", "id": "hero_text", "label": "Text" },
+    { "type": "text", "id": "hero_image_alt", "label": "Image description" },
+    { "type": "header", "content": "What you pay for" },
+    { "type": "text", "id": "value_heading", "label": "Heading" },
+    { "type": "textarea", "id": "value_text", "label": "Text" },
+    { "type": "text", "id": "value_image_alt", "label": "Image description" },
+    { "type": "header", "content": "Kit and scents" },
+    { "type": "text", "id": "kit_heading", "label": "Heading" },
+    { "type": "textarea", "id": "kit_text", "label": "Text" },
+    { "type": "text", "id": "kit_image_alt", "label": "Image description" },
+    { "type": "text", "id": "delivery_badge", "label": "Delivery badge", "info": "Leave empty for the store's standard badge text." },
+    { "type": "text", "id": "table_heading", "label": "Scent list heading" },
+    { "type": "text", "id": "label_her", "label": "Label: for her" },
+    { "type": "text", "id": "label_him", "label": "Label: for him" },
+    { "type": "text", "id": "label_notes", "label": "Label: scent notes" },
+    { "type": "text", "id": "label_top", "label": "Label: top notes" },
+    { "type": "text", "id": "label_heart", "label": "Label: heart notes" },
+    { "type": "text", "id": "label_base", "label": "Label: base notes" },
+    { "type": "header", "content": "Questions, steps, closing" },
+    { "type": "text", "id": "faq_heading", "label": "Questions heading" },
+    { "type": "text", "id": "steps_heading", "label": "Steps heading" },
+    { "type": "text", "id": "closing_heading", "label": "Closing heading" },
+    { "type": "textarea", "id": "closing_text", "label": "Closing text" }
+  ],
+  "blocks": [
+    {
+      "type": "scent",
+      "name": "Scent",
+      "limit": 10,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product", "info": "Name, photo and notes come from this product. Keep the scents in the order printed on the box." },
+        {
+          "type": "select",
+          "id": "gender",
+          "label": "Gender label",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "her", "label": "For her" },
+            { "value": "him", "label": "For him" }
+          ],
+          "default": "none"
+        },
+        { "type": "header", "content": "Only without a product" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "top", "label": "Top notes" },
+        { "type": "text", "id": "heart", "label": "Heart notes" },
+        { "type": "text", "id": "base", "label": "Base notes" }
+      ]
+    },
+    { "type": "point", "name": "Hero point", "settings": [{ "type": "text", "id": "text", "label": "Text" }] },
+    {
+      "type": "pillar",
+      "name": "What you pay for",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    },
+    { "type": "check", "name": "Check above the button", "settings": [{ "type": "text", "id": "text", "label": "Text" }] },
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "textarea", "id": "answer", "label": "Answer" }
+      ]
+    },
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ]
+}
+{% endschema %}
