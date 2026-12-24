@@ -176,7 +176,12 @@
         <button class="mp-testi__btn mp-testi__btn--prev" type="button" data-dir="-1" aria-label="{{ s.review_prev | escape }}">&#8249;</button>
         <div class="mp-testi__track" tabindex="0">
           {%- for block in dk_reviews -%}
-            <figure class="mp-review" {{ block.shopify_attributes }}><span class="mp-review__label">{{ block.settings.label | default: s.review_label | escape }}</span><span class="mp-stars" role="img" aria-label="{{ s.stars_label | escape }}">★★★★★</span><blockquote>{{ block.settings.text | escape }}</blockquote><figcaption class="mp-review__who"><div class="mp-review__name">{{ block.settings.name | escape }}</div><div class="mp-review__ver">{{ s.review_source | escape }}</div>{%- if block.settings.note != blank -%}<div class="mp-review__note">{{ block.settings.note | escape }}</div>{%- endif -%}</figcaption></figure>
+            <figure class="mp-review" {{ block.shopify_attributes }}><span class="mp-review__label">{{ block.settings.label | default: s.review_label | escape }}</span><span class="mp-stars" role="img" aria-label="{{ s.stars_label | escape }}">★★★★★</span><blockquote>{{ block.settings.text | escape }}</blockquote><figcaption class="mp-review__who"><div class="mp-review__name">{{ block.settings.name | escape }}</div><div class="mp-review__ver">{{ s.review_source | escape }}</div>{%- liquid
+              assign dk_note = block.settings.note
+              if request.locale.primary == false and block.settings.note_translated != blank
+                assign dk_note = block.settings.note_translated
+              endif
+            -%}{%- if dk_note != blank -%}<div class="mp-review__note">{{ dk_note | escape }}</div>{%- endif -%}</figcaption></figure>
           {%- endfor -%}
         </div>
         <button class="mp-testi__btn mp-testi__btn--next" type="button" data-dir="1" aria-label="{{ s.review_next | escape }}">&#8250;</button>
@@ -328,8 +333,35 @@
             </product-form>
           {%- endif -%}
           <div class="dk-pdp-trust">
-            {% render 'fmx-payment-icons' %}
-            {% render 'fmx-shipping-badges', product: dk_kit_product, delivery_text: s.badge_delivery, guarantee_text: s.badge_guarantee %}
+            {%- comment -%} Store snippets with fixed texts, used by other pages too, so their output is adjusted here instead. {%- endcomment -%}
+            {%- capture dk_pay -%}{% render 'fmx-payment-icons' %}{%- endcapture -%}
+            {%- capture dk_badges -%}{% render 'fmx-shipping-badges', product: dk_kit_product, delivery_text: s.badge_delivery, guarantee_text: s.badge_guarantee %}{%- endcapture -%}
+            {%- liquid
+              assign dk_aria = 'role="list" aria-label="'
+              if dk_pay contains dk_aria
+                assign dk_pay_old = dk_pay | split: dk_aria | last | split: '"' | first | prepend: dk_aria
+                assign dk_pay_new = 'sections.footer.payment' | t | prepend: dk_aria
+                assign dk_pay = dk_pay | replace_first: dk_pay_old, dk_pay_new
+              endif
+              echo dk_pay
+              assign dk_carrier_langs = s.carrier_languages | downcase | remove: ' ' | split: ','
+              assign dk_lang = request.locale.iso_code | downcase
+              if s.carrier_languages == blank or dk_carrier_langs contains dk_lang
+                echo dk_badges
+              else
+                assign dk_tile = '<div class="fmx-shipping-badges__item">'
+                assign dk_tiles = dk_badges | split: dk_tile
+                for tile in dk_tiles
+                  if tile contains 'fmx-shipping-badges__carrier"'
+                    continue
+                  endif
+                  unless forloop.first
+                    echo dk_tile
+                  endunless
+                  echo tile
+                endfor
+              endif
+            -%}
           </div>
         </div>
       </div>
@@ -375,6 +407,10 @@
 </div>
 {%- endcapture -%}
 {%- liquid
+  # amount and currency stay on one line
+  assign dk_kit = dk_kit | replace: ' ', '&nbsp;'
+  assign dk_designer_total = dk_designer_total | replace: ' ', '&nbsp;'
+  assign dk_magyx_total = dk_magyx_total | replace: ' ', '&nbsp;'
   assign dk_page = dk_page | replace: '{kit}', dk_kit | replace: '{designer_total}', dk_designer_total | replace: '{magyx_total}', dk_magyx_total
   assign dk_page = dk_page | replace: '{n}', dk_priced | replace: '{min}', s.offer_min | replace: '{score}', dk_score | replace: '{count}', dk_count
 -%}
@@ -842,6 +878,12 @@
       "info": "Empty = the store's own text"
     },
     {
+      "type": "text",
+      "id": "carrier_languages",
+      "label": "Show the carrier badge only in these languages",
+      "info": "Language codes with commas, for example pl, en. Empty = every language. Its text and logo are fixed in the store's own badge row."
+    },
+    {
       "type": "header",
       "content": "Questions, steps, closing"
     },
@@ -902,6 +944,12 @@
           "id": "note",
           "label": "Note under the source",
           "info": "For example that the review is translated and where it comes from."
+        },
+        {
+          "type": "text",
+          "id": "note_translated",
+          "label": "Note in the other languages",
+          "info": "Shown instead of the note above when the page is not in the store's main language. For a review written in the main language."
         }
       ]
     },

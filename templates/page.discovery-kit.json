@@ -17,7 +17,8 @@
           "settings": {
             "text": "„Super jestem bardzo zadowolona zapach jest bardzo trwały ❣️✨”",
             "name": "Angelika",
-            "label": "Opinia o sklepie"
+            "label": "Opinia o sklepie",
+            "note_translated": "Przetłumaczone z polskiego. Opinia ze sklepu magyx.pl"
           }
         },
         "review_2": {
@@ -25,7 +26,8 @@
           "settings": {
             "text": "„Super polecam”",
             "name": "Anonimowy",
-            "label": "Zapach nr 474"
+            "label": "Zapach nr 474",
+            "note_translated": "Przetłumaczone z polskiego. Opinia ze sklepu magyx.pl"
           }
         },
         "review_3": {
@@ -33,7 +35,8 @@
           "settings": {
             "text": "„Mega polecam”",
             "name": "Anonimowy",
-            "label": "Opinia o sklepie"
+            "label": "Opinia o sklepie",
+            "note_translated": "Przetłumaczone z polskiego. Opinia ze sklepu magyx.pl"
           }
         },
         "review_4": {
@@ -41,7 +44,8 @@
           "settings": {
             "text": "„Super”",
             "name": "Natalia",
-            "label": "Zapach nr 466"
+            "label": "Zapach nr 466",
+            "note_translated": "Przetłumaczone z polskiego. Opinia ze sklepu magyx.pl"
           }
         },
         "review_5": {
@@ -438,7 +442,8 @@
         "close_text_1": "Perfumy MagyX powstają w UE, w zakładach zgodnych z wymogami IFRA, na bazie olejków z Grasse. Są wegańskie, nietestowane na zwierzętach i nie zawierają ftalanów ani parabenów. Wszystkie 10 zapachów w zestawie to 30% Eau de Parfum. Na skórze trzymają się 12+ godzin.",
         "close_text_2": "Jak blisko im do oryginału? Zamów zestaw i sprawdź to na własnej skórze, przez cały dzień.",
         "badge_delivery": "Wysyłka w 1-3 dni robocze",
-        "badge_guarantee": "60 dni gwarancji zwrotu pieniędzy"
+        "badge_guarantee": "60 dni gwarancji zwrotu pieniędzy",
+        "carrier_languages": "pl"
       }
     }
   },
