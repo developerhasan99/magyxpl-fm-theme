@@ -1,0 +1,1063 @@
+{%- comment -%}
+  magyx-discovery-kit: landing page of the 10-scent Discovery Kit (templates/page.discovery-kit.json only).
+  1:1 port of tryscent.co sections/fmx-discovery-kit.liquid: same markup, classes and script, CSS copied unchanged.
+  All texts are settings and blocks of the page template, so they can be translated. Nothing is typed here.
+  Placeholders in the texts, filled with live values: {kit} {designer_total} {magyx_total} {n} {min} {score} {count}
+  and, in "Inspired by", {designer}.
+  - {kit} and add to cart: the "Kit product" setting (first available variant);
+  - {score} / {count}: Judge.me shop totals (judgeme.all_reviews_rating / all_reviews_count);
+  - rows: one "Scent" block per vial, in kit order. Photo and notes come from the linked product, typed fields are
+    used when no published product is linked. MagyX price = the 50 ml price of the
+    block's "Product for the MagyX price"; none = no price, adds 0, never the price of another product.
+    Designer price = the block's typed price, else custom.original_retail_price; none = no price. A typed price
+    shows only when the visitor pays in the shop currency;
+    {designer_total} and {magyx_total} are the sums of the prices the rows show, {n} = rows with a designer price.
+  - "Price back offer": off = nothing about it is printed. Questions and steps marked "offer on / off" follow it.
+  Trust row under the buy button: the store's own snippets fmx-payment-icons and fmx-shipping-badges.
+{%- endcomment -%}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign s = section.settings
+  assign dk_font_body = s.font_body
+  assign dk_font_heading = s.font_heading
+  assign dk_font_body_500 = dk_font_body | font_modify: 'weight', '500'
+  assign dk_font_body_600 = dk_font_body | font_modify: 'weight', '600'
+  assign dk_font_body_bold = dk_font_body | font_modify: 'weight', 'bold'
+  assign dk_font_heading_900 = dk_font_heading | font_modify: 'weight', '900'
+
+  assign dk_kit_product = s.kit_product
+  assign dk_kit_v = dk_kit_product.selected_or_first_available_variant
+  assign dk_kit = dk_kit_v.price | money
+
+  assign dk_reviews = section.blocks | where: 'type', 'review'
+  assign dk_scents = section.blocks | where: 'type', 'scent'
+  assign dk_questions = section.blocks | where: 'type', 'question'
+  assign dk_steps = section.blocks | where: 'type', 'step'
+
+  assign dk_show = 'offer_off'
+  if s.offer_on
+    assign dk_show = 'offer_on'
+  endif
+
+  assign dk_names = true
+  if s.designer_languages != blank
+    assign dk_langs = s.designer_languages | downcase | remove: ' ' | split: ','
+    assign dk_lang = request.locale.iso_code | downcase
+    unless dk_langs contains dk_lang
+      assign dk_names = false
+    endunless
+  endif
+  if s.designer_folders != blank
+    assign dk_folders = s.designer_folders | downcase | remove: ' ' | split: ','
+    assign dk_folder = routes.root_url | downcase
+    unless dk_folders contains dk_folder
+      assign dk_names = false
+    endunless
+  endif
+
+  # row prices in cents, "0" = none
+  assign dk_unit_list = ''
+  assign dk_designer_list = ''
+  assign dk_magyx_cents = 0
+  assign dk_designer_cents = 0
+  assign dk_priced = 0
+  for block in dk_scents
+    assign p = block.settings.product
+    assign dk_u = 0
+    for v in block.settings.price_product.variants
+      assign dk_vt = v.title | downcase | remove: ' '
+      if dk_vt contains '50ml'
+        assign dk_u = v.price
+        break
+      endif
+    endfor
+    assign dk_c = 0
+    if block.settings.designer_price != blank
+      if cart.currency.iso_code == shop.currency
+        assign dk_c = block.settings.designer_price | replace: ',', '.' | times: 100 | round
+      endif
+    elsif p.metafields.custom.original_retail_price != blank
+      assign dk_c = p.metafields.custom.original_retail_price.value | append: '' | plus: 0
+    endif
+    if dk_c > 0
+      assign dk_priced = dk_priced | plus: 1
+    endif
+    assign dk_magyx_cents = dk_magyx_cents | plus: dk_u
+    assign dk_designer_cents = dk_designer_cents | plus: dk_c
+    assign dk_unit_list = dk_unit_list | append: dk_u | append: ','
+    assign dk_designer_list = dk_designer_list | append: dk_c | append: ','
+  endfor
+  assign dk_unit_list = dk_unit_list | split: ','
+  assign dk_designer_list = dk_designer_list | split: ','
+  assign dk_designer_total = dk_designer_cents | money
+  assign dk_magyx_total = dk_magyx_cents | money
+
+  assign dk_rnum = shop.metafields.judgeme.all_reviews_rating.value | default: shop.metafields.judgeme.all_reviews_rating | plus: 0
+  assign dk_cnt = shop.metafields.judgeme.all_reviews_count.value | default: shop.metafields.judgeme.all_reviews_count | plus: 0
+  assign dk_r100 = dk_rnum | times: 100 | round
+  assign dk_rw = dk_r100 | divided_by: 100
+  assign dk_rd = dk_r100 | modulo: 100 | prepend: '0' | slice: -2, 2
+  assign dk_rd_last = dk_rd | slice: 1, 1
+  if dk_rd_last == '0'
+    assign dk_rd = dk_rd | slice: 0, 1
+  endif
+  assign dk_dec = ','
+  assign dk_sep = ' '
+  case request.locale.iso_code
+    when 'en'
+      assign dk_dec = '.'
+      assign dk_sep = ','
+    when 'de', 'nl', 'da', 'es', 'it', 'pt-PT'
+      assign dk_sep = '.'
+  endcase
+  assign dk_score = dk_rw | append: dk_dec | append: dk_rd
+  if dk_rd == '0'
+    assign dk_score = dk_rw | append: ''
+  endif
+  assign dk_count = dk_cnt | append: ''
+  if dk_cnt >= 1000
+    assign dk_th = dk_cnt | divided_by: 1000
+    assign dk_rest = dk_cnt | modulo: 1000 | prepend: '00' | slice: -3, 3
+    assign dk_count = dk_th | append: dk_sep | append: dk_rest
+  endif
+-%}
+{%- style -%}
+  {{ dk_font_body | font_face: font_display: 'swap' }}
+  {%- if dk_font_body_500 -%}{{ dk_font_body_500 | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if dk_font_body_600 -%}{{ dk_font_body_600 | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if dk_font_body_bold -%}{{ dk_font_body_bold | font_face: font_display: 'swap' }}{%- endif -%}
+  {{ dk_font_heading | font_face: font_display: 'swap' }}
+  {%- if dk_font_heading_900 -%}{{ dk_font_heading_900 | font_face: font_display: 'swap' }}{%- endif -%}
+  .dk {
+    --dk-head: {{ dk_font_heading.family }}, {{ dk_font_heading.fallback_families }};
+    --dk-body: {{ dk_font_body.family }}, {{ dk_font_body.fallback_families }};
+  }
+{%- endstyle -%}
+{{ 'magyx-discovery-kit.css' | asset_url | stylesheet_tag }}
+
+{%- capture dk_check -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>{%- endcapture -%}
+{%- capture dk_x -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 4.5l15 15M19.5 4.5l-15 15" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/></svg>{%- endcapture -%}
+{%- capture dk_rating -%}
+  {%- if dk_cnt > 0 and dk_rnum > 0 -%}
+    <div class="dk-rating"><span class="dk-rating__stars" aria-hidden="true">★★★★★</span><span>{{ s.rating_line | escape }}</span></div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- comment -%} the whole page is captured once so the placeholders are filled in one place, see the end {%- endcomment -%}
+{%- capture dk_page -%}
+<div class="dk">
+
+  <section class="dk-sec dk-hero">
+    <div class="dk-wrap">
+      <div class="dk-hero__visual">
+        <img src="{{ 'magyx-dk-kit-open.jpg' | asset_url }}" width="1600" height="1200" alt="{{ s.hero_img_alt | escape }}" fetchpriority="high">
+      </div>
+      <div class="dk-hero__copy">
+        {{ dk_rating }}
+        <h1>{{ s.hero_title | escape }}</h1>
+        <p class="dk-lead">{{ s.hero_lead_1 | escape }}<br>{{ s.hero_lead_2 | escape }}</p>
+        <p class="dk-giftline">{%- if s.offer_on -%}<strong>{{ s.hero_box_on_title | escape }}</strong><br>{{ s.hero_box_on_text | escape }}{%- else -%}<strong>{{ s.hero_box_off_title | escape }}</strong><br>{{ s.hero_box_off_text | escape }}{%- endif -%}</p>
+        <div class="dk-cta-row"><a class="dk-btn" href="#dk-buy">{{ s.button | escape }}</a></div>
+        <ul class="dk-trust">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg>{{ s.trust_1 | escape }}</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg>{{ s.trust_2 | escape }}</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l8-8"/></svg>{{ s.trust_3 | escape }}</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>{{ s.trust_4 | escape }}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="dk-sec mp mp--cream2">
+    <div class="dk-wrap dk-center">
+      <h2>{{ s.reviews_title | escape }}</h2>
+      {%- if s.reviews_sub != blank -%}<p class="mp-sub">{{ s.reviews_sub | escape }}</p>{%- endif -%}
+      <div class="mp-testi" data-dk-testi>
+        <button class="mp-testi__btn mp-testi__btn--prev" type="button" data-dir="-1" aria-label="{{ s.review_prev | escape }}">&#8249;</button>
+        <div class="mp-testi__track" tabindex="0">
+          {%- for block in dk_reviews -%}
+            <figure class="mp-review" {{ block.shopify_attributes }}><span class="mp-review__label">{{ block.settings.label | default: s.review_label | escape }}</span><span class="mp-stars" role="img" aria-label="{{ s.stars_label | escape }}">★★★★★</span><blockquote>{{ block.settings.text | escape }}</blockquote><figcaption class="mp-review__who"><div class="mp-review__name">{{ block.settings.name | escape }}</div><div class="mp-review__ver">{{ s.review_source | escape }}</div>{%- if block.settings.note != blank -%}<div class="mp-review__note">{{ block.settings.note | escape }}</div>{%- endif -%}</figcaption></figure>
+          {%- endfor -%}
+        </div>
+        <button class="mp-testi__btn mp-testi__btn--next" type="button" data-dir="1" aria-label="{{ s.review_next | escape }}">&#8250;</button>
+        <div class="mp-testi__dots" data-goto="{{ s.review_dot | escape }}"></div>
+      </div>
+      {{ dk_rating }}
+      <div class="mp-cta"><a class="mp-btn" href="#dk-buy">{{ s.button | escape }} <span class="mp-btn__arrow" aria-hidden="true">&rarr;</span></a></div>
+    </div>
+  </section>
+
+  <section class="dk-sec mp">
+    <div class="dk-wrap dk-center">
+      <h2>{{ s.labels_title | escape }}</h2>
+      <div class="mp-problem__grid">
+        <div class="mp-problem__visual"><img src="{{ 'magyx-dk-boutique.jpg' | asset_url }}" alt="{{ s.labels_img_alt | escape }}" width="861" height="861" loading="lazy"></div>
+        <ul class="mp-xcard">
+          <li>{{ dk_x }}<div><h3>{{ s.labels_1_title | escape }}</h3><p>{{ s.labels_1_text | escape }}</p></div></li>
+          <li>{{ dk_x }}<div><h3>{{ s.labels_2_title | escape }}</h3><p>{{ s.labels_2_text | escape }}</p></div></li>
+          <li>{{ dk_x }}<div><h3>{{ s.labels_3_title | escape }}</h3><p>{{ s.labels_3_text | escape }}</p></div></li>
+        </ul>
+      </div>
+      <div class="mp-cta"><a class="mp-btn" href="#dk-buy">{{ s.button | escape }} <span class="mp-btn__arrow" aria-hidden="true">&rarr;</span></a></div>
+    </div>
+  </section>
+
+  <section class="dk-sec mp mp--cream">
+    <div class="dk-wrap dk-center">
+      <h2>{{ s.pay_title | escape }}</h2>
+      <p class="mp-sub">{{ s.pay_sub | escape }}</p>
+      <div class="mp-story__grid">
+        <div class="mp-problem__visual"><img src="{{ 'magyx-dk-bottles.jpg' | asset_url }}" alt="{{ s.pay_img_alt | escape }}" width="615" height="1092" loading="lazy"></div>
+        <ul class="mp-pillars">
+          <li><span class="mp-pillars__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><div class="mp-pillars__txt"><h3>{{ s.pay_1_title | escape }}</h3><p>{{ s.pay_1_text | escape }}</p></div></li>
+          <li><span class="mp-pillars__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 4c-8.5 0-14 4.5-14 12 0 1.6.3 3 .9 4.2C9.4 14.3 13.6 9.8 20 4z"/><path d="M6.9 20.2c2.8-4.9 6.4-8.6 11.1-11.4"/></svg></span><div class="mp-pillars__txt"><h3>{{ s.pay_2_title | escape }}</h3><p>{{ s.pay_2_text | escape }}</p></div></li>
+          <li><span class="mp-pillars__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><div class="mp-pillars__txt"><h3>{{ s.pay_3_title | escape }}</h3><p>{{ s.pay_3_text | escape }}</p></div></li>
+        </ul>
+      </div>
+      <div class="mp-cta"><a class="mp-btn" href="#dk-buy">{{ s.button | escape }} <span class="mp-btn__arrow" aria-hidden="true">&rarr;</span></a></div>
+    </div>
+  </section>
+
+  <section class="dk-sec dk-kit" id="dk-kit">
+    <div class="dk-wrap">
+      <div class="dk-center dk-narrow">
+        <h2>{{ s.kit_title | escape }}</h2>
+        <p class="dk-muted">{%- if dk_priced > 0 -%}<strong>{{ s.kit_pay | escape }}</strong><br>{%- endif -%}{{ s.kit_pay_sub | escape }}</p>
+      </div>
+      <div class="dk-prices">
+        <div class="dk-center dk-narrow">
+          <h3 class="dk-prices__title">{{ s.prices_title | escape }}</h3>
+          <p class="dk-muted">{%- if dk_priced > 0 -%}{{ s.prices_text | escape }}{%- else -%}{{ s.prices_text_no_designer | escape }}{%- endif -%}</p>
+        </div>
+        <div class="dk-table-scroll">
+          <table class="dk-table">
+            <thead><tr><th>{{ s.table_head | escape }}</th></tr></thead>
+            <tbody>
+              {%- for block in dk_scents -%}
+                {%- liquid
+                  assign b = block.settings
+                  assign p = b.product
+                  assign dk_unit = dk_unit_list[forloop.index0] | plus: 0
+                  assign dk_dcents = dk_designer_list[forloop.index0] | plus: 0
+                  assign dk_designer = ''
+                  if dk_names
+                    assign dk_designer = b.designer | strip
+                    if dk_designer == blank and p != blank
+                      capture dk_designer
+                        render 'pm-designer-short', product: p
+                      endcapture
+                      assign dk_designer = dk_designer | strip
+                    endif
+                  endif
+                  assign dk_inspired = s.inspired_by | replace: '{designer}', dk_designer
+                  assign dk_dlabel = s.designer_price | replace: '{size}', b.designer_size
+                  if b.designer_size == blank
+                    assign dk_dlabel = s.designer_price | remove: ' ({size})'
+                  endif
+                  assign dk_dprice = ''
+                  if dk_dcents > 0
+                    assign dk_dprice = dk_dcents | money
+                  endif
+                  assign dk_top = p.metafields.custom.top_notes.value.heading | default: b.top
+                  assign dk_mid = p.metafields.custom.middle_notes.value.heading | default: b.middle
+                  assign dk_base = p.metafields.custom.base_notes.value.heading | default: b.base
+                -%}
+                <tr {{ block.shopify_attributes }}><td>
+                  <div class="dk-scent">
+                    {%- if p.featured_image -%}
+                      {{ p.featured_image | image_url: width: 160 | image_tag: width: 56, height: 56, loading: 'lazy', alt: '' }}
+                    {%- elsif b.image -%}
+                      {{ b.image | image_url: width: 160 | image_tag: width: 56, height: 56, loading: 'lazy', alt: '' }}
+                    {%- else -%}
+                      <img src="{{ 'magyx-dk-vial.jpg' | asset_url }}" width="56" height="56" loading="lazy" alt="">
+                    {%- endif -%}
+                    <div class="dk-scent__body">
+                      <div class="dk-scent__name">
+                        {%- if b.gender == 'her' -%}<em class="dk-badge dk-badge--her">{{ s.badge_her | escape }}</em>{%- else -%}<em class="dk-badge dk-badge--him">{{ s.badge_him | escape }}</em>{%- endif -%}
+                        <strong>{{ b.name | escape }}</strong>{%- if dk_unit > 0 -%}<b class="dk-scent__p">{{ dk_unit | money }}</b>{%- endif -%}
+                      </div>
+                      {%- if dk_designer != blank or dk_dprice != blank -%}
+                        <div class="dk-scent__insp">
+                          {%- if dk_designer != blank -%}<span>{{ dk_inspired | escape }}</span>{%- endif -%}
+                          {%- if dk_dprice != blank -%}<span class="dk-scent__des">{{ dk_dlabel | escape }} <span class="dk-scent__p dk-scent__p--d">{{ dk_dprice }}</span></span>{%- endif -%}
+                        </div>
+                      {%- endif -%}
+                      {%- if dk_top != blank or dk_mid != blank or dk_base != blank -%}
+                        <details class="dk-notes"><summary>{{ s.notes | escape }}</summary><dl>
+                          {%- if dk_top != blank -%}<dt>{{ s.top | escape }}</dt><dd>{{ dk_top | escape }}</dd>{%- endif -%}
+                          {%- if dk_mid != blank -%}<dt>{{ s.middle | escape }}</dt><dd>{{ dk_mid | escape }}</dd>{%- endif -%}
+                          {%- if dk_base != blank -%}<dt>{{ s.base | escape }}</dt><dd>{{ dk_base | escape }}</dd>{%- endif -%}
+                        </dl></details>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                </td></tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+        <p class="dk-footnote">{%- if dk_priced == dk_scents.size -%}{{ s.total_designer | escape }}<br>{%- elsif dk_priced > 0 -%}{{ s.total_designer_partial | escape }}<br>{%- endif -%}{{ s.total_kit | escape }}</p>
+        {%- if s.prices_note != blank and dk_priced > 0 -%}<p class="dk-footnote dk-footnote--note">{{ s.prices_note | escape }}</p>{%- endif -%}
+      </div>
+
+      <div class="dk-buybox" id="dk-buy">
+        <img class="dk-buybox__img" src="{{ 'magyx-dk-kit-closed.jpg' | asset_url }}" width="1344" height="600" alt="{{ s.buy_img_alt | escape }}" loading="lazy">
+        <div class="dk-buybox__body">
+          <ul class="dk-points">
+            <li>{{ dk_check }}{{ s.buy_1 | escape }}</li>
+            <li>{{ dk_check }}{{ s.buy_2 | escape }}</li>
+            <li>{{ dk_check }}{{ s.buy_3 | escape }}</li>
+          </ul>
+          <ul class="dk-sums">
+            {%- if dk_priced > 0 -%}<li>{{ s.sum_1 | escape }}</li>{%- endif -%}
+            {%- if dk_magyx_cents > 0 -%}<li>{{ s.sum_2 | escape }}</li>{%- endif -%}
+            <li class="dk-sums__pay">{%- if s.offer_on -%}{{ s.sum_pay_on | escape }}{%- else -%}{{ s.sum_pay_off | escape }}{%- endif -%}</li>
+          </ul>
+          {%- if dk_kit_product != blank -%}
+            <product-form class="product-form dk-form" data-section-id="{{ section.id }}">
+              {%- form 'product', dk_kit_product, id: 'dk-buy-form', class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                <input type="hidden" name="id" value="{{ dk_kit_v.id }}">
+                <button type="submit" name="add" class="dk-btn dk-btn--full" {% unless dk_kit_v.available %}disabled="disabled"{% endunless %}>
+                  <span>{%- if dk_kit_v.available -%}{{ s.button | escape }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}</span>
+                  {%- render 'loading-spinner' -%}
+                </button>
+                <div class="product-form__error-message-wrapper dk-error" role="alert" hidden>
+                  <span class="product-form__error-message"></span>
+                </div>
+              {%- endform -%}
+            </product-form>
+          {%- endif -%}
+          <div class="dk-pdp-trust">
+            {% render 'fmx-payment-icons' %}
+            {% render 'fmx-shipping-badges', product: dk_kit_product, delivery_text: s.badge_delivery, guarantee_text: s.badge_guarantee %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dk-sec dk-faq">
+    <div class="dk-wrap">
+      <h2 class="dk-center">{{ s.faq_title | escape }}</h2>
+      {%- assign dk_open = 'open' -%}
+      {%- for block in dk_questions -%}
+        {%- if block.settings.show == 'always' or block.settings.show == dk_show -%}
+          <details {{ dk_open }} {{ block.shopify_attributes }}><summary>{{ block.settings.question | escape }}</summary><p>{{ block.settings.answer | escape }}</p></details>
+          {%- assign dk_open = '' -%}
+        {%- endif -%}
+      {%- endfor -%}
+      <div class="dk-cta-row dk-center"><a class="dk-btn" href="#dk-buy">{{ s.button | escape }}</a></div>
+    </div>
+  </section>
+
+  <section class="dk-sec dk-how">
+    <div class="dk-wrap dk-center">
+      <h2>{{ s.steps_title | escape }}</h2>
+      <p class="dk-muted">{{ s.steps_sub | escape }}</p>
+      <ol class="dk-steps">
+        {%- for block in dk_steps -%}
+          {%- if block.settings.show == 'always' or block.settings.show == dk_show -%}
+            <li {{ block.shopify_attributes }}><strong>{{ block.settings.title | escape }}</strong>{{ block.settings.text | escape }}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+    </div>
+  </section>
+
+  <section class="dk-sec dk-quality">
+    <div class="dk-wrap dk-center">
+      <h2>{{ s.close_title | escape }}</h2>
+      <p class="dk-muted">{{ s.close_text_1 | escape }}</p>
+      <p class="dk-muted">{{ s.close_text_2 | escape }}</p>
+      <div class="dk-cta-row"><a class="dk-btn" href="#dk-buy">{{ s.button | escape }}</a></div>
+    </div>
+  </section>
+</div>
+{%- endcapture -%}
+{%- liquid
+  assign dk_page = dk_page | replace: '{kit}', dk_kit | replace: '{designer_total}', dk_designer_total | replace: '{magyx_total}', dk_magyx_total
+  assign dk_page = dk_page | replace: '{n}', dk_priced | replace: '{min}', s.offer_min | replace: '{score}', dk_score | replace: '{count}', dk_count
+-%}
+{{ dk_page }}
+
+<script>
+  // reviews carousel: arrows (900px+) scroll one card, dots follow the scroll
+  document.querySelectorAll('[data-dk-testi]').forEach(function (c) {
+    var track = c.querySelector('.mp-testi__track');
+    var cards = track.querySelectorAll('.mp-review');
+    var dotsBox = c.querySelector('.mp-testi__dots');
+    var label = dotsBox.getAttribute('data-goto');
+    var dots = [];
+    if (!cards.length) return;
+    function step() { return cards[0].offsetWidth + 16; }
+    function pages() { return Math.max(1, Math.round((track.scrollWidth - track.clientWidth) / step()) + 1); }
+    function update() {
+      var i = Math.round(track.scrollLeft / step());
+      dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); });
+    }
+    function build() {
+      dotsBox.innerHTML = ''; dots = [];
+      for (var i = 0; i < pages(); i++) {
+        var d = document.createElement('button');
+        d.type = 'button'; d.setAttribute('aria-label', label + ' ' + (i + 1));
+        (function (i) { d.addEventListener('click', function () { track.scrollTo({ left: i * step(), behavior: 'smooth' }); }); })(i);
+        dotsBox.appendChild(d); dots.push(d);
+      }
+      dotsBox.hidden = dots.length < 2;
+      update();
+    }
+    c.querySelectorAll('.mp-testi__btn').forEach(function (b) {
+      b.addEventListener('click', function () { track.scrollBy({ left: step() * Number(b.dataset.dir), behavior: 'smooth' }); });
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', build);
+    build();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "MagyX Discovery Kit",
+  "tag": "div",
+  "class": "section-magyx-discovery-kit",
+  "settings": [
+    {
+      "type": "product",
+      "id": "kit_product",
+      "label": "Kit product (add to cart)"
+    },
+    {
+      "type": "font_picker",
+      "id": "font_body",
+      "label": "Body font",
+      "default": "figtree_n4"
+    },
+    {
+      "type": "font_picker",
+      "id": "font_heading",
+      "label": "Heading font",
+      "default": "figtree_n8"
+    },
+    {
+      "type": "header",
+      "content": "Price back offer"
+    },
+    {
+      "type": "checkbox",
+      "id": "offer_on",
+      "label": "Offer is on",
+      "default": false,
+      "info": "Off: the page says nothing about a discount code. Needs a real, approved discount before it is switched on."
+    },
+    {
+      "type": "text",
+      "id": "offer_min",
+      "label": "Minimum next order, as shown for {min}"
+    },
+    {
+      "type": "header",
+      "content": "Designer names"
+    },
+    {
+      "type": "text",
+      "id": "designer_languages",
+      "label": "Show designer names only in these languages",
+      "info": "Language codes with commas, for example en, fr. Empty = every language. Elsewhere the row shows the \"Designer price\" text."
+    },
+    {
+      "type": "text",
+      "id": "designer_folders",
+      "label": "Show designer names only in these store folders",
+      "info": "Folders with commas, / is the main one, for example /, /pl-ie. Empty = every folder. Needed when one language is served in several countries."
+    },
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "rating_line",
+      "label": "Rating line",
+      "info": "{score} and {count} are filled in live"
+    },
+    {
+      "type": "text",
+      "id": "hero_img_alt",
+      "label": "Hero img alt"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero title"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_lead_1",
+      "label": "Hero lead 1"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_lead_2",
+      "label": "Hero lead 2"
+    },
+    {
+      "type": "text",
+      "id": "hero_box_off_title",
+      "label": "Hero box (offer off) title"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_box_off_text",
+      "label": "Hero box (offer off) text"
+    },
+    {
+      "type": "text",
+      "id": "hero_box_on_title",
+      "label": "Hero box (offer on) title"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_box_on_text",
+      "label": "Hero box (offer on) text"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button"
+    },
+    {
+      "type": "text",
+      "id": "trust_1",
+      "label": "Trust 1"
+    },
+    {
+      "type": "text",
+      "id": "trust_2",
+      "label": "Trust 2"
+    },
+    {
+      "type": "text",
+      "id": "trust_3",
+      "label": "Trust 3"
+    },
+    {
+      "type": "text",
+      "id": "trust_4",
+      "label": "Trust 4"
+    },
+    {
+      "type": "header",
+      "content": "Reviews"
+    },
+    {
+      "type": "text",
+      "id": "reviews_title",
+      "label": "Reviews title"
+    },
+    {
+      "type": "text",
+      "id": "reviews_sub",
+      "label": "Reviews sub"
+    },
+    {
+      "type": "text",
+      "id": "review_source",
+      "label": "Review source"
+    },
+    {
+      "type": "text",
+      "id": "review_label",
+      "label": "Review label"
+    },
+    {
+      "type": "text",
+      "id": "review_prev",
+      "label": "Review prev"
+    },
+    {
+      "type": "text",
+      "id": "review_next",
+      "label": "Review next"
+    },
+    {
+      "type": "text",
+      "id": "review_dot",
+      "label": "Review dot"
+    },
+    {
+      "type": "text",
+      "id": "stars_label",
+      "label": "Stars label"
+    },
+    {
+      "type": "header",
+      "content": "What labels do not say"
+    },
+    {
+      "type": "text",
+      "id": "labels_title",
+      "label": "Labels title"
+    },
+    {
+      "type": "text",
+      "id": "labels_img_alt",
+      "label": "Labels img alt"
+    },
+    {
+      "type": "text",
+      "id": "labels_1_title",
+      "label": "Labels 1 title"
+    },
+    {
+      "type": "textarea",
+      "id": "labels_1_text",
+      "label": "Labels 1 text"
+    },
+    {
+      "type": "text",
+      "id": "labels_2_title",
+      "label": "Labels 2 title"
+    },
+    {
+      "type": "textarea",
+      "id": "labels_2_text",
+      "label": "Labels 2 text"
+    },
+    {
+      "type": "text",
+      "id": "labels_3_title",
+      "label": "Labels 3 title"
+    },
+    {
+      "type": "textarea",
+      "id": "labels_3_text",
+      "label": "Labels 3 text"
+    },
+    {
+      "type": "header",
+      "content": "What you pay for"
+    },
+    {
+      "type": "text",
+      "id": "pay_title",
+      "label": "Pay title"
+    },
+    {
+      "type": "text",
+      "id": "pay_sub",
+      "label": "Pay sub"
+    },
+    {
+      "type": "text",
+      "id": "pay_img_alt",
+      "label": "Pay img alt"
+    },
+    {
+      "type": "text",
+      "id": "pay_1_title",
+      "label": "Pay 1 title"
+    },
+    {
+      "type": "textarea",
+      "id": "pay_1_text",
+      "label": "Pay 1 text"
+    },
+    {
+      "type": "text",
+      "id": "pay_2_title",
+      "label": "Pay 2 title"
+    },
+    {
+      "type": "textarea",
+      "id": "pay_2_text",
+      "label": "Pay 2 text"
+    },
+    {
+      "type": "text",
+      "id": "pay_3_title",
+      "label": "Pay 3 title"
+    },
+    {
+      "type": "textarea",
+      "id": "pay_3_text",
+      "label": "Pay 3 text"
+    },
+    {
+      "type": "header",
+      "content": "Kit and table"
+    },
+    {
+      "type": "text",
+      "id": "kit_title",
+      "label": "Kit title"
+    },
+    {
+      "type": "text",
+      "id": "kit_pay",
+      "label": "Kit pay"
+    },
+    {
+      "type": "text",
+      "id": "kit_pay_sub",
+      "label": "Kit pay sub"
+    },
+    {
+      "type": "text",
+      "id": "prices_title",
+      "label": "Prices title"
+    },
+    {
+      "type": "textarea",
+      "id": "prices_text",
+      "label": "Prices text"
+    },
+    {
+      "type": "text",
+      "id": "prices_text_no_designer",
+      "label": "Prices text no designer",
+      "info": "Shown instead of \"Prices text\" when no row has a designer price"
+    },
+    {
+      "type": "text",
+      "id": "table_head",
+      "label": "Table head"
+    },
+    {
+      "type": "text",
+      "id": "badge_her",
+      "label": "Badge her"
+    },
+    {
+      "type": "text",
+      "id": "badge_him",
+      "label": "Badge him"
+    },
+    {
+      "type": "text",
+      "id": "inspired_by",
+      "label": "Inspired by",
+      "info": "{designer} is filled in per row"
+    },
+    {
+      "type": "text",
+      "id": "designer_price",
+      "label": "Designer price"
+    },
+    {
+      "type": "text",
+      "id": "notes",
+      "label": "Notes"
+    },
+    {
+      "type": "text",
+      "id": "top",
+      "label": "Top"
+    },
+    {
+      "type": "text",
+      "id": "middle",
+      "label": "Middle"
+    },
+    {
+      "type": "text",
+      "id": "base",
+      "label": "Base"
+    },
+    {
+      "type": "textarea",
+      "id": "prices_note",
+      "label": "Prices note"
+    },
+    {
+      "type": "text",
+      "id": "total_designer",
+      "label": "Total designer",
+      "info": "Used when every scent has a designer price"
+    },
+    {
+      "type": "text",
+      "id": "total_designer_partial",
+      "label": "Total designer partial",
+      "info": "Used when some have none. {n} = scents with a price"
+    },
+    {
+      "type": "text",
+      "id": "total_kit",
+      "label": "Total kit"
+    },
+    {
+      "type": "header",
+      "content": "Buy box"
+    },
+    {
+      "type": "text",
+      "id": "buy_img_alt",
+      "label": "Buy img alt"
+    },
+    {
+      "type": "text",
+      "id": "buy_1",
+      "label": "Buy 1"
+    },
+    {
+      "type": "text",
+      "id": "buy_2",
+      "label": "Buy 2"
+    },
+    {
+      "type": "text",
+      "id": "buy_3",
+      "label": "Buy 3"
+    },
+    {
+      "type": "text",
+      "id": "sum_1",
+      "label": "Sum 1"
+    },
+    {
+      "type": "text",
+      "id": "sum_2",
+      "label": "Sum 2"
+    },
+    {
+      "type": "text",
+      "id": "sum_pay_off",
+      "label": "Sum pay (offer off)"
+    },
+    {
+      "type": "text",
+      "id": "sum_pay_on",
+      "label": "Sum pay (offer on)"
+    },
+    {
+      "type": "text",
+      "id": "badge_delivery",
+      "label": "Delivery badge text",
+      "info": "Empty = the store's own text"
+    },
+    {
+      "type": "text",
+      "id": "badge_guarantee",
+      "label": "Guarantee badge text",
+      "info": "Empty = the store's own text"
+    },
+    {
+      "type": "header",
+      "content": "Questions, steps, closing"
+    },
+    {
+      "type": "text",
+      "id": "faq_title",
+      "label": "Faq title"
+    },
+    {
+      "type": "text",
+      "id": "steps_title",
+      "label": "Steps title"
+    },
+    {
+      "type": "text",
+      "id": "steps_sub",
+      "label": "Steps sub"
+    },
+    {
+      "type": "text",
+      "id": "close_title",
+      "label": "Close title"
+    },
+    {
+      "type": "textarea",
+      "id": "close_text_1",
+      "label": "Close text 1"
+    },
+    {
+      "type": "textarea",
+      "id": "close_text_2",
+      "label": "Close text 2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text, with quotation marks"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Small line on top",
+          "info": "For example the scent number. Empty = the \"Review label\" setting."
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Note under the source",
+          "info": "For example that the review is translated and where it comes from."
+        }
+      ]
+    },
+    {
+      "type": "scent",
+      "name": "Scent",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product",
+          "info": "Leave empty when the scent is not on sale, then the typed fields are used."
+        },
+        {
+          "type": "product",
+          "id": "price_product",
+          "label": "Product for the MagyX price",
+          "info": "Only its 50 ml price is used. Empty = no MagyX price in this row."
+        },
+        {
+          "type": "select",
+          "id": "gender",
+          "label": "Label",
+          "options": [
+            {
+              "value": "her",
+              "label": "For her"
+            },
+            {
+              "value": "him",
+              "label": "For him"
+            }
+          ],
+          "default": "her"
+        },
+        {
+          "type": "text",
+          "id": "designer",
+          "label": "Designer perfume"
+        },
+        {
+          "type": "text",
+          "id": "designer_price",
+          "label": "Designer price",
+          "info": "Amount in the shop currency, for example 269.99. Wins over the product's own designer price."
+        },
+        {
+          "type": "text",
+          "id": "designer_size",
+          "label": "Designer bottle size",
+          "info": "For example 50 ml, shown for {size}"
+        },
+        {
+          "type": "header",
+          "content": "Only without a product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Picture",
+          "info": "Empty = a photo of the vial"
+        },
+        {
+          "type": "text",
+          "id": "top",
+          "label": "Top notes"
+        },
+        {
+          "type": "text",
+          "id": "middle",
+          "label": "Heart notes"
+        },
+        {
+          "type": "text",
+          "id": "base",
+          "label": "Base notes"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer"
+        },
+        {
+          "type": "select",
+          "id": "show",
+          "label": "Show",
+          "options": [
+            {
+              "value": "always",
+              "label": "Always"
+            },
+            {
+              "value": "offer_on",
+              "label": "Only when the offer is on"
+            },
+            {
+              "value": "offer_off",
+              "label": "Only when the offer is off"
+            }
+          ],
+          "default": "always"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "select",
+          "id": "show",
+          "label": "Show",
+          "options": [
+            {
+              "value": "always",
+              "label": "Always"
+            },
+            {
+              "value": "offer_on",
+              "label": "Only when the offer is on"
+            },
+            {
+              "value": "offer_off",
+              "label": "Only when the offer is off"
+            }
+          ],
+          "default": "always"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

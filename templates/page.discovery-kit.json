@@ -1,0 +1,448 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "magyx-discovery-kit",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "text": "„Super jestem bardzo zadowolona zapach jest bardzo trwały ❣️✨”",
+            "name": "Angelika",
+            "label": "Opinia o sklepie"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "text": "„Super polecam”",
+            "name": "Anonimowy",
+            "label": "Zapach nr 474"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "text": "„Mega polecam”",
+            "name": "Anonimowy",
+            "label": "Opinia o sklepie"
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "text": "„Super”",
+            "name": "Natalia",
+            "label": "Zapach nr 466"
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "text": "„Bardzo ładny zapach, superszybka dostawa, bardzo dobra obsługa”",
+            "name": "Annett",
+            "label": "Zapach nr 437",
+            "note": "Przetłumaczone z niemieckiego. Opinia ze sklepu magicperfume.co"
+          }
+        },
+        "review_6": {
+          "type": "review",
+          "settings": {
+            "text": "„To mój nowy ulubiony zapach. Pachnie niebiańsko”",
+            "name": "Isabell",
+            "label": "Zapach nr 469",
+            "note": "Przetłumaczone z niemieckiego. Opinia ze sklepu magicperfume.co"
+          }
+        },
+        "review_7": {
+          "type": "review",
+          "settings": {
+            "text": "„Bardzo przyjemny zapach, perfumy na co dzień”",
+            "name": "Mike",
+            "label": "Zapach nr 366",
+            "note": "Przetłumaczone z niemieckiego. Opinia ze sklepu magicperfume.co"
+          }
+        },
+        "review_8": {
+          "type": "review",
+          "settings": {
+            "text": "„Orzeźwiający! Raczej cierpki niż słodkawy. Dokładnie w moim guście!”",
+            "name": "Harald",
+            "label": "Zapach nr 288",
+            "note": "Przetłumaczone z niemieckiego. Opinia ze sklepu magicperfume.co"
+          }
+        },
+        "scent_437": {
+          "type": "scent",
+          "settings": {
+            "name": "Kwiat-Ambra - Nr 437",
+            "gender": "her",
+            "designer": "Paradoxe",
+            "designer_price": "493.90",
+            "designer_size": "50 ml",
+            "price_product": "pachnie-jak-paradoxe-intense-30-edp-nr-437",
+            "product": "white-florals-amber-50-ml-1-7-fl-oz"
+          }
+        },
+        "scent_469": {
+          "type": "scent",
+          "settings": {
+            "name": "Różowa Fatamorgana - Nr 469",
+            "gender": "her",
+            "designer": "Donna Born in Roma",
+            "designer_price": "344.40",
+            "designer_size": "50 ml",
+            "price_product": "rozowa-fatamorgana-nr-469w",
+            "product": "pink-mirage"
+          }
+        },
+        "scent_034": {
+          "type": "scent",
+          "settings": {
+            "name": "Kwiat-Lawenda - Nr 034",
+            "gender": "her",
+            "designer": "Libre",
+            "designer_price": "399.00",
+            "designer_size": "50 ml",
+            "price_product": "kwiat-lawenda-nr-034w",
+            "product": "white-florals-lavender-50-ml-1-7-fl-oz"
+          }
+        },
+        "scent_132": {
+          "type": "scent",
+          "settings": {
+            "name": "Jagody-Wanilia - Nr 132",
+            "gender": "her",
+            "designer": "Black Opium",
+            "designer_price": "437.44",
+            "designer_size": "50 ml",
+            "price_product": "pachnie-jak-black-opium-intense-30-edp-nr-132",
+            "product": "beeren-vanille-132"
+          }
+        },
+        "scent_388": {
+          "type": "scent",
+          "settings": {
+            "name": "Karmel-Tonka - Nr 388",
+            "gender": "him",
+            "designer": "Scandal Pour Homme",
+            "designer_price": "289.00",
+            "designer_size": "50 ml",
+            "top": "Mandarynka · Szałwia muszkatołowa",
+            "middle": "Karmel · Tonka",
+            "base": "Wetyweria"
+          }
+        },
+        "scent_275": {
+          "type": "scent",
+          "settings": {
+            "name": "Cynamon-Skóra - Nr 275",
+            "gender": "him",
+            "designer": "1 Million",
+            "designer_price": "445.00",
+            "designer_size": "50 ml",
+            "price_product": "pachnie-jak-one-million-intense-30-edp-nr-275",
+            "product": "cinnamon-leather-amber"
+          }
+        },
+        "scent_366": {
+          "type": "scent",
+          "settings": {
+            "name": "Korzenne Drewno - Nr 366",
+            "gender": "him",
+            "designer": "Sauvage Elixir",
+            "designer_price": "615.00",
+            "designer_size": "60 ml",
+            "price_product": "pachnie-jak-sauvage-elixir-intense-30-edp-nr-366",
+            "product": "gewurzholz"
+          }
+        },
+        "scent_247": {
+          "type": "scent",
+          "settings": {
+            "name": "Lawenda-Mięta - Nr 247",
+            "gender": "him",
+            "designer": "Le Male",
+            "designer_price": "285.00",
+            "designer_size": "75 ml",
+            "price_product": "pachnie-jak-le-male-intense-30-edp-nr-247",
+            "product": "lavendel-minze-247"
+          }
+        },
+        "scent_228": {
+          "type": "scent",
+          "settings": {
+            "name": "Morski Grejpfrut - Nr 228",
+            "gender": "him",
+            "designer": "Invictus",
+            "designer_price": "356.00",
+            "designer_size": "50 ml",
+            "price_product": "pachnie-jak-invictus-intense-30-edp-nr-228",
+            "product": "alpha-attraction"
+          }
+        },
+        "scent_288": {
+          "type": "scent",
+          "settings": {
+            "name": "Ananas-Dym-Wanilia - Nr 288",
+            "gender": "him",
+            "designer": "Aventus",
+            "designer_price": "1015.00",
+            "designer_size": "50 ml",
+            "price_product": "pachnie-jak-adventus-for-him-intense-30-edp-nr-288",
+            "product": "ananas-rauch-vanille-288"
+          }
+        },
+        "faq_1": {
+          "type": "question",
+          "settings": {
+            "question": "Co dostanę w zestawie?",
+            "answer": "10 zapachów MagyX w fiolkach po 3 ml. Każdy jest inspirowany znanymi markowymi perfumami, a nuty wszystkich znajdziesz w tabeli powyżej.",
+            "show": "always"
+          }
+        },
+        "faq_2_on": {
+          "type": "question",
+          "settings": {
+            "question": "Jak działa kod rabatowy?",
+            "answer": "Kod znajdziesz w potwierdzeniu zamówienia. Jest wart tyle, co cały zestaw, czyli {kit}, i obniża wartość całego kolejnego zamówienia, a nie jednego flakonu. Działa przez 30 dni przy zakupach od {min}. Każdy klient może go użyć jeden raz.",
+            "show": "offer_on"
+          }
+        },
+        "faq_2_off": {
+          "type": "question",
+          "settings": {
+            "question": "Czy zestaw jest dla niej, czy dla niego?",
+            "answer": "Sprawdzi się u obojga. W pudełku są 4 zapachy damskie i 6 męskich, a w tabeli każdy ma oznaczenie „Dla niej” albo „Dla niego”. Możecie testować go razem.",
+            "show": "offer_off"
+          }
+        },
+        "faq_3": {
+          "type": "question",
+          "settings": {
+            "question": "Czy to te same perfumy co markowe oryginały?",
+            "answer": "Nie. Każde perfumy MagyX to osobna kompozycja, inspirowana konkretnym zapachem i oparta na tych samych olejkach z Grasse. Podobieństwo zapachu to 95%.",
+            "show": "always"
+          }
+        },
+        "faq_4": {
+          "type": "question",
+          "settings": {
+            "question": "Jak długo się utrzymują?",
+            "answer": "12+ godzin. To 30% Eau de Parfum, a woda toaletowa (EDT) zawiera znacznie mniej olejków zapachowych.",
+            "show": "always"
+          }
+        },
+        "faq_5": {
+          "type": "question",
+          "settings": {
+            "question": "Czy pierwsze psiknięcie pachnie intensywnie?",
+            "answer": "Tak, jak większość perfum o wysokim stężeniu. Po kilku minutach na skórze do głosu dochodzą nuty serca, a później nuty bazy. Cały zapach trzyma się 12+ godzin.",
+            "show": "always"
+          }
+        },
+        "faq_6": {
+          "type": "question",
+          "settings": {
+            "question": "A jeśli żaden zapach mi się nie spodoba?",
+            "answer": "Masz 60-dniową gwarancję zwrotu pieniędzy. Wypróbuj zestaw, a jeśli nic nie trafi w Twój gust, napisz do nas w ciągu 60 dni od dostawy i oddamy Ci pieniądze. Każdy klient może skorzystać z gwarancji jeden raz.",
+            "show": "always"
+          }
+        },
+        "faq_7": {
+          "type": "question",
+          "settings": {
+            "question": "Jak szybko wysyłacie zestaw?",
+            "answer": "W ciągu 1-3 dni roboczych. Koszt dostawy zobaczysz w kasie, a od 150 zł dostawa jest darmowa.",
+            "show": "always"
+          }
+        },
+        "faq_8": {
+          "type": "question",
+          "settings": {
+            "question": "Czy perfumy MagyX są wegańskie i nietestowane na zwierzętach?",
+            "answer": "Tak, jedno i drugie. Wszystkie powstają w UE.",
+            "show": "always"
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Zamów swój zestaw.",
+            "text": "10 zapachów w fiolkach po 3 ml przyjedzie prosto do Ciebie.",
+            "show": "always"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Psiknij na skórę, nie na papierek.",
+            "text": "Dopiero na Twojej skórze perfumy pokazują prawdziwy charakter.",
+            "show": "always"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Daj zapachowi się ułożyć.",
+            "text": "Otwarcie jest intensywne. Serce zapachu poczujesz po kilku minutach.",
+            "show": "always"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Każdemu ulubieńcowi daj cały dzień.",
+            "text": "Sprawdź, przy którym wieczorem wciąż wąchasz nadgarstek.",
+            "show": "always"
+          }
+        },
+        "step_5_on": {
+          "type": "step",
+          "settings": {
+            "title": "Użyj kodu rabatowego.",
+            "text": "Kod jest wart tyle, co cały zestaw, czyli {kit}, i działa przez 30 dni przy kolejnym zamówieniu od {min}. Wybierz ulubiony zapach w pełnym flakonie 30% Eau de Parfum, a {kit} odejmiemy od rachunku. Nr 388 (Karmel-Tonka) jest na razie dostępny tylko w zestawie.",
+            "show": "offer_on"
+          }
+        },
+        "step_5_off": {
+          "type": "step",
+          "settings": {
+            "title": "Zamów swój numer jeden.",
+            "text": "Zamów ulubiony zapach w pełnym flakonie 30% Eau de Parfum. Wiesz już, jak pachnie na Twojej skórze, więc nie kupujesz w ciemno. Nr 388 (Karmel-Tonka) jest na razie dostępny tylko w zestawie.",
+            "show": "offer_off"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5",
+        "review_6",
+        "review_7",
+        "review_8",
+        "scent_437",
+        "scent_469",
+        "scent_034",
+        "scent_132",
+        "scent_388",
+        "scent_275",
+        "scent_366",
+        "scent_247",
+        "scent_228",
+        "scent_288",
+        "faq_1",
+        "faq_2_on",
+        "faq_2_off",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7",
+        "faq_8",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5_on",
+        "step_5_off"
+      ],
+      "settings": {
+        "kit_product": "zestaw-probek-magyx",
+        "font_body": "plus_jakarta_sans_n4",
+        "font_heading": "plus_jakarta_sans_n8",
+        "offer_on": false,
+        "offer_min": "237 zł",
+        "designer_languages": "pl",
+        "designer_folders": "/",
+        "rating_line": "{score} na podstawie {count} opinii o sklepach MagyX",
+        "hero_img_alt": "MagyX Discovery Kit, otwarte pudełko z fiolkami próbek",
+        "hero_title": "Poczuj, dlaczego prawdziwe perfumy pachną lepiej",
+        "hero_lead_1": "Wypróbuj 10 zapachów MagyX inspirowanych znanymi markowymi perfumami. 30% Eau de Parfum i te same olejki z Grasse.",
+        "hero_lead_2": "95% podobieństwa zapachu. Produkcja w zakładach w UE, zgodnych z wymogami IFRA.",
+        "hero_box_off_title": "60-dniowa gwarancja zwrotu pieniędzy obejmuje też ten zestaw",
+        "hero_box_off_text": "Jeśli żaden zapach Cię nie przekona, napisz do nas w ciągu 60 dni od dostawy, a zwrócimy Ci pieniądze za zestaw. Każdy klient może to zrobić jeden raz.",
+        "hero_box_on_title": "Odzyskaj {kit} jako kod rabatowy na kolejne zamówienie od {min}",
+        "hero_box_on_text": "W potwierdzeniu zamówienia dostaniesz kod rabatowy o wartości całego zestawu, czyli {kit}. Masz 30 dni, żeby użyć go przy kolejnym zamówieniu.",
+        "button": "Zamów swój zestaw",
+        "trust_1": "30% EDP, trwałość 12+ godzin",
+        "trust_2": "Olejki z Grasse we Francji",
+        "trust_3": "Wegańskie i cruelty-free",
+        "trust_4": "Bez ftalanów i parabenów",
+        "reviews_title": "Co piszą zweryfikowani klienci",
+        "reviews_sub": "Wybrane opinie",
+        "review_source": "Opinia z Judge.me",
+        "review_label": "Judge.me",
+        "review_prev": "Poprzednia opinia",
+        "review_next": "Następna opinia",
+        "review_dot": "Przejdź do opinii",
+        "stars_label": "5 na 5 gwiazdek",
+        "labels_title": "Czego nie przeczytasz na większości etykiet perfum",
+        "labels_img_alt": "Jasna perfumeria ze szklaną ladą i podświetlonymi półkami z flakonami",
+        "labels_1_title": "Słowo „parfum” może oznaczać dziesiątki składników",
+        "labels_1_text": "Prawo pozwala wpisać całą kompozycję zapachową jako „parfum”. Osobno podaje się tylko wybrane alergeny, więc reszty nie poznasz.",
+        "labels_2_title": "Nie wiesz, ile olejku jest w środku",
+        "labels_2_text": "„Eau de Parfum” nie ma stężenia ustalonego prawem. Dwa flakony z tym samym napisem mogą mieć zupełnie różną ilość olejku.",
+        "labels_3_title": "„Clean” na etykiecie nie ma jednej definicji",
+        "labels_3_text": "Każda marka sama decyduje, co znaczy „clean”. Zamiast hasła szukaj konkretu: czego dokładnie w tych perfumach nie ma.",
+        "pay_title": "Za co naprawdę płacisz w MagyX",
+        "pay_sub": "Wszystkie konkrety znasz, zanim kupisz.",
+        "pay_img_alt": "Flakony perfum MagyX",
+        "pay_1_title": "30% Eau de Parfum w każdej z 10 fiolek.",
+        "pay_1_text": "Olejków jest tu znacznie więcej niż w wodzie toaletowej (EDT). Dlatego zapach z zestawu trzyma się 12+ godzin.",
+        "pay_2_title": "Bez ftalanów i bez parabenów.",
+        "pay_2_text": "Sam zapach premium.",
+        "pay_3_title": "Wyprodukowane w UE, zgodnie z wymogami IFRA.",
+        "pay_3_text": "Wegańskie i nietestowane na zwierzętach.",
+        "kit_title": "MagyX Discovery Kit",
+        "kit_pay": "Zapłać {kit}, a nie {designer_total} za pełne flakony",
+        "kit_pay_sub": "I znajdź swój ulubiony zapach bez ryzyka!",
+        "prices_title": "Najpierw porównaj zapach, potem rachunek",
+        "prices_text": "Nuty powiedzą Ci, czym pachnie każda próbka. Obok ceny MagyX zobaczysz, ile kosztują markowe perfumy, które były inspiracją.",
+        "prices_text_no_designer": "Nuty powiedzą Ci, czym pachnie każda próbka.",
+        "table_head": "W Twoim zestawie",
+        "badge_her": "Dla niej",
+        "badge_him": "Dla niego",
+        "inspired_by": "inspirowany zapachem {designer}",
+        "designer_price": "Markowe perfumy ({size})",
+        "notes": "Nuty zapachowe",
+        "top": "Nuty głowy:",
+        "middle": "Nuty serca:",
+        "base": "Nuty bazy:",
+        "prices_note": "Ceny markowych perfum dotyczą pełnych flakonów o podanej pojemności. Sprawdziliśmy je 24.12.2026 w polskiej perfumerii internetowej.",
+        "total_designer": "Suma: markowe perfumy, pełne flakony: {designer_total}",
+        "total_designer_partial": "Suma: markowe perfumy, pełne flakony ({n} z 10): {designer_total}",
+        "total_kit": "MagyX Discovery Kit: {kit}",
+        "buy_img_alt": "MagyX Discovery Kit, zamknięte pudełko",
+        "buy_1": "10 fiolek po 3 ml, 30% EDP, trwałość 12+ godzin",
+        "buy_2": "Bez ftalanów i parabenów, formuła wegańska.",
+        "buy_3": "95% podobieństwa zapachu. Te same olejki z Grasse we Francji",
+        "sum_1": "Nie płacisz {designer_total} za markowe flakony",
+        "sum_2": "Nie płacisz {magyx_total} za 9 flakonów MagyX 30% EDP po 50 ml",
+        "sum_pay_off": "Płacisz tylko {kit} i masz 60 dni gwarancji zwrotu pieniędzy!",
+        "sum_pay_on": "Płacisz tylko {kit} i odzyskujesz {kit} przy kolejnym zamówieniu od {min}!",
+        "faq_title": "Najczęstsze pytania",
+        "steps_title": "Wybierz swój zapach, zanim zapłacisz za cały flakon",
+        "steps_sub": "10 zapachów, od świeżych po słodkie i korzenne.",
+        "close_title": "Olejki z Grasse, produkcja w UE",
+        "close_text_1": "Perfumy MagyX powstają w UE, w zakładach zgodnych z wymogami IFRA, na bazie olejków z Grasse. Są wegańskie, nietestowane na zwierzętach i nie zawierają ftalanów ani parabenów. Wszystkie 10 zapachów w zestawie to 30% Eau de Parfum. Na skórze trzymają się 12+ godzin.",
+        "close_text_2": "Jak blisko im do oryginału? Zamów zestaw i sprawdź to na własnej skórze, przez cały dzień.",
+        "badge_delivery": "Wysyłka w 1-3 dni robocze",
+        "badge_guarantee": "60 dni gwarancji zwrotu pieniędzy"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
