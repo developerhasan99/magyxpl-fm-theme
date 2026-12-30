@@ -1,0 +1,62 @@
+/* pm-s-zamienniki.css: link row (sections/zp-intro.liquid) and guides (sections/zp-guides.liquid). */
+.premium .pm-zp-links {
+  margin: 20px 0 0;
+}
+
+.premium .pm-zp-links__label {
+  margin: 0 0 4px;
+  font-size: 12px;
+  line-height: 19px;
+  font-weight: 600;
+  color: var(--pm-ink);
+}
+
+.premium .pm-zp-links__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+}
+
+.premium .pm-zp-links__row a,
+.premium .pm-zp-guides__list a {
+  display: inline-block;
+  padding: 8px 0;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--pm-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.premium .pm-zp-guides {
+  padding-top: 24px;
+  padding-bottom: 40px;
+  text-align: center;
+}
+
+.premium .pm-zp-guides__heading {
+  margin: 0 0 var(--pm-heading-gap);
+}
+
+.premium .pm-zp-guides__list {
+  margin: 0;
+  padding: 0;
+}
+
+.premium .pm-zp-guides__note {
+  max-width: 648px;
+  margin: 24px auto 0;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--pm-muted);
+}
+
+@media (min-width: 990px) {
+  .premium .pm-zp-guides {
+    padding-top: 40px;
+    padding-bottom: 80px;
+  }
+}

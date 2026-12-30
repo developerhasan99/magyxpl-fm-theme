@@ -23,8 +23,11 @@
         crossorigin>
     {%- endunless -%}
 
+    {%- capture zp_title -%}{%- render 'zp-seo', part: 'title', page: current_page, tags: current_tags -%}{%- endcapture -%}
+    {%- capture zp_description -%}{%- render 'zp-seo', part: 'description', page: current_page, tags: current_tags -%}{%- endcapture -%}
+
     <title>
-      {%- if request.page_type == 'index' -%}Zamienniki perfum, perfumy lane i inspirowane | Magyx{%- else -%}
+      {%- if request.page_type == 'index' -%}Zamienniki perfum, perfumy lane i inspirowane | Magyx{%- elsif zp_title != blank -%}{{ zp_title }}{%- else -%}
       {{ page_title }}
       {%- if current_tags %}
         &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
@@ -36,11 +39,13 @@
 
     {% if request.page_type == 'index' %}
       <meta name="description" content="Zamienniki perfum znanych marek: perfumy inspirowane i gotowe flakony zamiast perfum lanych. Woda perfumowana 50 i 100 ml, dostawa w 2-4 dni, 60 dni gwarancji satysfakcji.">
+    {% elsif zp_description != blank %}
+      <meta name="description" content="{{ zp_description | escape }}">
     {% elsif page_description %}
       <meta name="description" content="{{ page_description | escape }}">
     {% endif %}
 
-    {% render 'meta-tags' %}
+    {% render 'meta-tags', title_override: zp_title, description_override: zp_description %}
 
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>

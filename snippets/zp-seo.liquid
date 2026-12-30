@@ -1,0 +1,23 @@
+{%- comment -%}
+  Title and description of the Polish zamienniki-perfum page (templates/collection.zamienniki-perfum.json).
+  Prints nothing on every other page, language and country folder, so the caller falls back to today's output.
+  Usage: {% render 'zp-seo', part: 'title', page: current_page, tags: current_tags %}   part: 'title' | 'description'
+{%- endcomment -%}
+{%- liquid
+  assign zp_page = false
+  if request.page_type == 'collection' and template.suffix == 'zamienniki-perfum' and collection.handle == 'zamienniki-perfum'
+    if request.locale.iso_code == 'pl' and routes.root_url == '/' and tags == blank
+      assign zp_page = true
+    endif
+  endif
+
+  if zp_page and part == 'title'
+    if page > 1
+      echo 'Zamienniki perfum dla kobiet i mężczyzn, strona [page] | MagyX' | replace: '[page]', page
+    else
+      echo 'Zamienniki perfum dla kobiet i mężczyzn, EDP 20% | MagyX'
+    endif
+  elsif zp_page and part == 'description'
+    echo 'Zamienniki perfum MagyX to Eau de Parfum z 20% olejków zapachowych, inspirowane znanymi zapachami. Flakony 50 i 100 ml dla kobiet i mężczyzn.'
+  endif
+-%}
