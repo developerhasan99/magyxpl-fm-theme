@@ -4,9 +4,9 @@
 
   Accepts:
   - product: {Object} product (required)
-  - show_rating: {Boolean} Star rating under the title. Off unless the caller passes true (FM's cards show no
-    stars). Theme review data first (pm-review-stats, mode card); products it does not cover fall back to the
-    Judge.me-synced metafields reviews.rating / reviews.rating_count.
+  - show_rating: {Boolean} Star rating above the title. Off unless the caller passes true. Judge.me first
+    (synced metafields reviews.rating / reviews.rating_count); products without them fall back to the theme review
+    data (pm-review-stats, mode card). Neither = no stars.
   - lazy: {Boolean} true adds loading="lazy" to the image (optional; default eager)
 
   FM contract kept for the price-test app: the outer element stays an <a>, the price span keeps .ab-current-price,
@@ -117,45 +117,48 @@
   </div>
 
   <div class="pm-card__body">
-    <h3 class="pm-card__title">{{ pm_title }}</h3>
-
-    {%- liquid
-      assign pm_card_rating = ''
-      if show_rating
-        capture pm_card_rating
-          render 'pm-review-stats', product: product, mode: 'card'
-        endcapture
-        assign pm_card_rating = pm_card_rating | strip
-      endif
-    -%}
-    {%- if pm_card_rating != '' -%}
-      {{ pm_card_rating }}
-    {%- elsif show_rating and product.metafields.reviews.rating.value != blank -%}
+    {%- if show_rating -%}
       {%- liquid
-        assign mgx_rating_count = product.metafields.reviews.rating_count | append: '' | plus: 0
-        assign mgx_rating_val = product.metafields.reviews.rating.value.rating | append: '' | plus: 0
-        assign mgx_rating_max = product.metafields.reviews.rating.value.scale_max | append: '' | plus: 0
-        if mgx_rating_max <= 0
-          assign mgx_rating_max = 5
+        assign pm_rating_count = product.metafields.reviews.rating_count.value | append: '' | plus: 0
+        assign pm_rating_val = product.metafields.reviews.rating.value.rating | append: '' | plus: 0
+        assign pm_rating_max = product.metafields.reviews.rating.value.scale_max | append: '' | plus: 0
+        if pm_rating_max <= 0
+          assign pm_rating_max = 5
         endif
-        assign mgx_rating_max_label = mgx_rating_max | round
-        assign mgx_rating_pct = mgx_rating_val | times: 100.0 | divided_by: mgx_rating_max | round: 1 | at_least: 0 | at_most: 100
+        assign pm_rating_max_label = pm_rating_max | round
+        assign pm_rating_pct = pm_rating_val | times: 100.0 | divided_by: pm_rating_max | round: 1 | at_least: 0 | at_most: 100
       -%}
-      {%- if mgx_rating_count > 0 and mgx_rating_val > 0 -%}
-        <div class="mgx-card-rating pm-card__rating">
+      {%- if pm_rating_count > 0 and pm_rating_val > 0 -%}
+        {%- liquid
+          # Thousands separator: comma in English, non-breaking space elsewhere (4,543 / 4 543)
+          assign pm_count_text = pm_rating_count
+          if pm_rating_count > 999
+            assign pm_count_sep = '&nbsp;'
+            if request.locale.iso_code contains 'en'
+              assign pm_count_sep = ','
+            endif
+            assign pm_count_rest = pm_rating_count | modulo: 1000 | prepend: '00' | slice: -3, 3
+            assign pm_count_text = pm_rating_count | divided_by: 1000 | append: pm_count_sep | append: pm_count_rest
+          endif
+        -%}
+        <div class="pm-card__rating">
           <span
-            class="mgx-card-rating__stars"
+            class="pm-card__stars"
             role="img"
-            aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: mgx_rating_val, rating_max: mgx_rating_max_label }}"
-            style="--mgx-rating-pct: {{ mgx_rating_pct }}%;"
+            aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: pm_rating_val, rating_max: pm_rating_max_label }}"
+            style="--pm-rating-pct: {{ pm_rating_pct }}%"
           ></span>
-          <span class="mgx-card-rating__count">
-            <span aria-hidden="true">({{ mgx_rating_count }})</span>
-            <span class="visually-hidden">{{ mgx_rating_count }} {{ 'accessibility.total_reviews' | t }}</span>
+          <span>
+            <span aria-hidden="true">({{ pm_count_text }})</span>
+            <span class="visually-hidden">{{ pm_count_text }} {{ 'accessibility.total_reviews' | t }}</span>
           </span>
         </div>
+      {%- else -%}
+        {%- render 'pm-review-stats', product: product, mode: 'card' -%}
       {%- endif -%}
     {%- endif -%}
+
+    <h3 class="pm-card__title">{{ pm_title }}</h3>
 
     <span class="pm-card__rule" aria-hidden="true"></span>
 

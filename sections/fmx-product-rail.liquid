@@ -23,7 +23,7 @@
       {%- unless rail_product.available -%}{%- continue -%}{%- endunless -%}
       {%- assign rail_shown = rail_shown | plus: 1 -%}
       <div class="swiper-slide fmx-rail__slide ts-atc-item">
-        {%- render 'product-card', product: rail_product, atc: true, section_id: section.id -%}
+        {%- render 'product-card', product: rail_product, show_rating: true, atc: true, section_id: section.id -%}
       </div>
     {%- endfor -%}
   {%- endif -%}

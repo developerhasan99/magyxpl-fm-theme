@@ -538,29 +538,58 @@
   }
 }
 
-/* 10. tryscent.eu additions: stars when a caller passes show_rating (Judge.me mgx-card-rating markup, colours
-       from the MAGYX bridge = ink on line; theme review data pm-rstats), and the designer bottle stays blurred as
-       everywhere else on tryscent.eu (custom-offer-bundle-modal, pre-atc-blocks, image-and-text use filter: blur(2px)). */
-.premium .pm-card .pm-card__rating {
+/* 10. Review stars above the title when a caller passes show_rating (snippets/product-card.liquid): five stars filled to
+       the Judge.me rating in gold on line, then the muted "(count)". --pm-gold is ink in this theme, so the FM gold is
+       set here. The designer bottle stays blurred as everywhere else on tryscent.eu (custom-offer-bundle-modal,
+       pre-atc-blocks, image-and-text use filter: blur(2px)). */
+.premium .pm-card--product .pm-card__rating {
+  --pm-card-star: #e5a00d;
+  display: flex;
+  align-items: center;
   gap: 6px;
-  margin: 6px 0 0;
+  margin: 0 0 6px;
   font-size: 11px;
   line-height: 1;
   color: var(--pm-muted);
 }
 
-.premium .pm-card .pm-card__rating .mgx-card-rating__stars {
-  font-size: 12px;
+.premium .pm-card--product .pm-card__stars {
+  --pm-rating-pct: 0%;
+  display: inline-block;
+  font-family: Times, "Times New Roman", serif;
+  font-size: 13px;
   letter-spacing: 1px;
+  line-height: 1;
 }
 
-.premium .pm-card .pm-card__rating .mgx-card-rating__count {
-  font-size: 11px;
+.premium .pm-card--product .pm-card__stars::before {
+  content: "\2605\2605\2605\2605\2605";
+  background: linear-gradient(90deg, var(--pm-card-star) var(--pm-rating-pct), var(--pm-line) var(--pm-rating-pct));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* Theme review data (snippets/pm-review-stats-view, mode card): ink stars, muted "(count)" */
-.premium .pm-card .pm-rstats .pm-stars {
-  color: var(--pm-ink);
+@media (forced-colors: active) {
+  .premium .pm-card--product .pm-card__stars::before {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@media (min-width: 990px) {
+  .premium .pm-card--product .pm-card__rating {
+    font-size: 12px;
+  }
+
+  .premium .pm-card--product .pm-card__stars {
+    font-size: 14px;
+  }
+}
+
+/* Fallback: theme review data (snippets/pm-review-stats-view, mode card) */
+.premium .pm-card--product .pm-rstats .pm-stars {
+  color: var(--pm-card-star);
 }
 
 .premium .pm-dthumb__img {
