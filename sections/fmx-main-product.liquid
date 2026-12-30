@@ -1374,6 +1374,19 @@
       {%- capture fmx_ld_desc -%}{%- render 'pm-designer-short', product: product, text: page_description -%}{%- endcapture -%}
       {%- capture fmx_ld_json -%}{%- render 'pm-ld-description', json: fmx_ld_json, description: fmx_ld_desc -%}{%- endcapture -%}
     {%- endif -%}
+    {%- comment -%} Intense page: the rating is the paired regular perfume's, as shown on the page. It goes in first, ld-add-rating never adds a second one. {%- endcomment -%}
+    {%- liquid
+      assign fmx_ld_twin = product.metafields.custom.concentration_pair.value
+      if fmx_ld_twin != blank
+        capture fmx_ld_rating
+          render 'pm-review-stats', product: fmx_ld_twin, mode: 'jsonld'
+        endcapture
+        if fmx_ld_rating contains '"aggregateRating":'
+          assign fmx_ld_rating = fmx_ld_rating | split: '"aggregateRating":' | last | split: '}' | first | strip_newlines
+          assign fmx_ld_json = fmx_ld_json | strip | remove_last: '}' | append: ',"aggregateRating":' | append: fmx_ld_rating | append: '}}'
+        endif
+      endif
+    -%}
     {%- capture fmx_ld_json -%}{%- render 'ld-add-rating', json: fmx_ld_json, product: product -%}{%- endcapture -%}
     {%- comment -%} Images and brand go in after pm-designer-short, which replaces text across the whole string. {%- endcomment -%}
     {%- capture fmx_ld_json -%}{%- render 'pm-designer-short', product: product, text: fmx_ld_json -%}{%- endcapture -%}
