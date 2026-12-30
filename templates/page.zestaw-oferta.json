@@ -101,7 +101,7 @@
         "rating_text": "[rating]/5 · [count] opinii klientów",
         "rating_fallback": "",
         "heading": "Świąteczna oferta: zbuduj zestaw perfum i zgarnij gratisy",
-        "benefits": "<p>⚡ Trwałość do 12 godzin</p><p>⭐ Zaperfumowanie 20% (Eau de Parfum)</p><p>✅ Bez ftalanów i parabenów</p>",
+        "benefits": "<p>⚡ Trwałość 12 godzin i więcej</p><p>⭐ Zaperfumowanie 20% (Eau de Parfum)</p><p>✅ Bez ftalanów i parabenów</p>",
         "countdown_enabled": false,
         "countdown_end": "2026-10-31 23:59",
         "countdown_label": "Oferta kończy się za:",
@@ -144,7 +144,7 @@
           "settings": {
             "emoji": "⏳",
             "heading": "Jak długo utrzymuje się zapach?",
-            "text": "<p>Nawet do 12 godzin. Trwałość zależy od Twojej skóry. Nakładaj perfumy na skórę, a nie na ubrania.</p>"
+            "text": "<p>12 godzin i więcej. Trwałość zależy od Twojej skóry. Nakładaj perfumy na skórę, a nie na ubrania.</p>"
           }
         },
         "item_3": {
@@ -311,7 +311,7 @@
         "stack_EkfTtL": {
           "type": "stack",
           "settings": {
-            "our_stack": "Do 12 godzin na skórze",
+            "our_stack": "12 godzin i więcej na skórze",
             "other_brands": "Wyczuwalne maksymalnie 3-4 godziny"
           }
         },

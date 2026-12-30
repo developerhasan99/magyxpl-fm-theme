@@ -44,7 +44,7 @@
           "type": "benefit",
           "settings": {
             "icon": "clock",
-            "text": "Trwałość nawet do 12 godzin"
+            "text": "Trwałość 12 godzin i więcej"
           }
         },
         "b3": {
@@ -126,7 +126,7 @@
           "type": "mini_faq",
           "settings": {
             "question": "Jak długo utrzymuje się zapach?",
-            "answer": "<p>Nawet do 12 godzin. Trwałość zależy od Twojej skóry. Nakładaj perfumy na skórę, a nie na ubrania.</p>"
+            "answer": "<p>12 godzin i więcej. Trwałość zależy od Twojej skóry. Nakładaj perfumy na skórę, a nie na ubrania.</p>"
           }
         },
         "b12": {
@@ -302,7 +302,7 @@
         "g5": {
           "type": "ticker_item",
           "settings": {
-            "text": "Trwałość nawet do 12 godzin"
+            "text": "Trwałość 12 godzin i więcej"
           }
         },
         "g6": {
@@ -413,7 +413,7 @@
             "sublabel": "Nasze perfumy - Eau De Parfum",
             "is_ours": true,
             "strength": "Wyraźny, ale nie przytłaczający",
-            "longevity": "Od 8 do ponad 12 godzin",
+            "longevity": "12 godzin i więcej",
             "oil": "20% olejków zapachowych z Grasse (Eau de Parfum)",
             "summary": "Stężenie 20% (Eau de Parfum). Olejki z Grasse, produkcja w Polsce."
           }
@@ -463,7 +463,7 @@
           "type": "our_point",
           "settings": {
             "icon": "clock",
-            "text": "Do 12 godzin na skórze"
+            "text": "12 godzin i więcej na skórze"
           }
         },
         "v3": {
@@ -664,7 +664,7 @@
           "type": "row",
           "settings": {
             "label": "Trwałość",
-            "ours": "Od 8 do 12 godzin na skórze",
+            "ours": "12 godzin i więcej na skórze",
             "theirs": "Zwykle 4 do 6 godzin"
           }
         },
@@ -713,7 +713,7 @@
           "type": "question",
           "settings": {
             "question": "Jak długo utrzymuje się zapach?",
-            "answer": "<p>Nawet do 12 godzin. Trwałość zależy od Twojej skóry. Nakładaj perfumy na skórę, a nie na ubrania.</p>"
+            "answer": "<p>12 godzin i więcej. Trwałość zależy od Twojej skóry. Nakładaj perfumy na skórę, a nie na ubrania.</p>"
           }
         },
         "q4": {

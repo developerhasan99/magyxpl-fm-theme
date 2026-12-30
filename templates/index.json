@@ -130,7 +130,7 @@
         "usp_2": {
           "type": "label",
           "settings": {
-            "label": "Trwałość do 12 godzin",
+            "label": "Trwałość 12 godzin i więcej",
             "link": ""
           }
         },
@@ -458,7 +458,7 @@
         "list_item_lasting": {
           "type": "list_item",
           "settings": {
-            "title": "Trwałość od 8 do 12 godzin",
+            "title": "Trwałość 12 godzin i więcej",
             "description": "zależnie od skóry, nawet w najbardziej aktywne dni."
           }
         },
@@ -532,7 +532,7 @@
           "type": "perks",
           "settings": {
             "icon": "clock",
-            "perk_title": "Trwałość od 8 do 12 godzin",
+            "perk_title": "Trwałość 12 godzin i więcej",
             "perk_content": "Dzięki 20% stężeniu olejków zapachowych (Eau de Parfum)."
           }
         },

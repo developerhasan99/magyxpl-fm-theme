@@ -27,7 +27,7 @@
           "type": "fuel01_perk",
           "settings": {
             "icon_asset": "fuel01-perk-hours.png",
-            "title": "Trwałość do 12 godzin",
+            "title": "Trwałość 12 godzin i więcej",
             "text": "Zapach na cały dzień."
           }
         },
@@ -236,7 +236,7 @@
           "settings": {
             "heading": "Jak długo utrzymuje się zapach?",
             "icon": "none",
-            "row_content": "<p>Trwałość perfum zależy od indywidualnych cech skóry. Dzięki starannie dobranemu stężeniu olejków zapach utrzymuje się od <strong>8 do 12 godzin</strong>.</p><p>Aby przedłużyć trwałość zapachu, nakładaj perfumy na skórę, a nie na ubrania. Z czasem zapach rozwija się, odsłaniając głębsze nuty bazy.</p>",
+            "row_content": "<p>Trwałość perfum zależy od indywidualnych cech skóry. Dzięki starannie dobranemu stężeniu olejków zapach utrzymuje się <strong>12 godzin i więcej</strong>.</p><p>Aby przedłużyć trwałość zapachu, nakładaj perfumy na skórę, a nie na ubrania. Z czasem zapach rozwija się, odsłaniając głębsze nuty bazy.</p>",
             "page": ""
           }
         },
