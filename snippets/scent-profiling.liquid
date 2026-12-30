@@ -32,6 +32,15 @@
   });
 </script>
 {%- else -%}
+{%- comment -%} No perfume claims on the 4 UTIQUE hand washes: amber, grapefruit and orange blossom, oud and rose, fig leaves {%- endcomment -%}
+{%- liquid
+  assign is_hand_wash = false
+  case product.id
+    when 9843358859523, 9843359023363, 9843359088899, 9843359154435
+      assign is_hand_wash = true
+  endcase
+-%}
+{%- unless is_hand_wash -%}
 <ul class="list-none m-0 p-0 flex flex-col gap-2">
   {%- assign claims = '20% olejku perfumeryjnego (Eau de Parfum), trwałość 12 godzin i więcej|95% podobieństwa zapachu. Te same olejki z Grasse|Bez ftalanów i parabenów' | split: '|' -%}
   {%- for claim in claims -%}
@@ -41,6 +50,7 @@
     </li>
   {%- endfor -%}
 </ul>
+{%- endunless -%}
 {%- if section != blank -%}
   {%- for sdesc_block in section.blocks -%}
     {%- if sdesc_block.type == 'short_description' -%}
