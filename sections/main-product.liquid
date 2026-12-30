@@ -52,6 +52,17 @@
     if section.settings.layout == 'editorial'
       assign pm_editorial = true
     endif
+
+    # custom.seo_h1: own H1, and custom.short_description may then name a designer. Both show only on root URL "/" with country Poland.
+    assign pm_h1 = product.title
+    assign pm_hide_sdesc = false
+    if product.metafields.custom.seo_h1.value != blank
+      if routes.root_url == '/' and localization.country.iso_code == 'PL'
+        assign pm_h1 = product.metafields.custom.seo_h1.value
+      else
+        assign pm_hide_sdesc = true
+      endif
+    endif
   -%}
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
@@ -320,7 +331,7 @@
                       {%- endif -%}
                     </ul>
                     {%- assign pm_sdesc = product.metafields.custom.short_description.value | strip -%}
-                    {%- if pm_sdesc != blank -%}
+                    {%- if pm_sdesc != blank and pm_hide_sdesc == false -%}
                       <p class="pm-sdesc">{{ pm_sdesc | escape | newline_to_br }}</p>
                     {%- endif -%}
                   </div>
@@ -562,7 +573,7 @@
                       {%- endif -%}
                     </div>
                   {%- endif -%}
-                  <h1 class="pm-h1">{% render 'polish-store-text', text: product.title %}</h1>
+                  <h1 class="pm-h1">{% render 'polish-store-text', text: pm_h1 %}</h1>
                 </div>
                 {%- else -%}
                 <div class="product__title relative" {{ block.shopify_attributes }}>
@@ -581,7 +592,7 @@
                     </div>
                   {%- endif -%}
                   <h1 class="font-[700] leading-tight !tracking-normal text-3xl {% if pm_is_best or product.tags contains 'onsale' %}pt-8{% endif %}">
-                    {% render 'polish-store-text', text: product.title %}
+                    {% render 'polish-store-text', text: pm_h1 %}
                   </h1>
                 </div>
                 {%- endif -%}

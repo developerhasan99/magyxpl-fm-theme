@@ -16,6 +16,17 @@
         href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
 
+    {%- liquid
+      # Products with custom.seo_h1 have Polish search texts that name designers: root URL "/" and country Poland only.
+      # Everywhere else: the title and description Shopify builds while the search fields are empty.
+      if product.metafields.custom.seo_h1.value != blank
+        unless routes.root_url == '/' and localization.country.iso_code == 'PL'
+          assign page_title = product.title | escape
+          assign page_description = product.description | strip_html | split: ' ' | join: ' ' | slice: 0, 320
+        endunless
+      endif
+    -%}
+
     {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
       <link
         rel="preconnect"

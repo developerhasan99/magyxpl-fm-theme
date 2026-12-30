@@ -11,6 +11,14 @@
   elsif request.page_type == 'password'
     assign og_url = request.origin
   endif
+
+  # Same Poland-only rule as in layout/theme.liquid (a rendered snippet does not see the layout's variables).
+  if product.metafields.custom.seo_h1.value != blank
+    unless routes.root_url == '/' and localization.country.iso_code == 'PL'
+      assign og_title = product.title
+      assign og_description = product.description | strip_html | split: ' ' | join: ' ' | slice: 0, 320 | default: shop.description | default: shop.name
+    endunless
+  endif
 %}
 
 <meta property="og:site_name" content="{{ shop.name }}">

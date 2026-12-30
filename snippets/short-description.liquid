@@ -17,6 +17,12 @@
 {%- endcomment -%}
 {%- liquid
   assign sdesc = product.metafields.custom.short_description.value | strip
+  # With custom.seo_h1 filled the text names a designer: root URL "/" and country Poland only.
+  if product.metafields.custom.seo_h1.value != blank
+    unless routes.root_url == '/' and localization.country.iso_code == 'PL'
+      assign sdesc = blank
+    endunless
+  endif
   assign sdesc_target = blank
   for b in section.blocks
     if b.id == block.settings.description_block_id
