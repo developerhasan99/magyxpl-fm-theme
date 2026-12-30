@@ -1,0 +1,45 @@
+{%- comment -%}
+  Finishes the one Product / ProductGroup JSON-LD block of a product page. Input is Shopify's structured_data string:
+  brand always "MagyX", every product image (max 10) on each Product, itemCondition on each offer, optional rating.
+  Quotes inside JSON values are escaped (\"), so the keys matched below never match product text.
+  {% render 'pm-ld-product', json: <product | structured_data>, product: product %}
+  {% render 'pm-ld-product', json: j, product: product, rating: <output of pm-review-stats, mode 'jsonld'> %}
+{%- endcomment -%}
+{%- liquid
+  assign plp_json = json | strip
+
+  assign plp_parts = plp_json | split: '"brand":{"@type":"Brand","name":"'
+  assign plp_json = plp_parts[0]
+  for plp_part in plp_parts offset: 1
+    assign plp_old = plp_part | split: '"}' | first
+    assign plp_rest = plp_part | remove_first: plp_old
+    assign plp_json = plp_json | append: '"brand":{"@type":"Brand","name":"MagyX' | append: plp_rest
+  endfor
+
+  if product.images.size > 0
+    assign plp_images = ''
+    for plp_image in product.images limit: 10
+      assign plp_url = plp_image | image_url: width: 1920 | prepend: 'https:' | json
+      assign plp_images = plp_images | append: ',' | append: plp_url
+    endfor
+    assign plp_images = plp_images | remove_first: ','
+    assign plp_parts = plp_json | split: '"image":"'
+    assign plp_json = plp_parts[0]
+    for plp_part in plp_parts offset: 1
+      assign plp_old = plp_part | split: '"' | first | append: '"'
+      assign plp_rest = plp_part | remove_first: plp_old
+      assign plp_json = plp_json | append: '"image":[' | append: plp_images | append: ']' | append: plp_rest
+    endfor
+  endif
+
+  assign plp_json = plp_json | replace: '"@type":"Offer",', '"@type":"Offer","itemCondition":"https://schema.org/NewCondition",'
+
+  if rating contains '"aggregateRating":'
+    unless plp_json contains '"aggregateRating":'
+      assign plp_rating = rating | split: '"aggregateRating":' | last | split: '}' | first | strip_newlines | append: '}'
+      assign plp_json = plp_json | remove_last: '}' | append: ',"aggregateRating":' | append: plp_rating | append: '}'
+    endunless
+  endif
+
+  echo plp_json
+-%}

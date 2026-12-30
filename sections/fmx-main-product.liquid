@@ -1375,8 +1375,10 @@
       {%- capture fmx_ld_json -%}{%- render 'pm-ld-description', json: fmx_ld_json, description: fmx_ld_desc -%}{%- endcapture -%}
     {%- endif -%}
     {%- capture fmx_ld_json -%}{%- render 'ld-add-rating', json: fmx_ld_json, product: product -%}{%- endcapture -%}
+    {%- comment -%} Images and brand go in after pm-designer-short, which replaces text across the whole string. {%- endcomment -%}
+    {%- capture fmx_ld_json -%}{%- render 'pm-designer-short', product: product, text: fmx_ld_json -%}{%- endcapture -%}
     <script type="application/ld+json">
-      {% render 'pm-designer-short', product: product, text: fmx_ld_json %}
+      {% render 'pm-ld-product', json: fmx_ld_json, product: product %}
     </script>
   </div>
 </product-info>
@@ -1397,7 +1399,6 @@
   <div class="page-width"><p class="ts-guide-link"><a href="/sv-se/collections/magyx-parfym">MAGYX parfym</a> – se hela kollektionen</p></div>
 {%- endif -%}
 {% render 'schema-breadcrumbs' %}
-{% render 'schema-product' %}
 {% comment %} {% render 'schema-faq' %} {% endcomment %}
 </div>
 
