@@ -1,6 +1,10 @@
 {%- comment -%}
-  Title and description of the Polish zamienniki-perfum page (templates/collection.zamienniki-perfum.json).
-  Prints nothing on every other page, language and country folder, so the caller falls back to today's output.
+  Google title and description on the Polish root URL "/", tagged pages excluded. Two sources:
+  1. The zamienniki-perfum page (templates/collection.zamienniki-perfum.json): texts below.
+  2. Other products and collections, country Poland only: custom.seo_title_pl and custom.seo_description_pl.
+     " | MagyX" is already in the field. Collection page 2 and up: title up to the first comma or "?", then the page number.
+  Prints nothing in every other case (other language, country folder, empty field), so the caller falls back to its own output.
+  Prints raw text: the caller escapes.
   Usage: {% render 'zp-seo', part: 'title', page: current_page, tags: current_tags %}   part: 'title' | 'description'
 {%- endcomment -%}
 {%- liquid
@@ -19,5 +23,23 @@
     endif
   elsif zp_page and part == 'description'
     echo 'Zamienniki perfum MagyX to Eau de Parfum inspirowane znanymi zapachami, klasyczna linia z 20% olejków zapachowych. Flakony 50 i 100 ml dla kobiet i mężczyzn.'
+  endif
+
+  if zp_page == false and tags == blank and request.locale.iso_code == 'pl' and routes.root_url == '/' and localization.country.iso_code == 'PL'
+    if request.page_type == 'product'
+      assign seo_source = product
+    elsif request.page_type == 'collection'
+      assign seo_source = collection
+    endif
+
+    if part == 'title'
+      assign seo_title = seo_source.metafields.custom.seo_title_pl.value
+      if seo_title != blank and request.page_type == 'collection' and page > 1
+        assign seo_title = seo_title | split: ' | MagyX' | first | split: ',' | first | split: '?' | first | append: ', strona ' | append: page | append: ' | MagyX'
+      endif
+      echo seo_title
+    elsif part == 'description'
+      echo seo_source.metafields.custom.seo_description_pl.value
+    endif
   endif
 -%}

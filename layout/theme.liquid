@@ -38,7 +38,7 @@
     {%- capture zp_description -%}{%- render 'zp-seo', part: 'description', page: current_page, tags: current_tags -%}{%- endcapture -%}
 
     <title>
-      {%- if request.page_type == 'index' -%}Zamienniki perfum, perfumy lane i inspirowane | Magyx{%- elsif zp_title != blank -%}{{ zp_title }}{%- else -%}
+      {%- if request.page_type == 'index' -%}Zamienniki perfum, perfumy lane i inspirowane | Magyx{%- elsif zp_title != blank -%}{{ zp_title | escape }}{%- else -%}
       {{ page_title }}
       {%- if current_tags %}
         &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
