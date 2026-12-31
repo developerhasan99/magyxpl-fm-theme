@@ -284,13 +284,13 @@
 
       {%- if section.settings.enable_timer -%}
         <div class="mgx-tb__timer">
-          <span class="mgx-tb__ends" data-tb-timer style="display: none">Dostawa świąteczna kończy się za</span>
+          <span class="mgx-tb__ends" data-tb-timer style="display: none">{%- case request.locale.iso_code -%}{%- when 'de' -%}Endet in{%- when 'sv' -%}Slutar om{%- else -%}Dostawa świąteczna kończy się za{%- endcase -%}</span>
           <span class="mgx-tb__clock" data-tb-timer style="display: none" data-mgx-countdown data-deadline="{{ section.settings.countdown_date | escape }}" role="timer" aria-live="off">
             {%- if section.settings.countdown_date != blank -%}
-              <span class="mgx-tb__unit"><span class="mgx-tb__num" data-unit="d">00</span><span class="mgx-tb__cap">Dni</span></span>
+              <span class="mgx-tb__unit"><span class="mgx-tb__num" data-unit="d">00</span><span class="mgx-tb__cap">{%- case request.locale.iso_code -%}{%- when 'de' -%}Tage{%- when 'sv' -%}Dag{%- else -%}Dni{%- endcase -%}</span></span>
               <i class="mgx-tb__sep" aria-hidden="true">:</i>
             {%- endif -%}
-            <span class="mgx-tb__unit"><span class="mgx-tb__num" data-unit="h">00</span><span class="mgx-tb__cap">Godz.</span></span>
+            <span class="mgx-tb__unit"><span class="mgx-tb__num" data-unit="h">00</span><span class="mgx-tb__cap">{%- case request.locale.iso_code -%}{%- when 'de' -%}Std.{%- when 'sv' -%}Tim{%- else -%}Godz.{%- endcase -%}</span></span>
             <i class="mgx-tb__sep" aria-hidden="true">:</i>
             <span class="mgx-tb__unit"><span class="mgx-tb__num" data-unit="m">00</span><span class="mgx-tb__cap">Min</span></span>
             <i class="mgx-tb__sep" aria-hidden="true">:</i>
