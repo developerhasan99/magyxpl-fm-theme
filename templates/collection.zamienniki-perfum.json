@@ -51,7 +51,7 @@
       },
       "settings": {
         "breadcrumb_home_label": "Strona główna",
-        "heading": "Zamienniki perfum z 20% olejków zapachowych",
+        "heading": "Zamienniki perfum dla kobiet i mężczyzn",
         "intro": "<p>W tej kolekcji są zamienniki perfum MagyX, czyli Eau de Parfum inspirowane znanymi zapachami, dla kobiet i mężczyzn. Klasyczna linia ma 20% olejków zapachowych. Zapachy są ponumerowane i opisane nutami głowy, serca i bazy, więc łatwo porównać je z perfumami, które już znasz. Flakony mają 50 lub 100 ml. Perfumy powstają w Unii Europejskiej i są wegańskie.</p>",
         "links_label": "Perfumy zamienniki według kolekcji",
         "color_scheme": "scheme-1"
@@ -194,7 +194,7 @@
           "settings": {
             "heading": "Co to są zamienniki perfum?",
             "icon": "none",
-            "row_content": "<p>Zamienniki perfum to zapachy inspirowane znanymi kompozycjami, sprzedawane pod własną marką. Podróbka udaje cudzy produkt, a zamiennik ma własny flakon i własną nazwę albo numer. Zamienniki MagyX to Eau de Parfum z 20% olejków zapachowych, we flakonach 50 i 100 ml.</p>",
+            "row_content": "<p>Zamienniki perfum to zapachy inspirowane znanymi kompozycjami, sprzedawane pod własną marką. Podróbka udaje cudzy produkt, a zamiennik ma własny flakon i własną nazwę albo numer. Zamienniki MagyX to Eau de Parfum, w klasycznej linii z 20% olejków zapachowych, we flakonach 50 i 100 ml.</p>",
             "page": ""
           }
         },
